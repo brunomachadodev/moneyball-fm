@@ -1,0 +1,37 @@
+# Incremental delivery | M0-M8
+
+**Proposed engineering plan. All work is pending.** The [MVP](../product/mvp.md) owns scope, the [technical design](../architecture/technical-design.md) owns technology and [A1-A12](../validation/mvp-acceptance.md) own release acceptance. This plan sequences that work. It does not authorize implementation. No start dates or effort estimates are assumed.
+
+**First item after implementation approval:** M0.1 in the [implementation backlog](backlog.md). Each backlog ID is a unit of work. The milestone numbers identify outcomes. They do not require all work to run serially.
+
+## Delivery map
+
+The prerequisite column names the milestones whose outputs must be complete to close that milestone. An independent item can start earlier when its own listed dependencies are complete. A milestone closes only when all its items and its demonstration below pass.
+
+| Milestone | Prerequisites for closure | Required demonstration | Status |
+|---|---|---|---|
+| [M0](backlog.md#m0-foundation) Foundation | None | From a clean checkout, reproduce the build and checks, provision locally and relaunch the empty app offline. | Pending |
+| [M1](backlog.md#m1-import) Import | M0 | Import the 125-row market, inspect its source and reject the incomplete squad file as a replacement without losing the market. | Pending |
+| [M2](backlog.md#m2-analysis) Analysis | M1 | Reproduce the 31-player reference group, nine leads, six budget results and filter reversals independently of screen layout. | Pending |
+| [M3](backlog.md#m3-project-files) Project files | M2 | Apply one note, save and close. Reopen offline without the CSV. Prove that a canceled or late operation cannot lose newer work. | Pending |
+| [M4](backlog.md#m4-discover) Discover | M3 | Starting with no squad or budget, explain a featured lead, inspect evidence, record a decision and resume it from a local file. | Pending |
+| [M5](backlog.md#m5-explorer) Explorer | M4 | Reconcile dashboard and table results, change the rule, select across pages and reopen with the correct sort and slots. | Pending |
+| [M6](backlog.md#m6-comparison) Comparison | M5 | Compare B and C, temporarily substitute an incumbent, recover from missing data and return to the same pair and calling view. | Pending |
+| [M7](backlog.md#m7-recruitment) Recruitment | M6 | Return to the shortlist, update C alone, preserve B and verify both project copies. Repeat the shorter one-player path. | Pending |
+| [M8](backlog.md#m8-release-qualification) Release qualification | M7 | Produce the [release record](release.md) for one candidate build with every acceptance check passed and separate offline, privacy and capacity evidence. | Pending |
+
+## How to schedule the work
+
+1. **Prove the portable investigation before broad UI work.** M0 provisions an offline shell. M1 and M2 establish evidence and calculations. M3 adds a minimal accessible player inspection and note path to exercise real production file operations. Use the same actions and editor in M4 and M7. Never build a separate disposable save system.
+2. **Deliver the shortest useful workflow first.** M4 adds a bookmark, one named review and a single-player decision directly from the drawer. The manager can already decline every candidate. Record early friction here. This is a demonstration, not MVP release.
+3. **Split after M4.** One stream builds M5 and M6. Another can start the M7 shortlist and individual quote work. Only the named pair handoff and complete two-session test require M6. If working alone, prioritize the single-player return visit before polishing comparison. Keep one shared domain and file contract across both streams.
+4. **Start measurement early.** Rehearse the spreadsheet timing protocol in M0. Collect both real paired baselines for M8.4. Run file and worker memory probes by M3 and table measurements by M5. Test keyboard interaction, focus, errors and data isolation as each screen arrives. M8 repeats them together on the release candidate.
+5. **Protect scope.** Use the [MVP deferrals](../product/mvp.md) when extra features compete for time. A measured bottleneck may justify a new decision. Synthetic 10,000-row tests do not add a 10,000-row support promise.
+
+## Working agreement
+
+- **Start an item** when implementation is authorized, its direct dependencies have evidence and its acceptance example is understood. Resolve a conflict in the owning spec before relying on a different rule. A private dataset is required only for the checks that explicitly call for it. Use invented fixtures for shared development.
+- **Complete an item** when its stated result and relevant failure paths are demonstrated, regression checks and the production build pass, and changed behavior is reflected in its owning spec. Check keyboard and focus for UI changes, local processing for file changes, and prior-file compatibility for persisted changes. Attach a short evidence reference using the [release record conventions](release.md). Do not close an item based on a mockup, implementation alone or skipped checks.
+- **Complete a milestone** when its prerequisite milestones, items and demonstration have recorded passing evidence. Update the status table with the build and evidence reference. If a dependency regresses, reopen affected items and demonstrations. Passing an early component test does not close a later end-to-end gate.
+- **Track work** by stable item ID. Record Pending, In progress, Blocked or Done alongside the relevant evidence. A blocked item needs a reason, next experiment and affected successors. Never mark a blocked or unrun check passed. Keep private evidence outside Git.
+- **Release only** under the [release decision](release.md). The second comparable export and manager's timed runs are real dependencies for that decision. Their absence does not block earlier synthetic work.

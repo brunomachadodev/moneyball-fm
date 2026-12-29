@@ -1,10 +1,13 @@
 # Spec library
 
-Start with [decisions](decisions.md), then read the document that owns the question. Current focus is the recommended technical architecture and verification plan. The first striker methodology has been explored on one market snapshot.
+Start with [decisions](decisions.md), then read the document that owns the question. Current focus is the proposed M0-M8 delivery plan. Implementation has not started. The first striker methodology has been explored on one market snapshot.
 
 | Question | Source of truth | Status |
 |---|---|---|
 | What has the manager chosen? | [Decision history](decisions.md) | Confirmed |
+| In what order should the MVP be delivered? | [Delivery roadmap](delivery/roadmap.md) | M0-M8 dependencies and completion conditions |
+| What can an engineer pick up next? | [Implementation backlog](delivery/backlog.md) | Proposed items with dependencies and acceptance checks |
+| What evidence is needed for release? | [Release record](delivery/release.md) | A1-A12 pending, paired trial worksheet |
 | Which technologies and boundaries support the MVP? | [Technical architecture](architecture/technical-design.md) | Recommended after three independent reviews |
 | How will imports, calculations and file operations run? | [Device data pipeline](architecture/data-pipeline.md) | Proposed execution and recovery rules |
 | How will the implementation be checked? | [Engineering QA](validation/engineering-qa.md) | A1-A12 mapped, execution pending |

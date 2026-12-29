@@ -1,5 +1,7 @@
 # MVP | A striker investigation the manager can resume
 
+Follow the [delivery roadmap](../delivery/roadmap.md) for sequencing and the [implementation backlog](../delivery/backlog.md) for item dependencies. This document remains the source of scope.
+
 **Proposed release boundary.** [D01-D07](../decisions.md) remain confirmed. This document owns inclusion and priority. The [v3 journey](journey-v3.md) owns interactions, [ST01](../analysis/strikers.md) owns analysis and [MVP acceptance](../validation/mvp-acceptance.md) owns release checks. Older layouts are design history where they differ. No technology choice or implementation approval is implied.
 
 ## The outcome

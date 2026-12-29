@@ -1,5 +1,7 @@
 # Engineering QA | Technical release evidence
 
+Use the [release record](../delivery/release.md) to link evidence to work items. The [roadmap](../delivery/roadmap.md) stages the minimal offline proof at M3 and full qualification at M8.
+
 **Proposed strategy. No tests executed.** The [MVP checks](mvp-acceptance.md) own product acceptance. This document assigns technical evidence for each check under the [architecture proposal](../architecture/technical-design.md). The [data pipeline](../architecture/data-pipeline.md) defines operation ordering.
 
 ## Proof order after implementation approval

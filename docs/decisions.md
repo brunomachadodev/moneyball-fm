@@ -70,3 +70,7 @@ The [portable JSON proposal](architecture/project-format.md) retains versioned i
 Adopt a client-only React, strict TypeScript and Vite design for planning. The [architecture review](architecture/technical-design.md) records the frontend, data engineering and QA assessments, alternatives and reasons to reconsider them. Prefer a native paginated table, local applied state, static offline delivery and a portable project. Keep all manager data on the device under D06.
 
 The [device pipeline](architecture/data-pipeline.md) specifies positional CSV handling, exact ST01 arithmetic, standalone validation and revision-aware saves. [Engineering QA](validation/engineering-qa.md) maps all twelve MVP checks to planned evidence. This recommendation leaves implementation, dependency installation and version pinning for a later request. No delivery or performance claims have been verified.
+
+## Incremental delivery | Proposed M0-M8 plan
+
+The [roadmap](delivery/roadmap.md) and [backlog](delivery/backlog.md) bring a minimal offline launch into M0 and one applied note into M3 so a portable investigation can be demonstrated before expanding the UI. M4 delivers the single-player decision path. Individual M7 review work may proceed alongside M5 and M6 before integrating named financial edits. M8 qualifies one candidate against the [release record](delivery/release.md). The original MVP scope and A1-A12 criteria still apply. Planning does not start implementation.
