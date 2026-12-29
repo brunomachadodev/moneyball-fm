@@ -38,3 +38,7 @@ Separate comparison-group changes from result filters, preview range uncertainty
 ## Player comparison | Proposed design decisions
 
 [Studies 11-13](product/player-comparison.md) keep two candidates in the same order across football and price views. A separate optional squad comparison preserves the market pair. Missing evidence prompts a local import. Keep transfer ranges and incoming terms separate. The [walkthrough](validation/comparison-ux.md) covers equal rates, incomplete squad data and budget uncertainty. No change to ST01 or the local processing boundary.
+
+## Shortlist and recruitment | Proposed design decisions
+
+[Studies 14-16](product/recruitment.md) separate bookmarking, investigating dated terms and recording manager decisions. Imported performance and valuations stay intact. Example quotes illustrate the final step only. The [capture backlog](data/capture.md) records the request to simplify own-squad exports and evaluate an optional local extension if the saved view proves insufficient.

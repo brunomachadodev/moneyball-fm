@@ -50,6 +50,6 @@ With no squad rows, offer a local import or the [manual comparison](workflow.md)
 
 C leads by 0.07 on displayed rates. The closest endpoints are EUR 18.8m apart (24 minus 5.2). If ranges overlap, say so and withhold a price advantage. A valuation gap cannot establish the actual fee difference. Keep the annual wage line separate.
 
-Budget edits follow Explorer's shared Apply and Cancel rules. With no cap omit the check. Compare quotes opens local entry for dated asking prices and requested wages from FM. Keep incomplete terms visible and preserve the imported ranges. Only compare complete, compatible quotes under ST01. No automatic contact with clubs or remote processing.
+Budget edits follow Explorer's shared Apply and Cancel rules. With no cap omit the check. Compare quotes opens [recruitment review](recruitment.md) for local entry for dated asking prices and requested wages from FM. Keep incomplete terms visible and preserve the imported ranges. Only compare complete, compatible quotes under ST01. No automatic contact with clubs or remote processing.
 
 Run the [comparison walkthrough](../validation/comparison-ux.md) before accepting the design.

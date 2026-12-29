@@ -28,3 +28,11 @@ Research from 2026-12-29. Local setup checked. First selection verified. ST01 pa
 ## What to record
 
 For each attempt record the input method, game build, save context, exact labels, screenshot-to-row checks, exceptions and time taken. Mark findings as specific to that sample. Keep the raw evidence local and summarize anonymized results in the [validation plan](../validation/plan.md).
+
+## Repeatable own-squad export
+
+The 29-row First Team file used in [My squad](../product/player-comparison.md) included goals and salary but lacked minutes and non-penalty expected goals. A default squad view is a possible cause. The file alone cannot establish which view was used or whether the exporter supports every field.
+
+First test a saved First Team view matching the market striker columns. Include the incumbent and verify the selected row count, identity, minutes, expected goals excluding penalties, shooting and creation fields against the game. Confirm same save, date, competition coverage and units. Flag missing columns before accepting a comparison. Keep previous valid squad data until replacement is confirmed. Repeat after advancing the save and check that player links survive.
+
+If switching views or missing fields still impede repeatable capture, evaluate a dedicated local add-on, mod or exporter extension. Aim for one action to export both scopes as clearly labelled files with a column and row-count check. Test coexistence with Heffem and the existing exporter, preserve manual import and limit extraction to visible data. Feasibility is open. No mod is required for discovery or authorized for development in this study.

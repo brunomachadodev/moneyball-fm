@@ -1,6 +1,6 @@
 # Spec library
 
-Start with [decisions](decisions.md), then read the document that owns the question. Current focus is player comparison from Market explorer. The first striker methodology has been explored on one market snapshot.
+Start with [decisions](decisions.md), then read the document that owns the question. Current focus is shortlist management and recruitment decisions. The first striker methodology has been explored on one market snapshot.
 
 | Question | Source of truth | Status |
 |---|---|---|
@@ -14,6 +14,8 @@ Start with [decisions](decisions.md), then read the document that owns the quest
 | How do we test Explorer? | [Explorer walkthrough](validation/explorer-ux.md) | Dataset checked, UX untested |
 | How do I compare players and terms? | [Player comparison](product/player-comparison.md) | Studies 11-13, proposed |
 | How do we test comparison? | [Comparison walkthrough](validation/comparison-ux.md) | Figures checked, UX untested |
+| How do I investigate saved players and record decisions? | [Shortlist and recruitment](product/recruitment.md) | Studies 14-16 and walkthrough, proposed |
+| How can we simplify own-squad exports? | [Squad capture investigation](data/capture.md#repeatable-own-squad-export) | Deferred, add-on feasibility open |
 | How are projects processed and saved? | [Local projects](architecture/local-projects.md) | Local-only confirmed, format proposed |
 | How will the dashboard be tested? | [UX and file tests](validation/discovery-ux.md) | Expected results, untested UI |
 | What does a session feel like? | [Discovery and comparison](product/workflow.md) | Proposed |
