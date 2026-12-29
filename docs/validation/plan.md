@@ -1,10 +1,10 @@
 # Validation plan
 
-[Core rates checked](second-export.md). Next verify the low-minute discrepancy and shot columns.
+[LaLiga shooting audit](laliga-shots.md) complete. Match scope and duplicated expiry labels remain open.
 
 ## Next session
 
-See [ST01](../data/striker-view.md) for the capture checklist. Confirm language, wage display and capture method. Choose one save and one league. Follow the [capture procedure](../data/capture.md) for 10-20 market rows. Start without squad data. Add one own player only for the comparison test.
+Check five rows against FM, including cup and low-minute players. Identify both Expires columns using tooltips. See [ST01](../data/striker-view.md).
 
 | Step | Activity | Evidence to move on |
 |---|---|---|

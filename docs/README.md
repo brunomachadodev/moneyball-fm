@@ -11,7 +11,8 @@ Start with [decisions](decisions.md), then read the document that owns the quest
 | Can the exporter coexist with Heffem? | [Compatibility review](data/exporter.md) | Selected export verified |
 | What did the first export contain? | [Player Search audit](validation/first-export.md) | Verified for 26 rows |
 | Do exported rates match totals? | [Second export](validation/second-export.md) | One low-minute exception |
-| Which columns go in the first view? | [ST01 striker view](data/striker-view.md) | Core rates tested, shots pending |
+| Are shooting rates usable? | [LaLiga shooting audit](validation/laliga-shots.md) | 125 players, low-minute exceptions |
+| Which columns go in the first view? | [ST01 striker view](data/striker-view.md) | All ten shooting fields captured |
 | Which inputs are needed and what do they mean? | [Field dictionary](data/fields.md) | Proposed |
 | How do we surface a useful lead? | [Striker analysis](analysis/strikers.md) | Hypothesis |
 | How will we test decisions and resolve unknowns? | [Validation plan](validation/plan.md) | Pending |
