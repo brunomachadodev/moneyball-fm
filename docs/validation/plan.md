@@ -1,10 +1,12 @@
 # Validation plan
 
-[LaLiga shooting audit](laliga-shots.md) complete. Match scope and duplicated expiry labels remain open.
+[ST01 experiment](st01-experiment.md) complete for the existing snapshot. The next tests cover football context, actual prices and later performance.
 
 ## Next session
 
 Check five rows against FM, including cup and low-minute players. Identify both Expires columns using tooltips. See [ST01](../data/striker-view.md).
+
+Use the [follow-up protocol](st01-experiment.md) to check the two low-fee leads, the watch group and the goals-only comparison. Keep the original benchmark fixed during budget tests.
 
 | Step | Activity | Evidence to move on |
 |---|---|---|
@@ -29,11 +31,11 @@ Use the [invented market](../product/workflow.md). Keep actual observations sepa
 | Remove all eligible candidates | Explain why the list is empty and which constraint could be revisited. |
 | Reopen a saved lead after switching saves | Notes and decisions belong only to the original save. |
 
-## Open questions in order
+## Questions to revisit after the first experiment
 
-1. Can the chosen view supply comparable minutes and non-penalty xG? Verify units before choosing a profile.
-2. How often are cost fields estimates, ranges or absent? This determines how useful cost comparisons can be.
-3. Does the 900-minute starting point hide good leads? Compare outcomes at 600 and 1,200 minutes.
+1. The view supplies both fields. Do the minutes and NP-xG refer to matching competitions?
+2. None of the nine main leads has both WD fields. How often can we obtain real terms?
+3. After another snapshot, did the 600-899 minute watch group sustain its output?
 4. What performance difference matters enough to pay more? Ask the manager to choose between A and B and explain the choice before designing any scoring weights.
 
 ## Research context and later experiments

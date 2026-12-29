@@ -1,6 +1,6 @@
 # Spec library
 
-Start with [decisions](decisions.md), then read the document that owns the question. Data discovery is underway. The next experiment is a field audit in FM27.
+Start with [decisions](decisions.md), then read the document that owns the question. The first striker methodology has been tested against one market snapshot. Future performance and negotiated prices remain unverified.
 
 | Question | Source of truth | Status |
 |---|---|---|
@@ -14,7 +14,8 @@ Start with [decisions](decisions.md), then read the document that owns the quest
 | Are shooting rates usable? | [LaLiga shooting audit](validation/laliga-shots.md) | 125 players, low-minute exceptions |
 | Which columns go in the first view? | [ST01 striker view](data/striker-view.md) | All ten shooting fields captured |
 | Which inputs are needed and what do they mean? | [Field dictionary](data/fields.md) | Proposed |
-| How do we surface a useful lead? | [Striker analysis](analysis/strikers.md) | Hypothesis |
+| How do we surface a useful lead? | [Striker analysis](analysis/strikers.md) | Proposed v0.2 |
+| What changed the shortlist? | [125-player experiment](validation/st01-experiment.md) | Observed in one save |
 | How will we test decisions and resolve unknowns? | [Validation plan](validation/plan.md) | Pending |
 
 ## Maintaining the library

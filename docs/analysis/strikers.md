@@ -1,25 +1,59 @@
-# Finding scoring threats at a reasonable price
+# ST01 | Who is worth scouting for scoring chances?
 
-Hypothesis for a first discovery profile. Test with the [worked example](../product/workflow.md) and [field dictionary](../data/fields.md). This profile measures the chances a striker gets. It cannot establish finishing talent or predict output after a transfer.
+**Proposed methodology v0.2** | 29 December 2026. Tested descriptively on [one 125-player snapshot](../validation/st01-experiment.md). Rules are proposals under the [confirmed product direction](../decisions.md). They have not been validated against later performances or actual deal prices.
 
-## Define the market
+The first search asks which central strikers got valuable chances often enough to investigate at the prices shown. Keep performance, playing style, price and evidence separate. The dashboard should explain the next scouting action. The table should let the manager audit or challenge it.
 
-1. Compare central strikers in the same league, season and competition scope. Flag mixed-position appearances. Show the size and limits of the imported pool.
-2. Start with 900 minutes for ranked players and a separate watch group below that. This is a convenient ten-match threshold, not statistical proof. Repeat at 600 and 1,200 minutes and inspect changes. Show minutes and shots alongside rates.
-3. Compute NP-xG/90 as total NP-xG times 90 divided by minutes. Use a supplied rate directly if verified. Rank by this one measure for this one need. Shots/90 and xG/shot explain the result and overlap with it, so adding weights for both would reward similar evidence repeatedly. Avoid reading a short conversion streak as sustainable finishing ability.
-4. For a broad sample, consider showing the percentage of comparable players below the selected player, with half credit for ties. Exclude the selected player from their own comparison. Freeze peers before price filters. For small samples use raw rates only. The minimum peer count remains open.
+## 1. Performance | Start from comparable opportunities
 
-## Find value without a starter
+- Select a save, season, match scope, division and central striker eligibility. Deduplicate, exclude own-club rows and keep mixed positions visible with a flag. ST (C) eligibility does not tell us how many minutes someone played there. A division label alone cannot establish league-only match statistics.
+- Freeze the reference population before financial or shortlist filters. Use the evidence rules below. Show both the number imported and the number ranked. If period or competition coverage is uncertain, label results provisional within the imported pool. Never silently combine incompatible periods.
+- Rank by non-penalty expected goals per 90 minutes (NP-xG/90). Check the exported rate against 90 times total NP-xG divided by positive minutes. Keep the validated displayed rate at two decimals, including ties. Avoid splitting ties using rounded inputs. If only a total exists, derive a two-decimal rate and mark it calculated. If only a rate exists, require verified units and period.
+- Start the scouting list at the 75th percentile (P75) of eligible rates, inclusive of ties. For a sorted list of N values, count from zero and interpolate linearly at 0.75 times (N minus 1). Use the same rule for other quartiles. For fewer than 20 eligible peers, show raw comparisons and let the manager choose a numerical minimum. The 20-player safeguard is provisional. No need to fill a quota.
+- Display goals/90 as an outcome check. Finishing streaks, penalties and team service complicate interpretation. Do not award extra points for goals, conversion or overperformance. Do not assume a shortfall guarantees future improvement.
 
-- Check fee and wage separately against any supplied limits. A lower bound above either applicable cap means over budget. A range crossing a cap or missing terms means verify. A current wage or estimated value is provisional even when it looks affordable. No caps means no budget exclusion.
-- Among candidates with comparable quoted terms, flag alternatives that match or beat another player's output while costing no more in both fee and wages, with at least one strict improvement. Retain all rows in the table. Never combine different units into a single price.
-- From the remaining options show the output leader and the cheaper trade-offs with explicit gaps. A rock-bottom fee alone cannot establish value. If only estimates exist, show provisional comparisons separately. If prices are missing, surface performance leads to price-check. Never force a winner.
-- For example, a player at 0.40 NP-xG/90, EUR 2m and EUR 20k/week is less attractive on all three measures than B at 0.45, EUR 1.6m and EUR 18k/week. A at 0.48, EUR 3.8m and EUR 23k/week offers more output at a higher cost. Show A and B together.
+The design builds on [StatsBomb's discussion of chance generation](https://blogarchive.statsbomb.com/articles/soccer/a-beginners-guide-to-analyzing-players-using-stats/) and [role-specific recruitment](https://blogarchive.statsbomb.com/articles/soccer/using-statsbomb-iq-for-player-recruitment-forwards/). The thresholds here are local experiments.
 
-## Optional comparison
+## 2. Playing profiles | Explain where the output came from
 
-Subtract the own player's rate from the candidate's rate. Keep market order and eligibility unchanged. If periods, roles or leagues differ, flag context and suppress an upgrade conclusion. With insufficient minutes show a sample warning. Do not compare the own player's historical purchase fee to a new quote as if both were current.
+Use independent descriptions. A player may qualify for several or none. Calculate each P75 on valid data for that metric in the same reference group. Show the raw measure, comparator and sample size. Suppress tags when fewer than 20 have valid data for that metric.
 
-Recheck the result in FM. Service quality, team dominance, substitute usage and tactical responsibilities affect output. A tiny difference can be noise. No automatic signing verdict, cross-league conversion or claim of proven market mispricing.
+| Description | Trigger | In-game question |
+|---|---|---|
+| Frequent shooter | Shots/90 at or above P75 | Can our team supply that many attempts? |
+| High-quality chances | xG/shot at or above P75 with positive shots | Does the player get close chances or benefit from penalties? |
+| Creates for others | xA/90 at or above P75 | Does the creation come centrally, from wide areas or set pieces? |
 
-[StatsBomb's player analysis guide](https://blogarchive.statsbomb.com/articles/soccer/a-beginners-guide-to-analyzing-players-using-stats/) motivates expected goals and sample checks. Its [forward recruitment walkthrough](https://blogarchive.statsbomb.com/articles/soccer/using-statsbomb-iq-for-player-recruitment-forwards/) explains how a tactical brief changes the metrics and peer group. These real-football methods are hypotheses for FM27. Their predictive power in the game still needs testing.
+Use all-shot measures as exported. They may include penalties. Never multiply them to infer non-penalty output. Show penalty attempts, starts/substitutions, shots, conversion, on-target share and outside-box attempts as context. No inferred attributes or tactical role labels. High shot volume and shot quality already help explain NP-xG/90. Adding them to a weighted sum would double-count much of the evidence.
+
+## 3. Value | Ask what the extra fee buys
+
+1. Apply the performance floor first. Below-floor players remain searchable. A low fee alone never qualifies a player. A free transfer still needs a wage and signing-cost check.
+2. Keep the [field dictionary](../data/fields.md) distinctions. Transfer value is an estimate. Current salary is context. A dated fee quote and expected incoming wages belong in separate fields. Verify clause eligibility and expiry before using a clause. Treat Not for Sale as unavailable, not zero. Compare like currencies and pay periods.
+3. For each supplied cap, an upper bound at or below the cap passes that screen. A lower bound above it fails. A crossing range or missing figure requires verification. Without a cap do not exclude on that dimension. Any failed constraint takes precedence. Estimated terms always stay provisional. Missing demands mean total affordability is unknown.
+4. Among eligible leads with numeric estimates, show the best output for each increase in the upper fee estimate. A lead is redundant for this view if another has equal or higher output and an equal or lower upper estimate, with at least one strict improvement. Keep all rows and show both ends of ranges. Overlapping ranges do not establish which quote will be cheaper. Compare lower bounds as a sensitivity check. Never hide an alternative in a different requested style.
+5. Once fee AND incoming wage quotes are available, compare quoted players separately. Deprioritize one only if another matches or beats its output while costing no more in both dimensions, with one strict advantage. Keep incomplete terms in a verification list. Do not add annual wages directly to fees or compare an incumbent salary with an incoming demand as if equivalent.
+
+## 4. Confidence | Show the reason for uncertainty
+
+| Exposure | Treatment |
+|---|---|
+| Zero minutes or missing essential evidence | Keep row with a reason. No rate or ranking. |
+| 1-599 minutes | Early evidence. Inspect manually, exclude from default suggestions. |
+| 600-899 minutes | Watch if output reaches the frozen main floor. Compare with the same budget rules. |
+| 900+ minutes | Include in the benchmark when rates are valid. Show minutes, shots, appearances and any context warnings. |
+
+Flag fewer than 20 shots for extra review of shot-based measures. Keep the player in the minutes-qualified group. Label unusual substitute usage and multi-position eligibility for follow-up. Show when a one-shot change could move a player across the screen. Never describe these thresholds as statistical confidence levels.
+
+A rate mismatch beyond half the displayed unit triggers review. First check whether rounding of the total could explain it. Keep original and calculated values separate. Exclude unresolved primary-rate conflicts from automated ranking, suppress only the affected tag for secondary conflicts. Never use zero attempts as evidence of poor conversion. Rebuild the reference group if the manager explicitly changes the exposure rule.
+
+## 5. Recommendations | Give a reason and a next action
+
+- **Check terms** for strong output with uncertain price or wages. Show the leading option, a lower-cost alternative, and the cost and output differences. If the highest-output option is also cheapest, show it once.
+- **Scout** when the manager wants to investigate the football fit or terms are credible. State one tactical question based on the player's profile. Never imply a signing verdict.
+- **Watch** promising short samples separately. Give a concrete recheck trigger such as 900 minutes or a new start. Keep interest, price and exposure reasons visible together.
+- **No qualifying lead** is valid. Explain whether the blocker was performance, exposure, availability or budget. Never quietly relax a limit. Scout, Watch and Pass remain the manager's saved decisions. Suggested actions must not overwrite them.
+
+Start each card with the proposed action, rate versus peer median, minutes and shots, distinguishing profile, fee range and demand status, key caveat and one follow-up. Link to the same filtered rows in the table. See [tested examples](../validation/st01-experiment.md).
+
+Optional own-player comparison subtracts the pinned player's rate from the market lead's rate. Pinning never changes the market, shortlist or benchmark. With incompatible scope or thin evidence show the caveat and suppress an upgrade claim. Keep the [small invented workflow](../product/workflow.md) as a separate manual-comparison test.
