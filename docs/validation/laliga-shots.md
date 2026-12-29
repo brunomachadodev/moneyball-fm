@@ -20,4 +20,4 @@ All 125 names are distinct, with ST (C) eligibility and LaLiga division. There a
 
 Eight players with shots and 22-66 minutes show zero Shot/90. Five with shots at 76-84 minutes have valid rates. No universal 90-minute cutoff. Preserve displayed rates, flag mismatches and label any recalculations separately. All 31 at 900+ minutes pass the tested rate checks.
 
-Two columns share the header Expires (positions 23 and 38, counting from one). Preserve both by position until matched to their FM column tooltips. Verify the competition scope and spot-check five rows, including a cup player and a low-minute discrepancy, before using league percentiles. See [ST01](../data/striker-view.md).
+Two columns share the header Expires (positions 33 and 38, counting from one). Preserve both by position until matched to their FM column tooltips. Verify the competition scope and spot-check five rows, including a cup player and a low-minute discrepancy, before using league percentiles. See [ST01](../data/striker-view.md).

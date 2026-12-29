@@ -20,13 +20,15 @@ Proposed extension is .moneyball.json. Suggested name is save alias, market and 
 
 ## Version 1 contents in plain language
 
+The [JSON v1 contract](project-format.md) owns property names, evidence types, reference constraints and the reopen sequence. See the [domain model](../data/domain-model.md) for ownership.
+
 | Section | Carry forward | Reason |
 |---|---|---|
 | Format | File type, format version, save time, project identity and analysis rule version | Detect incompatible files and avoid unexplained ranking changes. |
 | Market | Save alias, optional club, game date, season, scope warnings, currency, pay period and optional comparison player | A file creation date cannot establish a game season. |
 | Input | Source file digest, row count, mapping by column position and original label, imported values used for analysis and their original text, units and missing markers | Support offline recalculation and source inspection. Both Expires headers stay distinct. Omit unrelated attributes, portraits, full disk paths and the original CSV binary. |
 | Identity | Persistent project-local IDs for snapshots, players and rows, source ID when trustworthy, explicit links to notes and quotes | A player's name or the source file checksum alone cannot identify them across different imports. |
-| Workspace | Active view, return destination, active review player ID, filter mode (top quarter or fixed minimum), explicit fixed value when set, overlap choice per view, sort endpoint and direction, [Explorer presets](../product/market-explorer.md), field order and visibility, search, row scope, profile, benchmark settings, budgets, sort, filters, selection, comparison tab and ordered player IDs, pinned comparison and expanded sections | Restore the manager's position. Do not carry temporary focus or machine-specific layout dimensions. |
+| Workspace | Active view, return destination, active review player ID, filter mode (top quarter or fixed minimum), explicit fixed value when set, overlap choice per view, sort endpoint and direction, [Explorer presets](../product/market-explorer.md), search, row scope, profile, benchmark settings, budgets, sort, filters, selection, comparison tab and ordered player IDs, pinned comparison and expanded sections | Restore the manager's position. Do not carry temporary focus or machine-specific layout dimensions. |
 | Decisions | Shortlist membership, Scout/Watch/Pass decisions, notes, dated quotes, corrections and provenance | Keep the manager's judgement independent from calculated suggestions. |
 | Integrity | Digest algorithm, canonicalization version and project checksum | Detect accidental changes and support reproducible round trips. |
 

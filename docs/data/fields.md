@@ -1,8 +1,10 @@
 # Field dictionary
 
+See the [domain model](domain-model.md) for ownership and the [market input contract](market-contract.md) for observed source positions and normalization.
+
 Logical fields for [capture](capture.md). See [observed headers](../validation/first-export.md) for the initial selection. See the [rate checks](../validation/second-export.md) for match statistics.
 
-**Minimum for discovery**. Identify a player and establish position, competition and period from the row or snapshot. Require minutes and a verified performance measure for ranking. A market with no price evidence can show performance only. A cost comparison needs comparable prices. Own-player data is optional.
+**Minimum for discovery**. Identify a player and record position, competition and period from the row or snapshot. Mark unknown match scope explicitly and allow only provisional within-export analysis until confirmed. Require minutes and a verified performance measure for ranking. A market with no price evidence can show performance only. A cost comparison needs comparable prices. Own-player data is optional.
 
 | Purpose | Fields | Handling |
 |---|---|---|
@@ -12,7 +14,7 @@ Logical fields for [capture](capture.md). See [observed headers](../validation/f
 | Check cost | Transfer value low/high, current wage, pay period, currency, contract expiry, transfer status | Keep estimates separate from asking fee and expected wage demands. Accept missing values. |
 | Decide | Optional own player, optional caps, reported terms, notes, disposition | Manager inputs. Preserve date and source of each quote. |
 
-Test localized decimals and thousands separators, abbreviated millions, weekly versus annual wages, unknown markers, genuine zeros and repeated exports. Normalize annual wages by dividing by 52. Never mix currencies without a known conversion. Treat a free agent's fee as zero only if confirmed, and flag signing costs.
+Test localized decimals and thousands separators, abbreviated millions, weekly versus annual wages, unknown markers, genuine zeros and repeated exports. Annualize weekly wages by multiplying by 52. Divide annual pay by 52 only for weekly display. Never mix currencies without a known conversion. Treat a free agent's fee as zero only if confirmed, and flag signing costs.
 
 ## Interpretation checks
 

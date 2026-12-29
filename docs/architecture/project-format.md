@@ -1,0 +1,82 @@
+# Portable project | JSON v1 proposal
+
+**Design contract, no implementation.** A single UTF-8 .moneyball.json document carries the applied investigation. [Local projects](local-projects.md) owns file actions, privacy, digest calculation and recovery policy. [Domain model](../data/domain-model.md) owns relationships. [Input contract](../data/market-contract.md) owns field meanings. This proposal specifies property names and validation without requiring an executable schema or a technology stack.
+
+## Envelope
+
+All named top-level properties are required. Use empty arrays for no records and explicit null for absent optional values. Objects below use the listed members unless explicitly optional. Collections of records are arrays. Each ID is a nonempty opaque string, unique within its entity collection. All references are local. No IDs depend on display names, current table positions or disk paths.
+
+| Property | JSON type | Required contents |
+|---|---|---|
+| format | string | Fixed value moneyball-fm |
+| formatVersion | integer | 1. Governs document structure. |
+| savedAt | string | UTC timestamp including seconds and trailing Z. File time only. |
+| project | object | id, saveAlias, ownClub (nullable), currency (EUR), displayPayPeriod (year or week). The alias is for people, never a cross-file key. |
+| rules | object | profileId (ST01), methodVersion (proposed 0.2 as a string), mappingVersion (1). Preserve the analytical version separately from the format. |
+| market | object | One accepted market source containing its scope, mapping and observations. |
+| squad | object or null | Optional independent manual or CSV source with exactly one retained own-player observation. |
+| players | array | Player records with id, externalNamespace and externalId. Both external fields are null unless verified together. Read display context from the linked row. |
+| reviews | array | At most one applied review per market player, including reviews without membership. |
+| quotes | array | Dated, player-specific price and wage statements. No example quotes in a new project. |
+| corrections | array | Explicit overrides of evidence with original values retained in place. |
+| workspace | object | Applied settings, navigation and targets described below. |
+| integrity | object | algorithm (SHA-256), canonicalization (RFC 8785), digest (64 lowercase hexadecimal characters). Omit only the digest property when computing the project checksum. |
+
+Dates in the game use YYYY-MM-DD calendar strings where exact, independent of savedAt. A season or an imprecise period stays labelled text. Unknown dates are null. Save as writes an independent copy of the same investigation and retains its internal IDs. A newly imported market receives a new project ID. Never synchronize or merge copies automatically.
+
+## Source and observation structure
+
+| Object | Members and invariants |
+|---|---|
+| Source | id, kind (marketCsv, squadCsv or manualSquad), sourceDigest, rowCount, expectedCount, partialAccepted, scope, columns and rows. Original byte digest for CSV. For manual input use a null digest, one row and an empty column map. expectedCount is nullable. partialAccepted records explicit acknowledgment of a count discrepancy. |
+| Scope | saveAlias, gameDate, season, period, competitions, division, coverage, language, currency, payPeriod, gameBuild and exporterVersion. competitions is a list of labels. Unknown scalar metadata is null. coverage is unconfirmed or confirmed. Confirmation needs evidence of matching period and competitions. Do not upgrade scope from a division label. |
+| Column | position (positive integer, one-based), label (exact text), field (mapped key or null), treatment (mapped, unresolved or ignored). Preserve the ordered list and repeated labels. Resolve a column by source ID and position. |
+| Row | id, recordNumber, playerId, resolution, context, performance and financials. Data records count from one after the header. The market retains all rows. Squad retains one selected row with its original record number and original source count. Manual row uses recordNumber 1. |
+| Resolution | representative, duplicate or unresolved. Unresolved rows have a null playerId. A duplicate points to the same player as its single representative. All linked IDs must exist. A known player with missing statistics can still have an inspectable representative row. |
+| Evidence groups | context, performance and financials are objects keyed by the [mapped fields](../data/market-contract.md). Identity context lives under context. Each retained field contains one evidence cell. An absent optional column has no field entry. Manual fields use the same keys. Ignored values are never embedded. |
+| Evidence cell | columnPosition, raw, state, value, unit and reason. Preserve exact decoded CSV text including empty strings, dashes and original decimal formatting. Manual cells have a null columnPosition and retain entered text. A state other than known requires a reason and a null normalized value. |
+| Correction | id, sourceId, rowId (null for scope), field, replacement, reason, source and recordedAt. Target a mapped field or scope member in this source only. Use the same normalized type as the target and keep replacement evidence separate. At most one active correction per target. Do not redirect IDs, change ownership or turn guesses into imported evidence. |
+
+For a CSV source, rowCount is the number of logical records read. Column positions must be consecutive and row numbers unique within the source. Each retained cell must agree with the mapped column. An unresolved column retains a unique inspection key such as expirySourceA, raw text and state unresolved without asserting its meaning. Reject duplicate mapped keys or ambiguous positional references. Recheck normalized values against their source and mapping on load. A supported file with a contradiction requires explicit review before using the affected evidence.
+
+### Value conventions
+
+- Known counts, ages, minutes and percentages reported as whole numbers use integers. Decimal measurements, including rates, use base-ten strings with a decimal point when fractional, no grouping or exponent. Preserve precision independently in raw. Signed overperformance is allowed. A percentage is stored in points. Text retains Unicode spelling. Record a meaningful unit such as minutes, goals, per90, perShot or percent, or null for text.
+- States are known, unknown, unavailable, notApplicable, invalid and unresolved. Keep the raw marker to distinguish blank from dash. Interpret N/A as notApplicable only with confirmed meaning. Otherwise use unknown. A known numeric zero survives. Whether a known observation is usable for a rate or comparison is derived separately.
+- A money value stores currency, lowMinor, highMinor and period. Use nonnegative integer euro cents within the exactly representable JSON integer range through 9,007,199,254,740,991. Require ordered bounds. A single value repeats its amount at both ends. Period is once for transfer amounts, year or week for wages. No automatic conversion between currencies. Check bounds before annualizing. Each of the two demand columns carries its own point amount if known. Combine only compatible endpoints.
+- For example, B's transfer range is 50,000,000 to 520,000,000 cents and current annual pay is 309,000,000 cents. C's range is 2,400,000,000 to 3,000,000,000 cents. A EUR 25m cap is 2,500,000,000 cents. Separators here are for human reading. JSON integer tokens have no separators.
+
+## Manager records
+
+| Object | Members and invariants |
+|---|---|
+| Review | playerId, shortlisted (boolean), decision (null, scout, watch or pass), note (verbatim string, including empty), activeAskingPriceId and activeWageRequestId (nullable). No review means unbookmarked, undecided, no note and no selected terms. To review is the label for an undecided shortlisted player. |
+| Quote | id, playerId, kind (askingPrice or wageRequest), amount (money point), gameDate, source (nonblank text), recordedAt (UTC timestamp). An asking price is once. A wage requires a pay period. A quote references a market player with a review. |
+| Active term | The review's selected quote must exist and match both player and kind. Preserve superseded observations. Null means no current request of that kind. Never select by array order, name, latest file date or lowest amount. |
+
+A missing quote is represented by an empty collection or null selection. Never manufacture a zero-price observation. A historical note is still a note. Derive missing-term prompts separately. The decision and shortlist fields are independent of quote presence. Editing a non-bookmarked candidate must remain recoverable through that player's review.
+
+## Workspace
+
+These required groups preserve intent even when two screens look identical. Boolean options must remain explicit. Use null for an unset cap, optional target or empty slot. A numeric zero cap is meaningful.
+
+| Group | Persisted choices |
+|---|---|
+| benchmark | division, position (ST C), minimumMinutes, thresholdMode (topQuarter or fixed), fixedMinimum (decimal string required only in fixed mode, otherwise null). Use confirmed source scope. The effective percentile is derived. |
+| budget | transferCap and annualWageCap as nullable money points, once and year respectively. Shared across views. |
+| discover | includeOverlaps. Ignore the flag while no transfer budget is set. |
+| explorer | preset (compact, shooting or financials), search, rowScope (results, eligible or imported), maximumAge, includeOverlaps, keepUnknownWages, sortField, sortEndpoint (lower, upper or null), sortDirection (ascending or descending). Persist the applied per-view overlap choice even if Discover differs. Fixed presets use the recorded version's field layout. |
+| comparison | leftPlayerId, rightPlayerId, opponent (market or squad), tab (performance or costs), origin (discover, explorer, shortlist or null). Both market references are nullable and distinct when populated. A squad overlay requires a left candidate and attachment. Keep the right market ID during the overlay. |
+| navigation | view (discover, explorer, comparison or shortlist), returnView, inspectedPlayerId, reviewPlayerId, shortlistFilter, rowAnchorId and expandedSections. Use nullable references and stable section names. A row anchor names a row in the market. A review may return to comparison, which uses its own origin for the next Back. No circular return chains. |
+
+Opening a comparison requires a valid pair or an active squad overlay. A single market selection can remain in the tray on another screen. Treat filtered-out players as valid references. If an anchor is hidden, explain the exclusion and focus a named fallback. A missing referenced identity is a file error. No pair means no comparison return link. Store the active review separately from the inspected player and comparison slots.
+
+## Reopening contract
+
+1. Read into a temporary candidate. Validate the envelope and integrity per [local projects](local-projects.md). Reject duplicate object keys, malformed numbers, unknown structural versions and unresolved required references without replacing the active project. Do not silently discard unknown data and resave it.
+2. Validate types, units, dates, source shape, uniqueness, ownership and state combinations. Preserve recoverable source evidence flagged invalid. A structurally invalid file is different from a valid file containing an unavailable statistic.
+3. Resolve the recorded mapping and analytical rules. If the structure is supported but the analysis version is unavailable, offer read-only evidence and explicit migration to a copy. Keep the original untouched. Never silently substitute the current rule set.
+4. Apply valid corrections and recompute scope warnings, rates, exclusions, benchmark, filtered results, card reasons, cost checks and next actions. Restore navigation after resolving identities. Only then offer replacement of unsaved work.
+5. Exclude drafts, undo stacks, computed scores, cached row order, filesystem paths, portraits, unrelated CSV cells and the source file binary. A verified reopen requires only the portable file and a compatible local app. A file digest provides no confidentiality.
+
+See the [acceptance mapping](../validation/contract-checks.md). No serialized file or interoperability result is asserted by this proposal.

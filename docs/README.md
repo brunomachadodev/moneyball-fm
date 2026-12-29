@@ -1,12 +1,16 @@
 # Spec library
 
-Start with [decisions](decisions.md), then read the document that owns the question. Current focus is the proposed MVP and its acceptance checks. The first striker methodology has been explored on one market snapshot.
+Start with [decisions](decisions.md), then read the document that owns the question. Current focus is the proposed domain model, import contract and portable project format. The first striker methodology has been explored on one market snapshot.
 
 | Question | Source of truth | Status |
 |---|---|---|
 | What has the manager chosen? | [Decision history](decisions.md) | Confirmed |
 | What is essential for the first release and what can wait? | [MVP scope and priorities](product/mvp.md) | Proposed release boundary |
 | How will we know the MVP is ready? | [MVP acceptance](validation/mvp-acceptance.md) | A1-A12, live checks pending |
+| How are people, observations and decisions related? | [Domain model](data/domain-model.md) | Proposed entity boundaries and invariants |
+| What does each exported column mean? | [Market input contract](data/market-contract.md) | 42 positions checked, semantics partly provisional |
+| What must a portable file contain? | [Project JSON v1](architecture/project-format.md) | Proposed document structure |
+| Which acceptance checks depend on the contract? | [Contract review](validation/contract-checks.md) | Source audit complete, round trips pending |
 | How does one investigation continue across two sessions? | [V3 connected journey](product/journey-v3.md) | Six static studies, proposed |
 | Which v3 interactions have evidence and what remains untested? | [V3 interaction validation](validation/v3-interactions.md) | CSV checks and two independent reviews, prototype pending |
 | Where does the full recruitment journey break down? | [Independent journey review](validation/journey-review.md) | Studies 01-16 reviewed, revisions proposed |

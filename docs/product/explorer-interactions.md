@@ -32,7 +32,7 @@ After applying the draft, choose Financials and explicitly sort by the upper end
 - Keep Player, Minutes and the qualified rate visible. Label the sort endpoint and direction. Allow a switch to Lower end. With only six rows shown, the visible median is 0.47. The benchmark remains 0.39.
 - All six incoming wage ranges are missing. Replace a column of six identical Unknown labels with one visible statement. Offer the column under Columns. If any demands are present show their range and explicitly mark the missing ones. Treat a confirmed zero as distinct from Unknown.
 - Annual / Weekly affects wage labels and amounts only. Divide annual amounts by 52 before display rounding. Keep original units, decision thresholds and rankings stable. Clearly distinguish current pay from the wage being requested.
-- Keep the duplicate Expires headers at source positions 23 and 38 out of default contract columns until matched in FM. Retain them by position in View imported stats. One selected row has a EUR 40m foreign-club clause. Its scope and applicability need verification. Never use it as the offered fee. When verified, label clause amount, condition and expiry together. Offer contract fields via Columns when usable.
+- Keep the duplicate Expires headers at source positions 33 and 38 out of default contract columns until matched in FM. Retain them by position in View imported stats. One selected row has a EUR 40m foreign-club clause. Its scope and applicability need verification. Never use it as the offered fee. When verified, label clause amount, condition and expiry together. Offer contract fields via Columns when usable.
 
 ## 10 | Customize a preset
 

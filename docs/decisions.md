@@ -58,3 +58,9 @@ The [CSV and static walkthrough](validation/v3-interactions.md) reproduced the s
 ## MVP scope and acceptance | Proposed after v3 validation
 
 The [release proposal](product/mvp.md) prioritizes a single personal-save striker investigation that resumes offline. Explorer, market comparison and one optional incumbent are included. Squad automation, extra analysis views and history across snapshots are deferred. The [acceptance criteria](validation/mvp-acceptance.md) make the last UX and QA findings release checks, including named edits, explicit bookmarking, filter identity, draft protection and verified recovery. The CSV supports the numerical examples. Live behavior and spreadsheet time savings remain unverified. D01-D07 stand unchanged.
+
+## Data contract and domain model | Proposed v1
+
+The [domain model](data/domain-model.md) separates player identity, observed evidence, manager decisions and workspace selection. The [input map](data/market-contract.md) preserves duplicate headings by position. A source recheck corrected the expiry positions to 33 and 38 in this market export. Position 23 is Shots. Their precise expiry meanings remain open.
+
+The [portable JSON proposal](architecture/project-format.md) retains versioned inputs, ordered references, independent terms and applied choices. Recompute analytical results after validation. The [contract review](validation/contract-checks.md) maps these proposals to A1-A12. D06 remains confirmed. No schema implementation, stack choice or file round trip is implied.

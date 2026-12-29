@@ -1,5 +1,7 @@
 # MVP acceptance | Evidence required for release
 
+See the [contract review](contract-checks.md) for source observations and file expectations mapped to A1-A12.
+
 **Proposed criteria. All live checks pending.** The [MVP boundary](../product/mvp.md) defines the release. The [v3 CSV walkthrough](v3-interactions.md) establishes reference values only. The [independent reviews](journey-review.md) and the two reviewers in the last v3 round identified risks. A screenshot or a correct calculation alone cannot pass these tests.
 
 Use the original 125-row, 42-column [LaLiga market](st01-experiment.md), the 29-row incomplete First Team sample, and B and C from [v3](../product/journey-v3.md). Start each independent branch from a clean copy. Unless changed explicitly use 900 minutes, Top quarter, EUR 25m with overlaps and no wage cap. All money below is in EUR millions. Never populate real saves with test quotes.
@@ -8,7 +10,7 @@ Use the original 125-row, 42-column [LaLiga market](st01-experiment.md), the 29-
 
 ### A1. Recover from a bad import
 
-Open the squad file as a market while a valid project is active. Identify the missing minutes and expected goals excluding penalties. An all-shot column alone cannot satisfy that measure. Cancel or retry without replacing the current analysis. Flag a supplied FM count that differs from the read count. On the valid CSV show row count, units, both same-named expiry fields by position and selectable scope review. Keep unsupported amounts out of budget checks.
+Open the squad file as a market while a valid project is active. Identify the missing minutes and expected goals excluding penalties. An all-shot column alone cannot satisfy that measure. Cancel or retry without replacing the current analysis. Flag a supplied FM count that differs from the read count. On the valid CSV show row count, units, both same-named expiry fields at positions 33 and 38 in this export and selectable scope review. Keep unsupported amounts out of budget checks.
 
 ### A2. Discover without dependencies
 

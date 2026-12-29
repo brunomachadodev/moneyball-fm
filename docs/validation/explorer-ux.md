@@ -14,7 +14,7 @@ Ask the manager to identify a player with a low estimated fee, investigate how t
 | Switch to Financials | Both 0.54 rows keep their identity. Their valuation ranges are EUR 24-30m and EUR 94-142m. All nine lack incoming wage demands. Current salaries stay distinct. |
 | Sort on ascending upper fee | The first two upper values are EUR 2.5m and EUR 5.2m. Sorting on the lower value reverses those two. The ranges overlap. |
 | Restore Compact and the original sort, then inspect B | Row six opens. The delta is +0.08 versus the original 31 peers. With 1,534 minutes and 8.07 NP-xG, the rate rounds to 0.47. Current salary is known and incoming wage is unknown. |
-| Inspect the source and return | Confirm the two Expires headings at positions 23 and 38 remain distinct. Return to the same player, then the same row. |
+| Inspect the source and return | Confirm the two Expires headings at positions 33 and 38 remain distinct. Return to the same player, then the same row. |
 | Toggle the bookmark and switch to Discover | One shared membership change, no automatic Scout verdict. Closing the drawer alone leaves decisions intact. |
 
 ## Boundaries and recovery
