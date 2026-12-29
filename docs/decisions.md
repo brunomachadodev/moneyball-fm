@@ -54,3 +54,7 @@ The [six v3 studies](product/journey-v3.md) apply the journey review to one mark
 ## V3 interaction validation | Findings and proposed corrections
 
 The [CSV and static walkthrough](validation/v3-interactions.md) reproduced the six candidates and found identical results can conceal different filter rules. The [proposed amendments](product/journey-v3.md) clarify named quote targets, drafts, notes and the filter choices to restore. Two independent reviews challenged the flow. No live interaction, save or recovery test has passed yet.
+
+## MVP scope and acceptance | Proposed after v3 validation
+
+The [release proposal](product/mvp.md) prioritizes a single personal-save striker investigation that resumes offline. Explorer, market comparison and one optional incumbent are included. Squad automation, extra analysis views and history across snapshots are deferred. The [acceptance criteria](validation/mvp-acceptance.md) make the last UX and QA findings release checks, including named edits, explicit bookmarking, filter identity, draft protection and verified recovery. The CSV supports the numerical examples. Live behavior and spreadsheet time savings remain unverified. D01-D07 stand unchanged.

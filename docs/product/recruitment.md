@@ -1,5 +1,7 @@
 # Shortlist and recruitment decisions
 
+For the [MVP](mvp.md), use the integrated v3 shortlist editor and Costs comparison. The separate decision screen and batch editor remain historical studies.
+
 **Proposed studies 14-16.** Continue from [player comparison](player-comparison.md). The [LaLiga snapshot](../validation/st01-experiment.md) supplies match results and transfer values. The saved subset, notes, manager decisions and quoted terms are examples. Keep named images and exports outside Git.
 
 ## 14 | Shortlist
@@ -22,11 +24,11 @@ Place read-only evidence on the left and Record terms on the right. B's EUR 3.09
 
 - Allow a note or decision alone. A supplied amount needs an in-game date, source, currency and explicit wage period where applicable. Record separate observations for a club price and an agent request received at different times. Retain history and allow inspection of each source and date.
 - Blank means unknown. Preserve explicit zero, reject negatives and flag incompatible units. A later note or partial quote must never erase the other amount. Keep unconfirmed estimates separate from requests.
-- Save review applies the draft to the local workspace. Cancel discards the draft. Warn before leaving with edits. Save project writes the [portable local file](../architecture/local-projects.md). Neither action changes FM.
+- Apply review updates the workspace. Cancel in a pending navigation or save prompt preserves the draft. Discard only on explicit choice. See [draft handling](journey-v3.md). Save project writes the [portable local file](../architecture/local-projects.md). Neither action changes FM.
 
 ## 16 | Recruitment decision
 
-Compare quotes from Trade-offs carries the ordered pair here. Shortlist selection opens the same review with Shortlist as the return destination. For missing terms offer Record terms and return to the pair after editing. Let the manager decide with partial information. Withhold a complete deal comparison until both sides have compatible evidence under [ST01](../analysis/strikers.md).
+In v3, Compare quotes retains the ordered pair in Costs. Shortlist selection opens the same review with Shortlist as the return destination. For missing terms offer Record terms for [player] and return to the pair after editing. Let the manager decide with partial information. Withhold a complete deal comparison until both sides have compatible evidence under [ST01](../analysis/strikers.md).
 
 **Illustrative quotes only.** The export contains no verified asking prices or wage requests for this pair. Keep the example banner on the study. Never seed a personal project with these numbers.
 
@@ -39,14 +41,14 @@ Compare quotes from Trade-offs carries the ordered pair here. Shortlist selectio
 
 B's asking price is EUR 22m lower. His requested annual wage is EUR 1.5m higher. C leads by 0.07 expected goals per 90 excluding penalties. None of these establishes an agreed fee, payment schedule or total cost. Check the wage limit independently if supplied. Show the quote date and source on inspection. Never replace missing quotes with current pay or valuation endpoints.
 
-Save decisions applies both choices together with Undo. Changing a budget or refreshing the import never changes a manager decision. Keep both candidates visible when one exceeds budget. Give each selector a player-specific accessible name, expose status in text and support keyboard return to the originating row.
+Apply review changes only the named player with Undo. Changing a budget or refreshing the import never changes a manager decision. Keep both candidates visible when one exceeds budget. Give each selector a player-specific accessible name, expose status in text and support keyboard return to the originating row.
 
 ## Walkthrough before acceptance
 
-1. Start with no squad or bookmarks. Save the three example players from Explorer. Verify All 3, To review 1, Scout 1, Watch 1 and Pass 0 after assigning the example decisions.
-2. Open B. Save just a note, then a dated asking price. The next action should ask only for wages. Cancel a wage edit and confirm the original pay and price survive.
+1. Start with no squad or bookmarks. Bookmark the three example players from Explorer. Verify All 3, To review 1, Scout 1, Watch 1 and Pass 0 after assigning the example decisions.
+2. Open B. Apply just a note, then a dated asking price. The next action should ask only for wages. Cancel a wage edit and confirm the original pay and price survive.
 3. Enter the example terms in a disposable study. At EUR 25m, C exceeds the transfer limit by EUR 1m. At EUR 26m both prices fit. No wage verdict follows from either change.
-4. Save the illustrated decisions. Expect Watch 2 and To review 0. Undo restores the original counts. Pass and unbookmark a player, then restore the bookmark and check history. Save and reopen locally to verify the decisions survive.
+4. Apply the illustrated decisions one player at a time. Expect Watch 2 and To review 0. Undo restores the original counts. Pass and unbookmark a player, then restore the bookmark and check history. Save and reopen locally to verify the decisions survive.
 5. Repeat with keyboard only. Ask the manager to distinguish the imported value, club request and wage request, then explain their next action in FM.
 
 Static studies only. Usability and persistence remain untested.

@@ -26,13 +26,13 @@ Keep budget and overlap choices optional. Default to unrestricted discovery. Onl
 
 ### V3-02 | Discover
 
-31 eligible central strikers have at least 900 minutes. Their median is 0.39. Nine meet the 0.45 top-quarter threshold including ties. Three ranges lie entirely above EUR 25m, three fit and three overlap. Explore 6 matches keeps the last two groups. Inspect 125 imported temporarily shows exclusions. Neither action recomputes the median.
+31 eligible central strikers have at least 900 minutes. Their median is 0.39. Nine meet the 0.45 top-quarter threshold including ties. Three ranges lie entirely above EUR 25m, three fit and three overlap. Explore 6 players keeps the last two groups. Inspect 125 imported temporarily shows exclusions. Neither action recomputes the median.
 
 For this overlap-inclusive view, feature the highest displayed rate in each of the two visible budget groups. B leads the full fits and C leads the overlaps. This tests a different card selection from the [unrestricted dashboard](discovery-states.md). It changes presentation only. Explain Top rate on focus with the group and qualified metric. If a group is empty omit its card. Keep equal displayed rates tied in meaning. No affordability verdict follows.
 
 ### V3-03 | Explore and select
 
-Explore 6 matches opens the same results. The study shows Financials sorted explicitly by upper valuation endpoint, ascending. Preserve this sort on return. Use the six [verified financial rows](explorer-interactions.md) with neutral price typography and text plus symbols. An upper bound equal to the budget fits.
+Explore 6 players opens the same results. The study shows Financials sorted explicitly by upper valuation endpoint, ascending. Preserve this sort on return. Use the six [verified financial rows](explorer-interactions.md) with neutral price typography and text plus symbols. An upper bound equal to the budget fits.
 
 Test Compact, Shooting and Financials first. Keep metric definitions accessible directly from headings. Defer the separate Performance preset and full column editor for this test. Record any spreadsheet detour. In comparison mode the checkboxes populate two named slots in selection order. Sorting does not swap them. Removing a slot leaves the other intact. Opening a row inspects evidence. Selection alone never adds a bookmark.
 
@@ -40,7 +40,7 @@ Test Compact, Shooting and Financials first. Keep metric definitions accessible 
 
 Compare players from Financials opens Costs. Performance switches evidence for the ordered pair. Compare with my squad temporarily replaces the opponent. Preserve C for return. Offer manual entry or a scoped squad attachment. Show missing fields and recovery before raw totals when comparison is unsafe. Follow the [comparison rules](player-comparison.md).
 
-The manager has explicitly bookmarked B and C in this frame. Back restores the caller, selection, filters, sort, scroll and focus. Compare both from Discover returns there. The EUR 18.8m minimum gap is 24 minus 5.2. It applies to valuations alone. Keep annual pay separate. Record terms opens the active player's review. As evidence arrives, offer Complete missing terms or Compare quotes in the same Costs view. Show dates and sources and check actual asking prices separately from wages.
+The manager has explicitly bookmarked B and C in this frame. Back restores the caller, selection, filters, sort, scroll and focus. Compare both from Discover returns there. The EUR 18.8m minimum gap is 24 minus 5.2. It applies to valuations alone. Keep annual pay separate. Record terms for [player] opens only the named review. If neither card is active, ask which player first. As evidence arrives, offer Complete missing terms or Compare quotes in the same Costs view. Show dates and sources and check actual asking prices separately from wages.
 
 ### V3-05 | Review in Shortlist
 
@@ -52,13 +52,13 @@ Apply review commits the draft to memory. Offer Undo and a clear reminder to Sav
 
 ### V3-06 | Reopen and resume
 
-The manager has applied the review, saved the local project and reopened the verified file. Show the file name, selected player, decision, original note and outstanding terms. In this example the note is itself the next action. Preserve arbitrary notes verbatim. Do not automatically reinterpret them as instructions. Return to comparison restores B and C, the EUR 25m budget and the original scope warning. No CSV reimport, account or network access is needed under the [file proposal](../architecture/local-projects.md).
+The manager has applied the review, saved the local project and reopened the verified file. Show the file name, selected player, decision, My notes and outstanding terms. The mockup uses an actionable example note. Keep the outstanding action separate even if the wording coincides. Preserve arbitrary notes verbatim. Do not automatically reinterpret them as instructions. Return to comparison restores B and C, the EUR 25m budget and the original scope warning. No CSV reimport, account or network access is needed under the [file proposal](../architecture/local-projects.md).
 
 Record terms can add a dated asking price alone. The wage remains unknown and the next action asks for that missing amount. Apply, save and reopen again before treating the investigation as complete.
 
 ## Acceptance checks
 
-Run the [two-session walkthrough](../validation/journey-review.md) against the spreadsheet. Check the six visible rows, both group leaders, 31-player denominator, recovery after wrong input and canceled saves, restored selection and unknown wages. Try a single lead without squad data. Test keyboard-only operation, named comparison slots, focus restoration, 200% zoom and screen-reader announcements. Verify that the second player can be edited without changing the first. Static images demonstrate intent only. Timing, accessibility, export reliability and offline restoration remain untested.
+Use the [MVP acceptance criteria](../validation/mvp-acceptance.md) for the [proposed scope](mvp.md). Run the [two-session walkthrough](../validation/journey-review.md) against the spreadsheet. Check the six visible rows, both group leaders, 31-player denominator, recovery after wrong input and canceled saves, restored selection and unknown wages. Try a single lead without squad data. Test keyboard-only operation, named comparison slots, focus restoration, 200% zoom and screen-reader announcements. Verify that the second player can be edited without changing the first. Static images demonstrate intent only. Timing, accessibility, export reliability and offline restoration remain untested.
 
 ## Interaction amendments after the data walkthrough
 

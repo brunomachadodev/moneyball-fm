@@ -6,12 +6,14 @@ Proposed experience for [the first version](definition.md). The example below is
 
 ## First session
 
+The [MVP](mvp.md) supports a single lead. Steps 4 and 5 are optional branches.
+
 1. Choose a save and bring in one market snapshot. Check how many players are comparable, how many have incomplete terms and which rows need review.
-2. Pick a performance profile. Start with the whole comparable market. Add fee and wage limits independently if desired.
+2. Use the central-striker profile. Start with the whole comparable market. Add fee and wage limits independently if desired.
 3. Review the dashboard. Open a lead to see the closest alternatives, relevant match output, cost differences and what to verify.
 4. Open the same selection in [Market explorer](market-explorer.md). Inspect excluded rows and change filters. Return without losing the selected player, sort order or limits.
 5. Open [Player comparison](player-comparison.md) with two candidates or optionally pin an own player. Compare like-for-like rates and minutes. Remove the comparison at any time.
-6. Record Scout, Watch or Pass with a reason. Revisit the shortlist for this save after checking terms in FM. Preserve the imported estimates alongside dated corrections.
+6. Bookmark a player and apply a note or a Scout, Watch or Pass decision. Revisit the shortlist for this save after checking terms in FM. Preserve the imported estimates alongside dated corrections.
 7. Save a [portable project](../architecture/local-projects.md) to keep decisions and resume on this or another device.
 
 ## Example search
@@ -39,7 +41,7 @@ Lower the fee cap to EUR 2m. A moves to over budget, B stays eligible and D stil
 
 ## Shared interface behavior
 
-- **Dashboard** with budget controls, optional squad comparison, paired candidate cards, a detail drawer and an expandable fee versus NP-xG/90 plot with optional comparison and budget lines. List unknown fees separately. Show ranges as intervals. Avoid displaying a guessed midpoint as a quote.
+- **Dashboard** with budget controls, optional squad comparison, paired candidate cards and a detail drawer. The optional fee plot is deferred. List unknown fees separately. Show ranges as intervals. Avoid displaying a guessed midpoint as a quote.
 - **Table** with sortable, filterable rows with pinned name and status, raw and calculated columns, units in headers, an optional pinned comparison row and a clear reason for every exclusion. Allow corrections to terms while preserving the imported value. No formula editing required.
 - **Shared detail** showing source value, calculation, minutes, group size and caveats on demand. A user should be able to challenge any recommendation in two clicks.
 

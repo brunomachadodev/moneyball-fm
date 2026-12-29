@@ -1,10 +1,12 @@
 # Spec library
 
-Start with [decisions](decisions.md), then read the document that owns the question. Current focus is the connected v3 journey across two sessions. The first striker methodology has been explored on one market snapshot.
+Start with [decisions](decisions.md), then read the document that owns the question. Current focus is the proposed MVP and its acceptance checks. The first striker methodology has been explored on one market snapshot.
 
 | Question | Source of truth | Status |
 |---|---|---|
 | What has the manager chosen? | [Decision history](decisions.md) | Confirmed |
+| What is essential for the first release and what can wait? | [MVP scope and priorities](product/mvp.md) | Proposed release boundary |
+| How will we know the MVP is ready? | [MVP acceptance](validation/mvp-acceptance.md) | A1-A12, live checks pending |
 | How does one investigation continue across two sessions? | [V3 connected journey](product/journey-v3.md) | Six static studies, proposed |
 | Which v3 interactions have evidence and what remains untested? | [V3 interaction validation](validation/v3-interactions.md) | CSV checks and two independent reviews, prototype pending |
 | Where does the full recruitment journey break down? | [Independent journey review](validation/journey-review.md) | Studies 01-16 reviewed, revisions proposed |

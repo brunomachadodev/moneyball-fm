@@ -16,6 +16,8 @@ Performance comes exclusively from match statistics. Position and competition de
 
 ## Proposed first usable version
 
+See the [MVP scope](mvp.md) for priorities and deferrals and [acceptance criteria](../validation/mvp-acceptance.md) for the release decision.
+
 | Capability | The manager can... | Boundary |
 |---|---|---|
 | Review one market snapshot | Check coverage, units, missing fields and exclusions before trusting results | One save, period and comparable group per search |
