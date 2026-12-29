@@ -56,7 +56,7 @@ Retain the two header levels in Shooting. Remove the extra tinted column from th
 The panel shows the 0.47 versus 0.39 comparison, 37 shots, 0.22 xG per shot, 2.17 shots per 90 and eight goals. Keep the EUR 0.5-5.2m estimate, EUR 3.09m current annual salary and unknown incoming demand separate. Ask for terms before judging affordability.
 
 - **View imported stats** opens a read-only field list for the same ID, with original text, label, column position, units, normalized value and derivation where applicable. Preserve the route back to the drawer. Never pick between the two Expires columns based on heading alone.
-- **Add to shortlist** toggles membership once. Preserve notes and any decision when unmarking. **Compare** starts with this player and offers a second market or own player. Cancel returns to the same player.
+- **Add to shortlist** toggles membership once. Preserve notes and any decision when unmarking. [**Compare**](player-comparison.md) starts with this player and offers a second market or own player. Cancel returns to the same player.
 - Escape or Close restores keyboard focus and both scroll offsets. If a changed quote removes the player from the current set, explain the removal, offer Reveal row and keep the saved note on the original identity.
 
 ## Responsive behavior and local state

@@ -34,3 +34,7 @@ Use Compact for scanning. Change evidence through grouped column presets and reu
 Use plain metric names and visible units across Discover and Explorer. Keep FM abbreviations searchable and preserve them in source inspection. Distinguish the eligible population from the displayed subset, transfer valuation from a quote and current pay from incoming wages. The [language guide](product/interface-language.md) takes precedence over earlier mockup wording.
 
 Separate comparison-group changes from result filters, preview range uncertainty before applying and scope column changes to the active preset. See [studies 07-10](product/explorer-interactions.md). The EUR 25m budget is a demonstration. No analytical thresholds changed.
+
+## Player comparison | Proposed design decisions
+
+[Studies 11-13](product/player-comparison.md) keep two candidates in the same order across football and price views. A separate optional squad comparison preserves the market pair. Missing evidence prompts a local import. Keep transfer ranges and incoming terms separate. The [walkthrough](validation/comparison-ux.md) covers equal rates, incomplete squad data and budget uncertainty. No change to ST01 or the local processing boundary.
