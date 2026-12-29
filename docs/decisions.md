@@ -82,3 +82,7 @@ The [checkpoint](delivery/checkpoint.md) records three independent reviews. Keep
 ## 2026-12-29 | M0 implementation
 
 The manager authorized foundation work and its WSL and project dependencies. [M0 evidence](delivery/m0-evidence.md) records the local production build, synthetic checks and rehearsal. Entry stops at selection. M1 import remains pending.
+
+## 2026-12-29 | M1 implementation
+
+The manager authorized market import and private reconciliation. [M1 evidence](delivery/m1-evidence.md) records the positional mapping, explicit replacement and identity review. An accepted source stays in memory. M2 analysis remains pending.

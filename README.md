@@ -2,7 +2,7 @@
 
 A personal recruitment companion for Football Manager 27. Discover players whose performances merit a closer look at their price. Optionally compare them with someone already in your squad.
 
-**M0 preview** — The offline shell supports file selection only. It does not read files, analyze players or restore projects.
+**M1 preview** — Import an English Player Search CSV, review its scope and inspect source records locally. The market lasts only for this tab session. Analysis and project restoration are pending. See [import evidence](docs/delivery/m1-evidence.md).
 
 - [Product definition](docs/product/definition.md) covers the manager's goals and proposed first release.
 - [Spec library](docs/README.md) maps decisions, workflows, data, analysis and tests.
