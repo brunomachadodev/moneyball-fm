@@ -76,7 +76,8 @@ export function App() {
         {typeof stage === 'string' ? <h1 role="status">{stage === 'reading' ? 'Reading CSV…' : 'Opening market…'}</h1>
           : stage && 'error' in stage ? <><h1>Check your export</h1><p role="alert">{stage.error}</p></>
           : stage ? <Review key={stage.id} meta={stage} active={active} accept={accept}/>
-          : active && <Workspace market={active} resolve={resolve}/>}
+          : null}
+        {active && <div hidden={!!stage}><Workspace key={active.id} market={active} resolve={resolve}/></div>}
         <div className={styles.actions}>
           {stage && <button onClick={cancel}>Cancel</button>}
           <button onClick={() => market.current?.click()}>Choose another file</button>

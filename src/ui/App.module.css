@@ -75,3 +75,7 @@
 .actions button { border: 1px solid; padding: .6rem 1.2rem; border-radius: .5rem }
 .warning { background: #fff2d6; color: #693a0a; padding: .8rem }
 .review :focus-visible { outline: 3px solid #1859a4; outline-offset: 2px }
+.panel .actions { margin: 1rem 0 }
+.feature { background: #eff5ef; padding: 1.2rem; border-radius: .75rem; margin: 1rem 0 }
+.feature span { font-weight: 650; color: var(--pine) }
+.feature h3 { margin: .55rem 0; font-size: 1.25rem }

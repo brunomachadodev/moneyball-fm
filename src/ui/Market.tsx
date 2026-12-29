@@ -1,3 +1,4 @@
+import { Analysis } from './Analysis'
 import { useState } from 'react'
 import { cells, ownership, summarize, type Market, type Settings, type Summary } from '../import/market'
 import type { Row } from '../import/reader'
@@ -104,6 +105,7 @@ export function Workspace({ market, resolve }: { market: Market; resolve: (g: nu
     <p>Period · {market.scope.period || 'Unknown'} · Competitions · {market.scope.competitions.join(', ') || 'Unknown'} · Coverage unconfirmed</p>
     <p>{market.partialAccepted && 'Partial export · '}{market.scope.ownClub || (market.scope.ownClubCheck === 'preExcluded' ? 'Own club excluded in FM' : 'Own club unconfirmed · inspection only')}</p>
     <p>Session only. Closing this tab clears the market.</p>
+    <Analysis market={market} divisions={meta.divisions}/>
     {market.conflicts.map(group => <section key={group[0]} className={s.panel}>
       <h2>Same name · review identity</h2>
       <p>These records stay unresolved until you choose separate players or one representative. Other rows remain as duplicates.</p>
