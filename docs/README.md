@@ -6,6 +6,7 @@ Start with [decisions](decisions.md), then read the document that owns the quest
 |---|---|---|
 | What has the manager chosen? | [Decision history](decisions.md) | Confirmed |
 | How does one investigation continue across two sessions? | [V3 connected journey](product/journey-v3.md) | Six static studies, proposed |
+| Which v3 interactions have evidence and what remains untested? | [V3 interaction validation](validation/v3-interactions.md) | CSV checks and two independent reviews, prototype pending |
 | Where does the full recruitment journey break down? | [Independent journey review](validation/journey-review.md) | Studies 01-16 reviewed, revisions proposed |
 | What problem do we solve and where does scope end? | [Product definition](product/definition.md) | Confirmed direction, proposed scope |
 | How does the dashboard work? | [Market discovery](product/market-discovery.md) | Second design, pending testing |

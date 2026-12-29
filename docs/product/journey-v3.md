@@ -59,3 +59,12 @@ Record terms can add a dated asking price alone. The wage remains unknown and th
 ## Acceptance checks
 
 Run the [two-session walkthrough](../validation/journey-review.md) against the spreadsheet. Check the six visible rows, both group leaders, 31-player denominator, recovery after wrong input and canceled saves, restored selection and unknown wages. Try a single lead without squad data. Test keyboard-only operation, named comparison slots, focus restoration, 200% zoom and screen-reader announcements. Verify that the second player can be edited without changing the first. Static images demonstrate intent only. Timing, accessibility, export reliability and offline restoration remain untested.
+
+## Interaction amendments after the data walkthrough
+
+**Proposals for the next iteration.** These clarify the six static frames. See [interaction evidence and recovery checks](../validation/v3-interactions.md). The images themselves remain unchanged.
+
+- **01-03.** Name Expected goals excluding penalties in the import check. Make Match coverage unconfirmed reopen Review scope from every screen. Label the action Explore 6 players. Keep Top quarter or Fixed minimum visible, including the effective rate and overlap choice. Preview the fit and overlap counts even when the visible total stays constant. In a tie, show the tied count and use the lower maximum valuation for the featured card, with all tied players accessible.
+- **02-03.** Explore carries the dashboard budget and overlap choice into the initial Explorer results. Subsequent Explorer-only range edits follow the [filter proposal](explorer-interactions.md). Keep both views' choices separately on return. Clearing the budget hides the range controls. A hidden selected player remains in the tray with Outside filters and an explanation. A third selection requires choosing a slot to replace.
+- **03-05.** Show the unbookmarked comparison before the manager toggles each bookmark. Selection never implies membership. Replace the shared Record terms action with Record terms for [player] or a named player picker. Repeat the target in the editor. Allow review without automatically bookmarking a player. After recording a price alone, prompt for that player's missing wage only.
+- **05-06.** For a pending draft, offer Apply and save, Discard draft and save, or Cancel. Explain that discarding affects only that draft. Keep My notes on reopen and show the suggested next action separately. Omit Back to comparison if no pair exists.

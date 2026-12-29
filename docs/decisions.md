@@ -50,3 +50,7 @@ The [independent review of studies 01-16](validation/journey-review.md) proposes
 ## V3 | Proposed connected journey
 
 The [six v3 studies](product/journey-v3.md) apply the journey review to one market pair across two sessions. Test one featured candidate per visible budget group when overlaps are included, three Explorer presets, one comparison with two evidence views and an integrated shortlist review. Separate applying work from saving the local file. Distinguish new market imports from optional squad attachments. These proposals take precedence for this walkthrough. No implementation or user validation yet.
+
+## V3 interaction validation | Findings and proposed corrections
+
+The [CSV and static walkthrough](validation/v3-interactions.md) reproduced the six candidates and found identical results can conceal different filter rules. The [proposed amendments](product/journey-v3.md) clarify named quote targets, drafts, notes and the filter choices to restore. Two independent reviews challenged the flow. No live interaction, save or recovery test has passed yet.
