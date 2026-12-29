@@ -1,6 +1,6 @@
-# Portable project | JSON v1 proposal
+# Portable project | JSON v1
 
-**Design contract, no implementation.** A single UTF-8 .moneyball.json document carries the applied investigation. [Local projects](local-projects.md) owns file actions, privacy, digest calculation and recovery policy. [Domain model](../data/domain-model.md) owns relationships. [Input contract](../data/market-contract.md) owns field meanings. This proposal specifies property names and validation without requiring an executable schema or a technology stack.
+**Implemented file contract.** A single UTF-8 .moneyball.json document carries the applied investigation. [Local projects](local-projects.md) owns file actions, privacy, digest calculation and recovery policy. [Domain model](../data/domain-model.md) owns relationships. [Input contract](../data/market-contract.md) owns field meanings. See the [schema](../../src/project/schema.ts) and [semantic checks](../../src/project/check.ts).
 
 ## Envelope
 
@@ -29,7 +29,7 @@ Dates in the game use YYYY-MM-DD calendar strings where exact, independent of sa
 | Object | Members and invariants |
 |---|---|
 | Source | id, kind (marketCsv, squadCsv or manualSquad), sourceDigest, rowCount, expectedCount, partialAccepted, scope, columns and rows. Original byte digest for CSV. For manual input use a null digest, one row and an empty column map. expectedCount is nullable. partialAccepted records explicit acknowledgment of a count discrepancy. |
-| Scope | saveAlias, gameDate, season, period, competitions, division, coverage, ownClubCheck, sameSaveConfirmed, demandEvidence, language, currency, payPeriod, gameBuild and exporterVersion. competitions is a list of labels. Unknown scalar metadata is null. coverage is unconfirmed or confirmed. Confirmation needs evidence of matching period and competitions. Do not upgrade scope from a division label. |
+| Scope | saveAlias, gameDate, season, period, competitions, division, coverage, rateVerified, ownClubCheck, sameSaveConfirmed, demandEvidence, language, currency, payPeriod, gameBuild and exporterVersion. competitions is a list of labels. Unknown scalar metadata is null. coverage is unconfirmed or confirmed. Confirmation needs evidence of matching period and competitions. Do not upgrade scope from a division label. |
 | Column | position (positive integer, one-based), label (exact text), field (mapped key or null), treatment (mapped, unresolved or ignored). Preserve the ordered list and repeated labels. Resolve a column by source ID and position. |
 | Row | id, recordNumber, playerId, resolution, context, performance and financials. Data records count from one after the header. The market retains all rows. Squad retains one selected row with its original record number and original source count. Manual row uses recordNumber 1. |
 | Resolution | representative, duplicate or unresolved. Unresolved rows have a null playerId. A duplicate points to the same player as its single representative. All linked IDs must exist. A known player with missing statistics can still have an inspectable representative row. |
@@ -79,7 +79,7 @@ Opening a comparison requires a valid pair or an active squad overlay. A single 
 4. Apply valid corrections and recompute scope warnings, rates, exclusions, benchmark, filtered results, card reasons, cost checks and next actions. Restore navigation after resolving identities. Only then offer replacement of unsaved work.
 5. Exclude drafts, undo stacks, computed scores, cached row order, filesystem paths, portraits, unrelated CSV cells and the source file binary. A verified reopen requires only the portable file and a compatible local app. A file digest provides no confidentiality.
 
-See the [acceptance mapping](../validation/contract-checks.md). No serialized file or interoperability result is asserted by this proposal.
+See the [acceptance mapping](../validation/contract-checks.md). See [M3 evidence](../delivery/m3-evidence.md) for the scope of tested interoperability.
 
 ## Pre-implementation clarifications for v1
 
@@ -87,3 +87,9 @@ See the [acceptance mapping](../validation/contract-checks.md). No serialized fi
 - **sameSaveConfirmed** is null on the market and must be true for an accepted squad attachment. Capture the manager's explicit confirmation for the selected source. Reject known conflicting saves even with identical aliases. This assertion does not confirm the period or competition coverage.
 - **demandEvidence** is null by default. When the manager verifies the meaning of both wage-demand headings for this source, preserve the two column positions, source of confirmation, confirmed currency, period and recordedAt timestamp in this object. Only a matching mapping and compatible numeric pair can supply an indicative range. Changing mapping or units invalidates the confirmation. This never produces a requested wage.
 - An unresolved input row with null playerId may be saved for inspection. A non-null player reference with no matching identity makes the file structurally invalid. Corrections never change identity links.
+
+## Implemented v1 conventions
+
+The required boolean rateVerified preserves explicit rate-only confirmation for the recorded period. Source columns retain duplicate labels. Only digest is omitted from integrity when calculating SHA-256. JSON number tokens must be nonnegative safe integers in ordinary integer notation. Decimal measurements, including signed overperformance, stay strings. Filter minima retain four fractional places. A correction carries the normalized replacement value while the original cell stays intact. The project contains no worker state, handles, transient draft, undo history, calculated results or source binary.
+
+TypeBox supplies the schema and TypeScript types from a single definition. The build generates the standalone Ajv 2020 validator locally. The project worker performs token checks, structural and semantic validation, digest verification and reconstruction. Unknown method versions permit read-only inspection and explicit recalculation into a separate copy. Future structural versions require a compatible reader.

@@ -1,6 +1,6 @@
 # Spec library
 
-Start with [decisions](decisions.md), then read the document that owns the question. M0 through M2 are complete. M3 project files are pending. The first striker methodology has been explored on one market snapshot.
+Start with [decisions](decisions.md), then read the document that owns the question. M0 through M3 are complete. M4 Discover is pending. The first striker methodology has been explored on one market snapshot.
 
 | Question | Source of truth | Status |
 |---|---|---|
@@ -9,6 +9,7 @@ Start with [decisions](decisions.md), then read the document that owns the quest
 | What passed in M0? | [Foundation evidence](delivery/m0-evidence.md) | Build, privacy, offline shell and timing rehearsal |
 | How was the LaLiga import checked? | [Market import evidence](delivery/m1-evidence.md) | Synthetic and private checks passed |
 | How was ST01 verified? | [Analysis evidence](delivery/m2-evidence.md) | Synthetic cases and private reconciliation passed |
+| Can an investigation resume offline? | [Project evidence](delivery/m3-evidence.md) | Synthetic and private round trips passed |
 | In what order should the MVP be delivered? | [Delivery roadmap](delivery/roadmap.md) | M0-M8 dependencies and completion conditions |
 | What can an engineer pick up next? | [Implementation backlog](delivery/backlog.md) | Proposed items with dependencies and acceptance checks |
 | What evidence is needed for release? | [Release record](delivery/release.md) | A1-A12 pending, paired trial worksheet |

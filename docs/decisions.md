@@ -90,3 +90,7 @@ The manager authorized market import and private reconciliation. [M1 evidence](d
 ## 2026-12-29 | M2 implementation
 
 The manager authorized ST01 analysis and reconciliation. [M2 evidence](delivery/m2-evidence.md) records the shared selector, provisional filter controls, synthetic checks and reference results. No saved project or M3 implementation is implied.
+
+## 2026-12-29 | M3 implementation
+
+The manager authorized local project files and the private two-session check. [M3 evidence](delivery/m3-evidence.md) records revision-aware saves, download verification, read-only handling and offline restoration. M4 remains pending.

@@ -1,6 +1,6 @@
 # Local projects and portable files
 
-**Confirmed boundary** under [D06](../decisions.md). All user data processing takes place on the user's device. The file format and recovery behavior below are proposals for design review. There is no implementation yet.
+**Confirmed boundary** under [D06](../decisions.md). All user data processing takes place on the user's device. See [M3 evidence](../delivery/m3-evidence.md) for implemented file operations and remaining release tests.
 
 ## Operating model
 
