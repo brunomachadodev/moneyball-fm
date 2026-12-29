@@ -4,6 +4,7 @@ import { mapColumns, evidence } from './evidence'
 // Papa tolerates stray quotes inside unquoted fields. Validate framing separately.
 function checkFraming(text: string) {
   let quoted = false, start = true, record = 0, column = 1
+  let linebreak: '\r' | '\n' | '\r\n' | undefined
   const error = () => Error('Malformed quote in ' + (record ? 'record ' + record : 'header') + ', column ' + column + '.')
   for (let i = 0; i < text.length; i++) {
     const c = text[i]
@@ -15,10 +16,18 @@ function checkFraming(text: string) {
     }
     if (quoted) continue
     start = c === ',' || c === '\r' || c === '\n'
-    if (c === ',') column++
-    if (c === '\n' || c === '\r' && text[i+1] !== '\n') { record++; column = 1 }
+    if (c === ',' && ++column > 256) throw Error('Too many columns at record ' + record + ' (256 maximum).')
+    if (c === '\n' || c === '\r') {
+      const ending = c === '\r' && text[i+1] === '\n' ? '\r\n' : c
+      if (linebreak && ending !== linebreak) throw Error('Mixed line endings at record ' + record + '. Export the CSV again.')
+      linebreak = ending
+      if (ending.length === 2) i++
+      if (++record > 25000 && i < text.length - 1) throw Error('Preview limit is 25,000 rows. Narrow your search.')
+      column = 1
+    }
   }
   if (quoted) throw error()
+  return linebreak
 }
 
 export async function readMarket(file: Blob) {
@@ -29,8 +38,8 @@ export async function readMarket(file: Blob) {
   let text: string
   try { text = new TextDecoder('utf-8', { fatal: true }).decode(bytes) }
   catch { throw Error('Choose a UTF-8 CSV. This file could not be decoded.') }
-  checkFraming(text)
-  const parsed = Papa.parse<string[]>(text, { delimiter: ',', header: false, dynamicTyping: false, skipEmptyLines: false })
+  const newline = checkFraming(text)
+  const parsed = Papa.parse<string[]>(text, { delimiter: ',', newline, header: false, dynamicTyping: false, skipEmptyLines: false })
   const fault = parsed.errors[0]
   if (fault) throw Error('CSV record ' + (fault.row ?? 0) + ' — ' + fault.message)
   const labels = parsed.data.shift()

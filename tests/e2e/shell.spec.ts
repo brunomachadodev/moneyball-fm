@@ -165,3 +165,16 @@ test('explicit replacement and same-name resolution retain both records', async 
   await expect(page.getByRole('cell', {name:'duplicate'})).toHaveCount(1)
   await expect(page.getByRole('cell', {name:'Vale, Rio'})).toHaveCount(2)
 })
+
+test('missing totals require period-specific rate confirmation', async ({ page }) => {
+  await page.goto(site.url)
+  const csv = readFileSync('tests/fixtures/market.csv','utf8').replace(',5,0.50',',-,0.50')
+  await page.locator('input[accept=".csv"]').setInputFiles({ name:'rate.csv', mimeType:'text/csv', buffer:Buffer.from(csv) })
+  const submit = page.getByRole('button', { name:'Import market' })
+  await expect(submit).toBeDisabled()
+  await page.getByLabel('Period (required)').fill('Winter')
+  await page.getByLabel('I verified').check()
+  await expect(submit).toBeEnabled()
+  await page.getByLabel('Period (required)').fill('Spring')
+  await expect(submit).toBeDisabled()
+})

@@ -56,6 +56,7 @@ export function Review({ meta, active, accept }: { meta: Summary; active?: Marke
   return <>
     <h1>Review market import</h1>
     <Stats meta={meta}/>
+    {meta.conflicts.length > 0 && <p className={s.warning}>Review same-name records after import. They remain unresolved until you choose a representative or separate players.</p>}
     <section className={s.panel}>
       <h2>Player Search · first records</h2>
       <Records rows={meta.samples}/>

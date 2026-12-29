@@ -70,3 +70,23 @@ test('same-name observations stay isolated until an explicit resolution', async 
   expect(merged.rows[2]!.playerId).toBeNull()
   expect(market.rows[0]!.playerId).toBeNull()
 })
+
+test('inconsistent record endings cannot hide a split row, quoted line breaks remain valid', async () => {
+  await expect(read(header + '\r\n' + row + '\nAri')).rejects.toThrow('Mixed line endings at record 1')
+  expect((await read(header + '\n' + row.replace('Ari', '"A\r\nB"'))).rows[0]!.context.displayName?.raw).toBe('A\r\nB')
+  await expect(read(header + ','.repeat(256) + '\n' + row)).rejects.toThrow('Too many columns')
+})
+
+test('reordered mapped columns bind to new positions and unknown cells stay out', async () => {
+  const data = await read('Shots,Player,Club,Minutes,NP-xG,Division,Position,Other\n4,A,FC,45,0.50,Liga,ST (C),private')
+  expect(data.rows[0]!.performance.shots).toMatchObject({columnPosition:1,value:4})
+  expect(data.columns[7]?.field).toBeNull()
+  expect(JSON.stringify(data)).not.toContain('private')
+})
+
+test('a missing total in an otherwise complete market still requires rate verification', async () => {
+  const data = await read(header + ',NP-xG/90\n' + row + ',0.52\n' + row.replace('5.20','-') + ',0.45')
+  expect(summarize(data).rateOnly).toBe(true)
+  expect(() => publish(data,settings)).toThrow('period')
+  expect(publish(data,{ ...settings, period:'Autumn', rateVerified:true }).scope.rateVerified).toBe(true)
+})

@@ -21,7 +21,9 @@ export function summarize(source: Candidate) {
     validMinutes: rows.filter(row => Number(row.performance.minutes?.value) > 0).length,
     invalid: rows.filter(row => cells(row).some(c => c.state === 'invalid')).length,
     unresolved: rows.filter(row => !row.playerId).length,
-    rateOnly: !source.columns.some(c => c.field === 'nonPenaltyExpectedGoals'),
+    rateOnly: !source.columns.some(c => c.field === 'nonPenaltyExpectedGoals') ||
+      rows.some(({ performance: p }) => p.nonPenaltyExpectedGoals?.state !== 'known' &&
+        p.nonPenaltyExpectedGoalsPer90?.state === 'known'),
     optionalMissing: ['Transfer Value','Shots','Salary','Min WD','Max WD'].filter(label =>
       !source.columns.some(c => c.label.trim() === label)) }
 }
