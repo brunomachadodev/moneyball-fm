@@ -1,5 +1,7 @@
 # MVP acceptance | Evidence required for release
 
+See [engineering QA](engineering-qa.md) for proposed automated and manual evidence, including slow saves, delayed imports and offline relaunch.
+
 See the [contract review](contract-checks.md) for source observations and file expectations mapped to A1-A12.
 
 **Proposed criteria. All live checks pending.** The [MVP boundary](../product/mvp.md) defines the release. The [v3 CSV walkthrough](v3-interactions.md) establishes reference values only. The [independent reviews](journey-review.md) and the two reviewers in the last v3 round identified risks. A screenshot or a correct calculation alone cannot pass these tests.

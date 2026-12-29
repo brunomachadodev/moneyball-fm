@@ -4,7 +4,7 @@
 
 ## Operating model
 
-A local browser application reads user-selected files, validates data, calculates metrics, renders the dashboard and writes exports on the device. No account, application backend, database service, remote calculation, AI service, telemetry, external fonts or third-party asset requests. Package assets and analytical rules with the app. A static distribution may deliver application files. The complete workflow must work offline once the application is available locally. Use a local package where even initial network access is unwanted. No technology stack is selected.
+A local browser application reads user-selected files, validates data, calculates metrics, renders the dashboard and writes exports on the device. No account, application backend, database service, remote calculation, AI service, telemetry, external fonts or third-party asset requests. Package assets and analytical rules with the app. A static distribution may deliver application files. The complete workflow must work offline once the application is available locally. Use a local package where even initial network access is unwanted. See the [technical recommendation](technical-design.md) for the proposed stack and provisioning choices.
 
 The user controls the destination. A sync service may copy files from a managed folder independently of the app. Offer a reminder near Save as for users who want a non-synced folder. Never scan the FM folders automatically.
 
@@ -53,4 +53,4 @@ Work in memory by default. The portable file is the durable copy. No silent brow
 
 For the [v3 restoration test](../validation/v3-interactions.md), restore the choices behind a view and recompute its results. Two identical sets of rows can represent different performance rules. Keep the inspection target separate from the ordered comparison slots and shortlist membership. Only applied edits belong in the file.
 
-See [acceptance scenarios](../validation/discovery-ux.md).
+See the [device pipeline](data-pipeline.md) for revision-aware saves and the [acceptance scenarios](../validation/discovery-ux.md) for file behavior.

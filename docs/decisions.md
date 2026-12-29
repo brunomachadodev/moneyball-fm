@@ -19,7 +19,7 @@ These choices supersede the initial concept's mandatory starter and upgrade-only
 | D06 | All project data, analysis and file processing stay on the user's device. No application backend. The manager can export and reopen a portable local project. | Confirmed. Supersedes the earlier open question about processing location. |
 | D07 | Make the first dashboard calmer and give the candidates more space. | Confirmed design preference. The two-card layout and drawer are proposed responses, pending a usability test. |
 
-The [local file proposal](architecture/local-projects.md) uses readable versioned JSON with fingerprints for change detection. Serialization details, hashing algorithm and recovery policy are proposals. The [dashboard](product/market-discovery.md) records the independent UX critique and the resulting design choices. No implementation stack is selected.
+The [local file proposal](architecture/local-projects.md) uses readable versioned JSON with fingerprints for change detection. Serialization details, hashing algorithm and recovery policy are proposals. The [dashboard](product/market-discovery.md) records the independent UX critique and the resulting design choices. At that stage the implementation stack was open. See the later technical recommendation.
 
 ## Dashboard states | Proposed design decisions
 
@@ -64,3 +64,9 @@ The [release proposal](product/mvp.md) prioritizes a single personal-save strike
 The [domain model](data/domain-model.md) separates player identity, observed evidence, manager decisions and workspace selection. The [input map](data/market-contract.md) preserves duplicate headings by position. A source recheck corrected the expiry positions to 33 and 38 in this market export. Position 23 is Shots. Their precise expiry meanings remain open.
 
 The [portable JSON proposal](architecture/project-format.md) retains versioned inputs, ordered references, independent terms and applied choices. Recompute analytical results after validation. The [contract review](validation/contract-checks.md) maps these proposals to A1-A12. D06 remains confirmed. No schema implementation, stack choice or file round trip is implied.
+
+## Technical architecture | Recommended after independent reviews
+
+Adopt a client-only React, strict TypeScript and Vite design for planning. The [architecture review](architecture/technical-design.md) records the frontend, data engineering and QA assessments, alternatives and reasons to reconsider them. Prefer a native paginated table, local applied state, static offline delivery and a portable project. Keep all manager data on the device under D06.
+
+The [device pipeline](architecture/data-pipeline.md) specifies positional CSV handling, exact ST01 arithmetic, standalone validation and revision-aware saves. [Engineering QA](validation/engineering-qa.md) maps all twelve MVP checks to planned evidence. This recommendation leaves implementation, dependency installation and version pinning for a later request. No delivery or performance claims have been verified.
