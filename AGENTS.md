@@ -8,3 +8,4 @@ Start in /home/bruno-linux/projects/moneyball-fm27 inside WSL2. Check the workin
 4. Keep each rule in its owning document. Link to it elsewhere. Record user-approved changes in the decision history and revise affected examples and tests together. Label suggestions as proposals. Surface conflicts instead of silently choosing an interpretation.
 5. For data claims, distinguish official documentation, community reports and observations from a specific save. Record build, locale, date, scope and units when verifying fields. Keep personal saves, screenshots and raw exports outside Git unless explicitly requested. Use invented or anonymized examples in specs.
 6. Before handoff check relative links, arithmetic, Git diff and the no-squad case. Report what remains untested. Update the index when adding or moving a spec.
+7. Before looking for FM exports, read the [local setup](docs/data/capture.md). Do not scan the user data tree recursively. Skip graphics and face packs.

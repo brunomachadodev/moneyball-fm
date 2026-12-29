@@ -4,7 +4,7 @@ Pending. Can the manager collect a useful market sample without maintaining anot
 
 ## Next session
 
-Confirm FM27 platform, build, language, wage display and preferred capture method. Choose one save and one league. Follow the [capture procedure](../data/capture.md) for 10-20 market rows. Start without squad data. Add one own player only for the comparison test.
+Windows Steam installation confirmed. Check FM27 patch, language, wage display and preferred capture method. Choose one save and one league. Follow the [capture procedure](../data/capture.md) for 10-20 market rows. Start without squad data. Add one own player only for the comparison test.
 
 | Step | Activity | Evidence to move on |
 |---|---|---|

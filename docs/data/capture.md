@@ -1,6 +1,16 @@
 # FM27 evidence and capture
 
-Research from 2026-12-29. No local validation yet. The first experiment asks whether the [minimum fields](fields.md) survive capture with their meaning intact.
+Research from 2026-12-29. Local setup checked. Export validation pending. The first experiment asks whether the [minimum fields](fields.md) survive capture with their meaning intact.
+
+## Personal Windows installation
+
+- Steam game folder `F:\SteamLibrary\steamapps\common\Football Manager 27`
+- User data folder `%USERPROFILE%\OneDrive\Documents\Sports Interactive\Football Manager 27`
+- Inspect only named directories and top-level export files. Never recursively enumerate the user data root. Skip graphics, face packs and saves when locating exports.
+
+**Observed on 2026-12-29.** The BepInEx core and startup log show 6.0.0-be.793. The log reports Heffem Skin 2.1.5 loading and chainloader startup completing. The configured skin shortcut is F1. Only HeffemSkin.dll appeared in the plugins directory. No CSV, HTML or RTF export was visible directly in either root. The FM patch, in-game language and wage period remain unverified.
+
+**Proposed capture trial.** The [exporter documentation](https://github.com/v1adicke/FM27-Exporter) offers a plugin-only package for existing BepInEx 6 installations. Preserve the existing loader and skin. Compatibility with this particular setup remains untested. If the manager opts into a trial, use the current performance view with F8. Avoid Ctrl+F8, which adds attributes. Check row count and five player records against the game before relying on the export. A manual sample remains possible without changing the game.
 
 **Confirmed by Sports Interactive.** FM27 has [custom table views](https://www.footballmanager.com/fm27/features/fm27-clearer-interface-smoother-navigation) and [Player Database quick filters](https://www.footballmanager.com/the-dugout/maximising-your-first-hours-fm27) for contract and availability situations. A view configures columns. It does not itself contain the save's player rows.
 
