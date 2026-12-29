@@ -2,6 +2,8 @@
 
 **Design proposal 0.2 | Desktop first | No implementation.** The [local-only constraint](../decisions.md) is confirmed. The layout and interface choices are proposals for a paper test. The [analysis spec](../analysis/strikers.md) owns the calculations. The [LaLiga experiment](../validation/st01-experiment.md) owns the sample and anonymous labels.
 
+For new screens use the [reviewed interface language](interface-language.md). The original frame below records the earlier v2 study.
+
 ## The first decision
 
 After importing a market, the manager should be able to answer three questions without opening a spreadsheet. Who deserves a price check? Who warrants another look after more minutes? What evidence could change that decision?

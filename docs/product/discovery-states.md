@@ -2,6 +2,8 @@
 
 **Design proposal, v2 visual direction.** Based on the [125-player LaLiga export](../validation/st01-experiment.md) and [ST01 method](../analysis/strikers.md). Figures were rechecked against the original CSV. The screens are static studies. Interaction, persistence and accessibility still need testing. Named mockups are private design materials outside Git. A, B and D below refer to the anonymized comparison in the experiment.
 
+Apply the [reviewed terminology](interface-language.md) to new designs. Quoted text in these original studies documents earlier mockups.
+
 ## Path through the screens
 
 First launch → Choose CSV → Review import → Explore market → Unrestricted discovery → Set EUR 10m → [Two fee matches](market-discovery.md) → Open B → Close → Same two matches.

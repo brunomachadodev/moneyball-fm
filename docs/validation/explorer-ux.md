@@ -25,3 +25,13 @@ Ask the manager to identify a player with a low estimated fee, investigate how t
 - Check accented names, duplicate display names in a synthetic sample, invalid rates, unknown amounts, zero shots, width at increased zoom, and an empty result with a one-action recovery.
 - Save and reopen offline. Verify that the correct player, customized columns, filters, scope and sort are restored without the original CSV. Test keyboard-only navigation and drawer focus return.
 - Repeat with the full import. No cohort change may be caused by a column switch, row selection or search. Record what the manager expects to happen before shipping the defaults.
+
+## Independent review follow-up | Studies 07-10
+
+The [language guide](../product/interface-language.md) and [interaction studies](../product/explorer-interactions.md) supersede earlier labels. Counts and prices below were checked against the original 125-player export. The user tasks remain untested.
+
+1. Without opening help, explain 0.47, 31 and 0.39. Look for expected goals per 90 excluding penalties, the eligible players and their median respectively. Ask which number is actual goals. Confirm that chance quality and shots scored are distinguishable when the values coincidentally look alike.
+2. Open Filters from the nine. Enter EUR 25m. Entire range fits previews three. Including overlaps previews six. Cancel restores nine. Apply instead and verify that Discover sees the new budget while its fully covered count stays three.
+3. Set maximum age to 25 with overlaps included. Of four original leads aged 25 or younger, one fits, two cross the cap and one exceeds it. Clear the age limit. Exclude missing incoming wages and verify zero rows with an explanation. Restore missing wages and confirm six again.
+4. Switch to Financials. Sort ascending by upper value. Expect EUR 2.5m, 5.2m, 25m, 28m, 30m and 33m. The EUR 25m endpoint passes. Explain why current pay is available but incoming pay remains unknown for all six. Toggle weekly and back. Transfer values must stay unchanged.
+5. Clear the budget. In Compact search for xG/shot, read the 0.22 example, add Chance quality, remove Age and reorder via keyboard. Verify the count goes 8 to 9 to 8. Cancel once, then repeat and apply. Check the other presets, hidden-sort feedback and local save/reopen. Verify no change to the 31-player reference population.

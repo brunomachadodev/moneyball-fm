@@ -9,6 +9,8 @@ Start with [decisions](decisions.md), then read the document that owns the quest
 | How does the dashboard work? | [Market discovery](product/market-discovery.md) | Second design, pending testing |
 | How do first import, unrestricted search and player detail connect? | [Dashboard states](product/discovery-states.md) | Three static studies, pending testing |
 | How do I investigate the market table? | [Market explorer](product/market-explorer.md) | Three static layouts, proposed |
+| Which terms appear across the product? | [Interface language](product/interface-language.md) | Independent review applied, testing pending |
+| How do filters, Financials and column changes work? | [Explorer interactions](product/explorer-interactions.md) | Three design studies with verified data |
 | How do we test Explorer? | [Explorer walkthrough](validation/explorer-ux.md) | Dataset checked, UX untested |
 | How are projects processed and saved? | [Local projects](architecture/local-projects.md) | Local-only confirmed, format proposed |
 | How will the dashboard be tested? | [UX and file tests](validation/discovery-ux.md) | Expected results, untested UI |

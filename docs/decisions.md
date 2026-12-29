@@ -28,3 +28,9 @@ The [three-state study](product/discovery-states.md) extends D07. Start with a l
 ## Market explorer | Proposed design decisions
 
 Use Compact for scanning. Change evidence through grouped column presets and reuse the dashboard drawer for individual review. Preserve order, player identity and benchmark across all three layouts. The [Explorer specification](product/market-explorer.md) records the design trade-offs. The [walkthrough](validation/explorer-ux.md) separates observed figures from proposed behavior. D01, D06 and D07 still apply.
+
+## Explorer language and controls | Proposed after independent UX review
+
+Use plain metric names and visible units across Discover and Explorer. Keep FM abbreviations searchable and preserve them in source inspection. Distinguish the eligible population from the displayed subset, transfer valuation from a quote and current pay from incoming wages. The [language guide](product/interface-language.md) takes precedence over earlier mockup wording.
+
+Separate comparison-group changes from result filters, preview range uncertainty before applying and scope column changes to the active preset. See [studies 07-10](product/explorer-interactions.md). The EUR 25m budget is a demonstration. No analytical thresholds changed.
