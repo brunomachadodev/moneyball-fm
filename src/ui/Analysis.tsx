@@ -31,6 +31,7 @@ function Editor({ initial, divisions, preview, cancel, apply }: {
       const [whole, fraction = ''] = input.split('.')
       const scaled = Number(whole + fraction.padEnd(digits,'0'))
       if (!/^\d+(\.\d+)?$/.test(input) || fraction.length > digits || !Number.isSafeInteger(scaled)) return preview(null)
+      if (key === 'fixedMinimum' && scaled >= 10 ** 14) return preview(null)
       draft[key] = scaled
     }
     draft.division = String(fields.get('division')) || null
@@ -115,6 +116,6 @@ export function Analysis({ market, divisions, applied, setApplied, terms, onEdit
         <button onClick={() => commit(defaults(market))}>Reset filters</button>
       </div>}
     {filters ? <ResultsView result={discover(market, filters, terms)} recover={editing ? undefined : () => commit({...applied, keepUnknownWages:true})}/> :
-      <p role="alert">Enter nonnegative values. Use whole minutes and ages, up to four decimals for rates and eight for millions.</p>}
+      <p role="alert">Enter nonnegative values. Use whole minutes and ages, up to ten whole digits and four decimals for rates and eight for millions.</p>}
   </section>
 }

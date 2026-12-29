@@ -83,7 +83,7 @@ export function App() {
           : stage && 'error' in stage ? <><h1>Check your export</h1><p role="alert">{stage.error}</p></>
           : stage ? <Review key={stage.id} meta={stage} active={active} accept={accept}/>
           : null}
-        {active && <div hidden={!!stage}><ProjectTools c={c} open={()=>project.current?.click()}/>
+        {active && <div hidden={!!stage}><h1>Market imported</h1><ProjectTools c={c} open={()=>project.current?.click()}/>
         <Workspace key={c.session!.key} controls={c.controls!} market={active} resolve={resolve}/></div>}
         <div className={styles.actions}>
           {stage && <button onClick={cancel}>Cancel</button>}

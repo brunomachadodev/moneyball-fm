@@ -23,11 +23,15 @@ export function job(data:{project:Project}|{file:Blob}) {
   })
 }
 
+class Conflict extends Error {}
+
 export async function write(handle:FileSystemFileHandle,bytes:Uint8Array<ArrayBuffer>,expected?:string) {
   async function commit() {
-    const file=await handle.getFile()
+    const file=await handle.getFile().catch(()=>{
+      throw new Conflict('Cannot verify the destination. Save as a new file.')
+    })
     if (expected ? file.size>64*1024*1024 || await digest(await file.arrayBuffer())!==expected : file.size!==0)
-      throw Error('Destination changed or already contains data. Save as a new file.')
+      throw new Conflict('Destination changed or already contains data. Save as a new file.')
     const stream=await handle.createWritable()
     try { await stream.write(bytes); await stream.close() }
     catch (error) { await stream.abort().catch(()=>{}); throw error }
@@ -65,7 +69,12 @@ export class Files {
         throw Error('Choose a separate new file for Save as.')
       const output=await job({project})
       if(handle) {
-        this.destination=await write(handle,output.bytes,known?.fingerprint)
+        try {
+          this.destination=await write(handle,output.bytes,known?.fingerprint)
+        } catch(error) {
+          if (known && error instanceof Conflict) this.confirmed=undefined
+          throw error
+        }
         this.confirmed=revision
         return 'Saved to file'
       }

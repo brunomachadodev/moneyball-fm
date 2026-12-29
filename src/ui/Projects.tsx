@@ -13,8 +13,8 @@ export function ProjectTools({ c,open }: { c:Controller;open:()=>void }) {
   const draft=c.draft
   return <>
     <section className={s.panel} aria-label="Project files">
-      <h2>Local project · {c.status}</h2>
-      <p>Files include player data and private notes in readable text. The checksum checks for changes. It does not encrypt files or prove who wrote them. Choose a non-synced folder for privacy.</p>
+      <h2>Local project · {draft ? 'Unsaved note draft' : c.status}</h2>
+      <p>Anyone with the file can read your player data and notes. A checksum detects changes but cannot prove authorship. Choose a non-synced folder for privacy.</p>
       <div className={s.actions}>
         {(['Save','Save as','Download'] as const).map(action=><button key={action} disabled={c.busy||c.preview} onClick={()=>c.save(action)}>{action}</button>)}
         <button disabled={c.busy||c.preview} onClick={open}>Open project</button>

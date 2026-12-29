@@ -100,7 +100,6 @@ export function Review({ meta, active, accept }: { meta: Summary; active?: Marke
 export function Workspace({ market, resolve, controls }: { controls:Controls; market: Market; resolve: (g: number[], c: number | 'separate') => void }) {
   const meta = summarize(market)
   return <>
-    <h1>Market imported</h1>
     <Stats meta={meta}/>
     <p>Period · {market.scope.period || 'Unknown'} · Competitions · {market.scope.competitions.join(', ') || 'Unknown'} · Coverage unconfirmed</p>
     <p>{market.partialAccepted && 'Partial export · '}{market.scope.ownClub || (market.scope.ownClubCheck === 'preExcluded' ? 'Own club excluded in FM' : 'Own club unconfirmed · inspection only')}</p>

@@ -192,6 +192,9 @@ test('ST01 live preview, cancellation, application, failed replacement and undo'
   await expect(panel).toContainText('20 eligible · 20 leads · 20 shown')
   const filters = panel.getByRole('button',{name:'Filters',exact:true})
   await filters.click()
+  await panel.getByLabel('Fixed rate').fill('10000000000')
+  await expect(panel.getByRole('alert')).toBeVisible()
+  await panel.getByLabel('Fixed rate').fill('')
   await panel.getByLabel('Transfer cap').fill('0')
   await expect(panel).toContainText('0 shown')
   await panel.getByText('Cancel preview').click()
@@ -321,6 +324,7 @@ test('cancel, denied permission and failed close keep the original copy and newe
   await click(page,'Save')
   await expect(page.getByText('Local project · Saved to file')).toBeVisible()
   await notes(page).fill('Newer')
+  await expect(page.getByText('Local project · Unsaved note draft')).toBeVisible()
   await click(page,'Apply note')
   for(const mode of ['AbortError','NotAllowedError','close']){
     await page.evaluate(mode=>{
@@ -383,6 +387,18 @@ test('two tabs reject stale overwrites of the same file',async({page,context})=>
   })
   await click(page,'Save')
   await expect(page.getByText(/Destination changed/)).toBeVisible()
+  await expect(page.getByText('Local project · Unsaved')).toBeVisible()
+  await click(page,'Save')
+  await expect(page.getByText(/Destination changed/)).toBeVisible()
+  await page.evaluate(()=>Object.assign(window,{showSaveFilePicker:async()=> (await navigator.storage.getDirectory()).getFileHandle('recovery.json',{create:true})}))
+  await click(page,'Save as')
+  await expect(page.getByText('Local project · Saved to file')).toBeVisible()
+  const copies=await page.evaluate(async()=>{
+    const dir=await navigator.storage.getDirectory()
+    const read=async(name:string)=>(await (await dir.getFileHandle(name)).getFile()).text()
+    return [await read('test.moneyball.json'),JSON.parse(await read('recovery.json')).reviews[0].note]
+  })
+  expect(copies).toEqual(['external','First'])
 })
 
 test('unsupported method stays read-only until migration, a delayed open protects new edits',async({page},info)=>{
