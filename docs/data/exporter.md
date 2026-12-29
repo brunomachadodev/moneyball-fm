@@ -2,7 +2,7 @@
 
 **2026-12-29 | Joint startup verified. Selected table exported.** Installed [FM27 Exporter 1.1.0](https://github.com/v1adicke/FM27-Exporter/releases/tag/v1.1.0) from the plugin-only release. The ZIP matched the GitHub SHA-256 digest. The extracted DLL matched the archive. Heffem and BepInEx core and configuration hashes were unchanged at installation.
 
-The fresh Steam launch log confirms FM 27.2.1.2536568, Heffem Skin 2.1.6 with version check OK, FM27 Exporter 1.1.0 loaded and chainloader startup complete. The exporter reported F8 and the OneDrive Documents FM user data exports folder. Generated defaults include MaxRows = 25000, SelectedRowsMinimum = 2 and DropEmptyColumns = true. Check for omitted all-blank fields before inferring that a column is unsupported. No save was opened for this test. See the subsequent [file comparison](../validation/first-export.md).
+The fresh Steam launch log confirms FM 27.2.1.2536568, Heffem Skin 2.1.6 with version check OK, FM27 Exporter 1.1.0 loaded and chainloader startup complete. The exporter reported F8 and a redirected user documents folder. Generated defaults include MaxRows = 25000, SelectedRowsMinimum = 2 and DropEmptyColumns = true. Check for omitted all-blank fields before inferring that a column is unsupported. No save was opened for this test. See the subsequent [file comparison](../validation/first-export.md).
 
 ## Evidence
 
@@ -17,7 +17,7 @@ The fresh Steam launch log confirms FM 27.2.1.2536568, Heffem Skin 2.1.6 with ve
 
 ## Output contract to verify
 
-[Settings](https://github.com/v1adicke/FM27-Exporter/blob/v1.1.0/src/FM27Exporter/Settings.cs) resolve the current user's Windows Documents folder. The interactive Windows account resolves to OneDrive Documents. Expect the exports subfolder under the [FM user data directory](capture.md). The sandbox returned a different Documents path. Use the actual game session to confirm. OneDrive may sync these files. For local-only capture choose a non-synced folder in the generated BepInEx/config/local.fm27exporter.cfg under [Output] Folder before exporting.
+The [exporter settings](https://github.com/v1adicke/FM27-Exporter/blob/v1.1.0/src/FM27Exporter/Settings.cs) use the Windows Documents folder by default in the tested setup. The game and a separate shell can resolve different locations. Check the current session log or the configured output folder. For local-only capture, choose a non-synced location in the generated `BepInEx/config/local.fm27exporter.cfg` under `[Output]` using `Folder`.
 
 Defaults are HTML, RTF and CSV. Formats can be restricted to csv. [CSV writer](https://github.com/v1adicke/FM27-Exporter/blob/v1.1.0/src/FM27Exporter.Core/CsvWriter.cs) writes UTF-8 with BOM and CRLF. CsvDelimiter defaults to comma, with semicolon and tab available. Preserve raw strings and record decimal conventions. Inspect the unedited file before opening in a spreadsheet.
 

@@ -6,7 +6,7 @@
 
 A local browser application reads user-selected files, validates data, calculates metrics, renders the dashboard and writes exports on the device. No account, application backend, database service, remote calculation, AI service, telemetry, external fonts or third-party asset requests. Package assets and analytical rules with the app. A static distribution may deliver application files. The complete workflow must work offline once the application is available locally. Use a local package where even initial network access is unwanted. No technology stack is selected.
 
-The user controls the destination. Files in the existing OneDrive Documents directory may be synchronized by Windows independently of the app. Offer a reminder near Save as for users who want a non-synced folder. Never scan the FM folders automatically.
+The user controls the destination. A sync service may copy files from a managed folder independently of the app. Offer a reminder near Save as for users who want a non-synced folder. Never scan the FM folders automatically.
 
 ## Three different file actions
 

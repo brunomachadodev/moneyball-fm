@@ -2,13 +2,14 @@
 
 Research from 2026-12-29. Local setup checked. First selection verified. ST01 partially tested. The first experiment asks whether the [minimum fields](fields.md) survive capture with their meaning intact.
 
-## Personal Windows installation
+## Locating files on a new machine
 
-- Steam game folder `F:\SteamLibrary\steamapps\common\Football Manager 27`
-- User data folder `%USERPROFILE%\OneDrive\Documents\Sports Interactive\Football Manager 27`
+- The documentation can be reviewed from any checkout without installing FM or having a personal save. The Windows and Steam observations below describe a tested configuration only.
+- For live capture, identify the game installation using the launcher or the location provided by the manager. Resolve plugin paths relative to that installation.
+- Use the exported file selected by the manager or the output directory reported by the exporter. User data may be redirected or synced independently of the game installation. Do not assume a particular drive or Documents folder.
 - Inspect only named directories and top-level export files. Never recursively enumerate the user data root. Skip graphics, face packs and saves when locating exports.
 
-**Local baseline.** See the [exporter compatibility review](exporter.md) for the current FM patch, skin, loader and output paths. Observed English headers and annual WD amounts.
+**Local baseline.** See the [exporter compatibility review](exporter.md) for the tested FM patch, skin, loader and output settings. Observed English headers and annual WD amounts.
 
 **First capture.** Use the [striker view](striker-view.md) and [controlled trial](exporter.md). A manual sample remains possible without changing the game.
 
