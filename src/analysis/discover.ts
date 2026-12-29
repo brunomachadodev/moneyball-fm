@@ -116,14 +116,15 @@ export function discover(market: Market, f = defaults(market), terms: Terms = {}
   const visible = leads.filter(r => !r.restriction)
   const watch = qualified.filter(r => r.short && !r.restriction)
   const count = (fee:string) => leads.filter(r => r.fee === fee).length
+  const hiddenForWages = leads.filter(r => r.restriction === 'Unknown wage').length
   const empty = visible.length ? null : market.scope.ownClubCheck === 'unconfirmed' ? 'Confirm your club at import to rank players.'
     : !f.division ? 'Select a division to compare players.'
     : !peers.length ? 'No eligible players. Review minutes and source evidence.'
     : threshold === null ? 'Fewer than 20 peers. Choose a fixed minimum.'
     : !leads.length ? 'No player meets the scoring threshold.'
-    : leads.every(r => r.restriction === 'Unknown wage') ? 'Include unknown wages to review these leads.'
+    : hiddenForWages ? 'Include unknown wages to restore ' + hiddenForWages + (hiddenForWages === 1 ? ' lead.' : ' leads.')
     : 'No leads match these restrictions. Review age, valuations and wages.'
-  return { filters:f, inspected, eligible:peers.length, median, threshold, benchmarks, leads, visible, watch, empty,
+  return { filters:f, inspected, eligible:peers.length, median, threshold, benchmarks, leads, visible, watch, empty, hiddenForWages,
     visibleIds:visible.map(r => r.id),
     counts:{ fits:count('fit'), overlaps:count('overlap'), above:count('above'),
       unknown:count('unknown'), unavailable:count('unavailable'),

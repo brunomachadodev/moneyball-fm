@@ -124,3 +124,12 @@ test('inconsistent all-shot quality suppresses only that profile', async () => {
   expect(r.benchmarks.map(b=>b.count)).toEqual([20,19,20])
   expect(r.inspected[0]!.tags).toEqual(['Frequent shooter','Creates for others'])
 })
+
+test('unknown wage recovery counts only otherwise visible leads', async () => {
+  const m = await source([line(1,45,'€10M'),line(2,45,'€30M')])
+  const filters = {...defaults(m),fixedMinimum:4500,transferCap:25e8,annualWageCap:2e8,keepUnknownWages:false}
+  const r = discover(m,filters)
+  expect(r.empty).toBe('Include unknown wages to restore 1 lead.')
+  expect(r.hiddenForWages).toBe(1)
+  expect(discover(m,{...filters,keepUnknownWages:true}).visibleIds).toEqual([m.rows[0]!.playerId])
+})

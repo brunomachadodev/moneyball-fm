@@ -54,17 +54,20 @@ function Editor({ initial, divisions, preview, cancel, apply }: {
   </form>
 }
 
-function ResultsView({ result:r }: { result:Results }) {
+function ResultsView({ result:r, recover }: { result:Results; recover?:()=>void }) {
   const capped = r.filters.transferCap !== null
   return <>
     <div aria-live="polite">
       <p className={s.meta}>{r.eligible} eligible · {r.leads.length} leads · {r.visible.length} shown</p>
       <p>{r.filters.minimumMinutes}+ minutes · Median {rate(r.median)} · {mode(r.filters)} {rate(r.threshold)}</p>
-      {capped && <p>€{decimal(r.filters.transferCap!,8)}m · {r.counts.fits} fit · {r.counts.overlaps} overlap · {r.counts.above} above · Overlaps {r.filters.includeOverlaps ? 'included' : 'excluded'}</p>}
+      {capped && <p>Before age and wage filters · €{decimal(r.filters.transferCap!,8)}m · {r.counts.fits} fit · {r.counts.overlaps} overlap · {r.counts.above} above · Overlaps {r.filters.includeOverlaps ? 'included' : 'excluded'}</p>}
       {r.filters.annualWageCap !== null && <p>Annual cap €{decimal(r.filters.annualWageCap,8)}m · {r.counts.pending} pending wage checks · Unknowns {r.filters.keepUnknownWages ? 'included' : 'excluded'}</p>}
       {r.filters.maximumAge !== null && <p>Age up to {r.filters.maximumAge}</p>}
       {r.empty && <p className={s.warning}>{r.empty}</p>}
     </div>
+    {recover && r.empty && r.hiddenForWages > 0 && <div className={s.actions}>
+      <button onClick={recover}>Include unknown wages</button>
+    </div>}
     <div className={s.grid}>
       {r.cards.map(card => {
         const lead = r.visible.find(item => item.id === card.id)!
@@ -109,7 +112,7 @@ export function Analysis({ market, divisions }: { market:Market; divisions:strin
         {previous && <button onClick={() => { setApplied(previous); setPrevious(undefined) }}>Undo filters</button>}
         <button onClick={() => commit(defaults(market))}>Reset filters</button>
       </div>}
-    {filters ? <ResultsView result={discover(market, filters)}/> :
+    {filters ? <ResultsView result={discover(market, filters)} recover={editing ? undefined : () => commit({...applied, keepUnknownWages:true})}/> :
       <p role="alert">Enter nonnegative values. Use whole minutes and ages, up to four decimals for rates and eight for millions.</p>}
   </section>
 }
