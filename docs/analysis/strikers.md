@@ -40,8 +40,10 @@ Use all-shot measures as exported. They may include penalties. Never multiply th
 |---|---|
 | Zero minutes or missing essential evidence | Keep row with a reason. No rate or ranking. |
 | 1-599 minutes | Early evidence. Inspect manually, exclude from default suggestions. |
-| 600-899 minutes | Watch if output reaches the frozen main floor. Compare with the same budget rules. |
+| 600-899 minutes | At the default 900-minute minimum, show promising shorter samples separately if they reach the frozen performance floor. |
 | 900+ minutes | Include in the benchmark when rates are valid. Show minutes, shots, appearances and any context warnings. |
+
+The table describes the 900-minute default. When the manager changes the minimum, assign positive-minute rows with valid evidence at or above the selected minimum to the benchmark first. Among remaining rows, only those with at least 600 minutes and below the selected minimum can enter the shorter-sample group. Apply the current performance threshold and budget checks to that group. With no active threshold, omit automatic suggestions. Never count a player in both groups. Keep the exposure warning for a player below 900 even when explicitly included.
 
 Flag fewer than 20 shots for extra review of shot-based measures. Keep the player in the minutes-qualified group. Label unusual substitute usage and multi-position eligibility for follow-up. Show when a one-shot change could move a player across the screen. Never describe these thresholds as statistical confidence levels.
 

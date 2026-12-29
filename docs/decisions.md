@@ -74,3 +74,7 @@ The [device pipeline](architecture/data-pipeline.md) specifies positional CSV ha
 ## Incremental delivery | Proposed M0-M8 plan
 
 The [roadmap](delivery/roadmap.md) and [backlog](delivery/backlog.md) bring a minimal offline launch into M0 and one applied note into M3 so a portable investigation can be demonstrated before expanding the UI. M4 delivers the single-player decision path. Individual M7 review work may proceed alongside M5 and M6 before integrating named financial edits. M8 qualifies one candidate against the [release record](delivery/release.md). The original MVP scope and A1-A12 criteria still apply. Planning does not start implementation.
+
+## Pre-implementation review | Proposed clarifications
+
+The [checkpoint](delivery/checkpoint.md) records three independent reviews. Keep the existing MVP and architecture. Separate synthetic development evidence from private milestone sign-off, require explicit source confirmations and preserve both navigation intent and newer edits. Review findings are reflected in the relevant backlog and acceptance checks. No implementation or release authorization is implied.

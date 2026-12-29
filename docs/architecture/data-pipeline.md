@@ -51,3 +51,9 @@ Use standard file input for opening. Offer a download everywhere and feature-det
 | Offline restart | Restore only verified applied state. Recompute filters and results. Keep notes verbatim, named targets independent and no comparison link for a single-player investigation. |
 
 A failed Save as must leave the original file untouched. Browser exit warnings are best effort. A crash can lose unsaved work. Keep this limitation visible in the [file experience](local-projects.md).
+
+## Competing files and delayed confirmation | M3.4
+
+- Verify a downloaded file in an isolated candidate against the captured revision and expected digest. Verification is separate from Open project. It must never replace the active workspace or clear a later revision. If the old session is unavailable, report file validity only.
+- Before overwriting a known destination, compare its current contents with the last observed file fingerprint. A shared project ID cannot identify a particular copy. If the destination changed or its identity cannot be established, offer a distinct Save as or explicit conflict resolution. Never merge automatically. A canceled conflict leaves edits dirty.
+- Test two tabs loading the same file, one writing first and the other attempting a stale save. Also test an external replacement. A preflight check cannot guarantee atomic exclusion of a simultaneous external writer. Use separate copies when exclusive access cannot be established.

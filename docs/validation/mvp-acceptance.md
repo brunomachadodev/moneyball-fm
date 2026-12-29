@@ -8,6 +8,8 @@ See the [contract review](contract-checks.md) for source observations and file e
 
 Use the original 125-row, 42-column [LaLiga market](st01-experiment.md), the 29-row incomplete First Team sample, and B and C from [v3](../product/journey-v3.md). Start each independent branch from a clean copy. Unless changed explicitly use 900 minutes, Top quarter, EUR 25m with overlaps and no wage cap. All money below is in EUR millions. Never populate real saves with test quotes.
 
+Include the [checkpoint regressions](contract-checks.md#checkpoint-regressions) when assessing the relevant gates.
+
 ## Essential checks
 
 ### A1. Recover from a bad import
@@ -16,11 +18,11 @@ Open the squad file as a market while a valid project is active. Identify the mi
 
 ### A2. Discover without dependencies
 
-With no squad or budget, reproduce 125 imported, 31 eligible, median 0.39 and nine leads including both 0.45 ties. Inspect the evidence and exclusion reasons. The 43 zero-minute records have no ranked rate and two unavailable prices never appear free. Open Review scope from a later warning. Cancel preserves pair, filters and notes. Confirming compatible coverage updates the warning. Unconfirmed scope blocks upgrade claims. Complete one note and a decision with no comparison or quotes.
+With no squad or budget, reproduce 125 imported, 31 eligible, median 0.39 and nine leads including both 0.45 ties. Inspect the evidence and exclusion reasons. The 43 zero-minute records have no ranked rate and two unavailable prices never appear free. Open Review scope from a later warning. Cancel preserves pair, filters and notes. Confirming compatible coverage updates the warning. Unconfirmed scope blocks upgrade claims. Complete one note and a decision for an unfeatured player with no comparison or quotes.
 
 ### A3. Preview, apply and undo the budget
 
-Open Filters from the nine leads. With a 25 limit preview three full fits and three overlaps. Cancel leaves nine. Apply inclusive mode with Show 6 players in Explorer. Independently verify that **Explore 6 players** on Discover opens the same six. Entire range fits alone returns three. Undo restores six. Inspect all 125 and return without changing the benchmark. At 24, 25, 28, 30 and 33 the visible count stays six while the full-fit counts become 2, 3, 4, 5 and 6. Update card reasons and counts in each preview. At 28 show both 0.47 leaders as tied, feature B on the lower maximum valuation and expose the other player. At 30 C moves into full fits. At 33 omit the empty overlap card. Clearing the budget restores nine. Zero yields an explained empty state with reset.
+Open Filters from the nine leads. With a 25 limit preview three full fits and three overlaps. Cancel leaves nine. Apply inclusive mode with Show 6 players in Explorer. Independently verify that **Explore 6 players** on Discover opens the same six despite conflicting Explorer settings. Resume through the Explorer tab and verify the earlier settings. Entire range fits alone returns three. Undo restores six. Inspect all 125 and return without changing the benchmark. At 24, 25, 28, 30 and 33 the visible count stays six while the full-fit counts become 2, 3, 4, 5 and 6. Update card reasons and counts in each preview. At 28 show both 0.47 leaders as tied, feature B on the lower maximum valuation and expose the other player. At 30 C moves into full fits. At 33 omit the empty overlap card. Clearing the budget restores nine. Zero yields an explained empty state with reset.
 
 ### A4. Preserve filter intent
 
@@ -36,7 +38,7 @@ Switch Performance and Costs without changing the pair. Explain the observed 0.0
 
 ### A7. Record evidence for the intended player
 
-Start with B and C unquoted. Choose **Record terms for C**. The editor repeats C's identity. Enter only a dated asking price with a source. Apply, then inspect B. B is unchanged, C needs only a wage and neither player was automatically bookmarked. Allow a later wage with its own source, date and period. A missing source or negative amount leaves other input intact. Explicit zero survives, blank stays unknown. Keep current pay and imported ranges visible separately. Compare quotes only with compatible terms for both players. In a disposable copy use the [illustrative quote example](../product/recruitment.md). At 25 the second asking price exceeds the limit by 1. The first asking price is 22 lower, with a wage request 1.5 higher per year. Do not combine these amounts. Scout, Watch, Pass and clearing a decision affect only the named player. Undo restores the previous state.
+Start with B and C unquoted. Choose **Record terms for C**. The editor repeats C's identity. Enter only a dated asking price with a source. Apply, then inspect B. B is unchanged, C needs only a wage and neither player was automatically bookmarked. Reopen and retrieve the unbookmarked review through the drawer without changing shortlist counts. Allow a later wage with its own source, date and period. A missing source or negative amount leaves other input intact. Explicit zero survives, blank stays unknown. Keep current pay and imported ranges visible separately. Compare quotes only with compatible terms for both players. In a disposable copy use the [illustrative quote example](../product/recruitment.md). At 25 the second asking price exceeds the limit by 1. The first asking price is 22 lower, with a wage request 1.5 higher per year. Do not combine these amounts. Scout, Watch, Pass and clearing a decision affect only the named player. Undo restores the previous state.
 
 ### A8. Protect drafts and notes
 
@@ -44,7 +46,7 @@ With edits pending, try switching players, leaving the editor and saving the pro
 
 ### A9. Resume the correct investigation
 
-Run the [two-file test](v3-interactions.md) with both filter modes. Open offline on a clean device without the CSV. Verify the original scope warning, budget, overlap choice per view, active B review, B's Scout decision, C's To review state, ordered pair, Costs tab, original caller, Financials preset and upper-end sort. Preview 1,200 minutes after reopening to distinguish four results from six. Repeat with one shortlisted player and no pair. No broken comparison link appears. An attached comparator, when present, retains its separate source and scope.
+Run the [two-file test](v3-interactions.md) with both filter modes. Open offline on a clean device without the CSV. Verify the original scope warning, budget, overlap choice per view, active B review, B's Scout decision, C's To review state, ordered pair, Costs tab, original caller, Financials preset and upper-end sort. Preview 1,200 minutes after reopening to distinguish four results from six. Repeat with one shortlisted player and no pair. No broken comparison link appears. Also reopen C’s editor entered via Shortlist and Costs. Back restores Costs and then the filtered list without a loop. An attached comparator, when present, retains its separate source and scope.
 
 ### A10. Survive a failed save or open
 

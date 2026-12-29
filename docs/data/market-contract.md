@@ -43,3 +43,7 @@ The normalized names below are the field keys for the [JSON proposal](../archite
 ## Squad exception
 
 The separate 29-row, 22-column First Team file from 14:34:04 has goals and pay but no minutes or non-penalty expected goals. Offer a single confirmed row as context or a manual entry. Preserve that source's own mapping, including its shorthand Gls for goals. Exclude ability, potential and unrelated details. Never apply the 42-column positions to this file. Keep the market intact and offer [capture recovery](capture.md#repeatable-own-squad-export).
+
+## Confirmation limits
+
+The observed exports do not prove save identity. Ask for the manager's club or explicit confirmation that it was pre-excluded. Keep the scope warning and inspection path available without an incumbent. Confirm the same save independently before attaching squad evidence. Never infer compatibility from matching aliases. The [source confirmation fields](../architecture/project-format.md#pre-implementation-clarifications-for-v1) preserve these assertions and wage-heading verification across reopen.

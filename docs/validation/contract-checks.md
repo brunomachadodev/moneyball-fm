@@ -49,3 +49,15 @@ A second baseline uses a fixed minimum of 0.45 instead of Top quarter. At 900 mi
 ## Remaining evidence gaps
 
 Confirm the two expiry labels in FM, competition and season coverage, and a complete squad view. Test duplicate identities, unsupported currency, reordered columns, malformed files and portability with disposable examples. Keep real exports and project files outside Git. No live gate is closed by this source audit.
+
+## Checkpoint regressions
+
+The reference recheck found five numeric wage-demand pairs among the 31 eligible players and none among the nine leading players. Two unavailable valuations occur in the 31. The normal six-row example cannot validate a numeric wage filter. Add the following independent checks to the corresponding [acceptance gates](mvp-acceptance.md).
+
+| Gate | Probe and expected result |
+|---|---|
+| A1, A6 | Confirm the market was pre-excluded without a squad file. Repeat with an identified own club present in synthetic input and exclude it. Reject a conflicting squad save with the same alias. An incomplete same-save row stays context only. |
+| A2 | At the default 900 minutes the 895-minute player is a shorter sample. At 895 include the player once in the benchmark and remove the duplicate suggestion. On a synthetic cohort with only 19 valid shot-quality values suppress that profile tag. A player with fewer than 20 shots retains the thin-sample warning. |
+| A3 | At EUR 30m, C at 0.54 and EUR 24-30m exceeds the 0.50 overlap leader with EUR 22-33m on output and has a lower upper estimate. The overlap leader still has a lower starting estimate. Show why each card appears and withhold any best-buy verdict. |
+| A4, A9 | In an invented row use a 1.57 to 2.02 annual demand range against a 2 limit, all in EUR millions. Unverified headings produce unknown. Verified headings produce a crossing estimate needing review. A compatible dated request at 1.90 takes precedence. Reopen each state and retain its source. |
+| A8, A10 | Replace then remove a correction and recover the original evidence. Save an unresolved row for inspection. A different copy with a dangling player ID must fail safely. Verify an earlier download without clearing newer edits. |
