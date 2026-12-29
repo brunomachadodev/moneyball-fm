@@ -1,6 +1,6 @@
 # FM27 evidence and capture
 
-Research from 2026-12-29. Local setup checked. First selection verified. ST01 pending. The first experiment asks whether the [minimum fields](fields.md) survive capture with their meaning intact.
+Research from 2026-12-29. Local setup checked. First selection verified. ST01 partially tested. The first experiment asks whether the [minimum fields](fields.md) survive capture with their meaning intact.
 
 ## Personal Windows installation
 

@@ -1,6 +1,6 @@
 # Validation plan
 
-[First export](first-export.md) verified across three formats. Next test the minimal striker columns before expanding to ST01.
+[Core rates checked](second-export.md). Next verify the low-minute discrepancy and shot columns.
 
 ## Next session
 

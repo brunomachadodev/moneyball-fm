@@ -1,6 +1,6 @@
 # Field dictionary
 
-Logical fields for [capture](capture.md). See [observed headers](../validation/first-export.md) for the initial selection. Match statistics still require verification.
+Logical fields for [capture](capture.md). See [observed headers](../validation/first-export.md) for the initial selection. See the [rate checks](../validation/second-export.md) for match statistics.
 
 **Minimum for discovery**. Identify a player and establish position, competition and period from the row or snapshot. Require minutes and a verified performance measure for ranking. A market with no price evidence can show performance only. A cost comparison needs comparable prices. Own-player data is optional.
 
