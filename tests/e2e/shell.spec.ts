@@ -1,6 +1,6 @@
 import { createServer } from 'node:http'
 import { readFileSync, readdirSync } from 'node:fs'
-import { chromium, expect, test } from '@playwright/test'
+import { chromium, expect, test, type Page } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 
 // Exact paths only. No fallback HTML or HTTP caching to conceal broken precaching.
@@ -149,7 +149,7 @@ test('superseded worker completion cannot overwrite the newer error', async ({ p
   await page.getByRole('button', {name:'Cancel'}).click()
   await expect(page.getByText('Choose CSV')).toBeFocused()
   await page.locator('input[accept=".json"]').setInputFiles('tests/fixtures/corrupt.moneyball.json')
-  await expect(page.getByText('Project restoration is not available yet.')).toBeVisible()
+  await expect(page.getByText('Invalid JSON. Choose an intact project copy.')).toBeVisible()
 })
 
 test('explicit replacement and same-name resolution retain both records', async ({ page }) => {
@@ -161,6 +161,7 @@ test('explicit replacement and same-name resolution retain both records', async 
   const csv = readFileSync('tests/fixtures/market.csv','utf8').replace('Ari Lake','"Vale, Rio"')
   await file.setInputFiles({ name:'new.csv', mimeType:'text/csv', buffer:Buffer.from(csv) })
   await page.getByText('Replace market').click()
+  await page.getByText('Discard and replace').click()
   await page.getByText('Use row 2').click()
   await expect(page.getByRole('cell', {name:'duplicate'})).toHaveCount(1)
   await expect(page.getByRole('cell', {name:'Vale, Rio'})).toHaveCount(2)
@@ -214,4 +215,211 @@ test('ST01 live preview, cancellation, application, failed replacement and undo'
   await panel.getByRole('button',{name:'Include unknown wages'}).click()
   await expect(panel).toContainText('20 pending wage checks')
   expect((await new AxeBuilder({page}).analyze()).violations.map(v=>v.id)).toEqual([])
+})
+
+async function investigation(page:Page) {
+  await page.goto(site.url)
+  await page.locator('input[accept=".csv"]').setInputFiles('tests/fixtures/market.csv')
+  await page.getByLabel('Your club').selectOption('preExcluded')
+  await page.getByText('Import market').click()
+  await page.getByLabel('Inspect player').selectOption({index:1})
+  await page.getByRole('textbox',{name:/Note for/}).fill('An applied note')
+  await page.getByText('Apply note').click()
+}
+const click = (page:Page,name:string)=>page.getByRole('button',{name,exact:true}).click()
+const notes = (page:Page)=>page.getByRole('textbox',{name:/Note for/})
+async function picker(page:Page) {
+  await page.addInitScript(()=>{
+    async function destination(){
+      return (await navigator.storage.getDirectory()).getFileHandle('test.moneyball.json',{create:true})
+    }
+    Object.assign(window,{showSaveFilePicker:destination,showOpenFilePicker:async()=>[await destination()]})
+  })
+}
+
+test('offline project restart with both a direct stream copy and a download',async({browser},info)=>{
+  const profile=info.outputPath('offline')
+  const first=await chromium.launchPersistentContext(profile)
+  const copy=info.outputPath('copy.moneyball.json')
+  const direct=info.outputPath('direct.moneyball.json')
+  try{
+    const page=first.pages()[0]!
+    await picker(page)
+    await investigation(page)
+    await expect(page.getByText('Ready offline')).toBeVisible()
+    await click(page,'Save')
+    await expect(page.getByText('Local project · Saved to file')).toBeVisible()
+    const json=await page.evaluate(async()=> (await (await (await navigator.storage.getDirectory()).getFileHandle('test.moneyball.json')).getFile()).text())
+    const {writeFileSync}=await import('node:fs')
+    writeFileSync(direct,json)
+    const download=page.waitForEvent('download')
+    await click(page,'Download')
+    await (await download).saveAs(copy)
+  } finally {await first.close()}
+  // Provision a second empty profile before the host stops.
+  const other=info.outputPath('fresh')
+  const clean=await chromium.launchPersistentContext(other)
+  try{
+    await clean.pages()[0]!.goto(site.url)
+    await expect(clean.pages()[0]!.getByText('Ready offline')).toBeVisible()
+  } finally {await clean.close()}
+  await site.stop()
+  await expect(fetch(site.url)).rejects.toThrow()
+  for(const path of [direct,copy]){
+    const offline=await chromium.launchPersistentContext(other,{offline:true})
+    try {
+      const page=offline.pages()[0]!
+      await page.goto(site.url)
+      await page.locator('input[accept=".json"]').setInputFiles(path)
+      await expect(notes(page)).toHaveValue('An applied note')
+      await expect(page.getByText('1 eligible',{exact:false})).toBeVisible()
+    } finally {await offline.close()}
+  }
+})
+
+test('draft handling, download verification, edit preservation and canceling replacement',async({page},info)=>{
+  await page.addInitScript(()=>Object.assign(window,{showSaveFilePicker:undefined}))
+  await investigation(page)
+  await click(page,'Undo note')
+  await expect(notes(page)).toHaveValue('')
+  await notes(page).fill('Draft')
+  await expect(page.getByLabel('Inspect player')).toBeDisabled()
+  await click(page,'Save')
+  await click(page,'Cancel')
+  await expect(notes(page)).toHaveValue('Draft')
+  for(const action of ['Discard draft and save','Apply and save']){
+    await notes(page).fill('Pending')
+    await click(page,'Save')
+    const download=page.waitForEvent('download')
+    await click(page,action)
+    const path=info.outputPath(action+'.moneyball.json')
+    await (await download).saveAs(path)
+    await expect(page.getByText(/Download requested/)).toBeVisible()
+    const doc=JSON.parse(readFileSync(path,'utf8'))
+    expect(doc.reviews[0]?.note??'').toBe(action.startsWith('Apply')?'Pending':'')
+  }
+  await notes(page).fill('Latest')
+  await click(page,'Apply note')
+  const saved=info.outputPath('Apply and save.moneyball.json')
+  await page.locator('input[accept=".moneyball.json"]').setInputFiles(saved)
+  await expect(page.getByText('Downloaded copy verified.')).toBeVisible()
+  await expect(page.getByText('Local project · Changes since save')).toBeVisible()
+  const input=page.locator('input[accept=".json"]')
+  await input.setInputFiles('tests/fixtures/corrupt.moneyball.json')
+  await expect(page.getByText(/Invalid JSON/)).toBeVisible()
+  await input.setInputFiles(saved)
+  await click(page,'Cancel')
+  await expect(notes(page)).toHaveValue('Latest')
+  await input.setInputFiles(saved)
+  await click(page,'Discard and replace')
+  await expect(notes(page)).toHaveValue('Pending')
+})
+
+test('cancel, denied permission and failed close keep the original copy and newer edits',async({page})=>{
+  await picker(page)
+  await investigation(page)
+  await click(page,'Save')
+  await expect(page.getByText('Local project · Saved to file')).toBeVisible()
+  await notes(page).fill('Newer')
+  await click(page,'Apply note')
+  for(const mode of ['AbortError','NotAllowedError','close']){
+    await page.evaluate(mode=>{
+      Object.assign(window,{showSaveFilePicker:async()=>{
+        if(mode!=='close') throw new DOMException('failure',mode)
+        return {isSameEntry:async()=>false,getFile:async()=>new Blob([]),createWritable:async()=>({
+          write:async()=>{},close:async()=>{throw Error('Close failed')},abort:async()=>{}
+        })}
+      }})
+    },mode)
+    await click(page,'Save as')
+    await expect(page.getByText(mode==='close'?/Close failed/:mode==='AbortError'?/Canceled\./:/File access failed/)).toBeVisible()
+    await expect(notes(page)).toHaveValue('Newer')
+    await expect(page.getByText('Local project · Changes since save')).toBeVisible()
+    const original=await page.evaluate(async()=> (await (await (await navigator.storage.getDirectory()).getFileHandle('test.moneyball.json')).getFile()).text())
+    expect(JSON.parse(original).reviews[0].note).toBe('An applied note')
+  }
+})
+
+test('late close cannot mark a newer revision clean',async({page})=>{
+  await page.addInitScript(()=>Object.assign(window,{showSaveFilePicker:async()=>({
+    getFile:async()=>new Blob([]),createWritable:async()=>({
+      write:async()=>{},close:()=>new Promise<void>(resolve=>Object.assign(window,{finish:resolve}))
+    })
+  })}))
+  await investigation(page)
+  await click(page,'Save')
+  await page.waitForFunction(()=> 'finish' in window)
+  await notes(page).fill('Newer')
+  await click(page,'Apply note')
+  await page.evaluate(()=>(window as Window & {finish?:()=>void}).finish?.())
+  await expect(page.getByText('Local project · Changes since save')).toBeVisible()
+  await expect(notes(page)).toHaveValue('Newer')
+})
+
+test('two tabs reject stale overwrites of the same file',async({page,context})=>{
+  await picker(page)
+  await investigation(page)
+  await click(page,'Save')
+  await expect(page.getByText('Local project · Saved to file')).toBeVisible()
+  const second=await context.newPage()
+  await picker(second)
+  await investigation(second)
+  await click(second,'Open for editing')
+  await click(second,'Discard and replace')
+  await expect(second.getByText('Project verified and reopened.')).toBeVisible()
+  for (const tab of [page,second]) {
+    await notes(tab).fill(tab===page?'First':'Second')
+    await click(tab,'Apply note')
+    await click(tab,'Save')
+    if(tab===page) await expect(tab.getByText('Local project · Saved to file')).toBeVisible()
+  }
+  await expect(second.getByText(/Destination changed/)).toBeVisible()
+  await expect(notes(second)).toHaveValue('Second')
+  await page.evaluate(async()=>{
+    const file=await (await navigator.storage.getDirectory()).getFileHandle('test.moneyball.json')
+    const stream=await file.createWritable()
+    await stream.write('external')
+    await stream.close()
+  })
+  await click(page,'Save')
+  await expect(page.getByText(/Destination changed/)).toBeVisible()
+})
+
+test('unsupported method stays read-only until migration, a delayed open protects new edits',async({page},info)=>{
+  await investigation(page)
+  const path=info.outputPath('method.moneyball.json')
+  const download=page.waitForEvent('download')
+  await click(page,'Download')
+  await (await download).saveAs(path)
+  const doc=JSON.parse(readFileSync(path,'utf8'))
+  const {createHash}=await import('node:crypto')
+  doc.rules.methodVersion='future'
+  delete doc.integrity.digest
+  doc.integrity.digest=createHash('sha256').update(JSON.stringify(doc)).digest('hex')
+  await page.locator('input[accept=".json"]').setInputFiles({name:'future.moneyball.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(doc))})
+  await expect(page.getByText('Read-only evidence')).toBeVisible()
+  await click(page,'Create copy with ST01 0.2')
+  await click(page,'Discard and replace')
+  await expect(notes(page)).toHaveValue('An applied note')
+  await expect(page.getByText('Local project · Unsaved')).toBeVisible()
+  await page.evaluate(()=>{
+    const Native=window.Worker
+    window.Worker=class extends Native {
+      constructor(url:string|URL,options?:WorkerOptions){
+        super(url,options)
+        this.addEventListener('message',event=>{
+          event.stopImmediatePropagation()
+          Object.assign(window,{releaseRead:()=>this.onmessage?.call(this,event)})
+        },{once:true})
+      }
+    }
+  })
+  await page.locator('input[accept=".json"]').setInputFiles(path)
+  await page.waitForFunction(()=>'releaseRead' in window)
+  await notes(page).fill('Updated during validation')
+  await click(page,'Apply note')
+  await page.evaluate(()=>(window as Window & {releaseRead?:()=>void}).releaseRead?.())
+  await expect(page.getByText(/Unsaved changes and drafts/)).toBeVisible()
+  await click(page,'Cancel')
+  await expect(notes(page)).toHaveValue('Updated during validation')
 })

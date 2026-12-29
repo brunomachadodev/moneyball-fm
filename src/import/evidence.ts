@@ -1,4 +1,4 @@
-const fields = {
+export const fields = {
   Player: 'displayName', Nation: 'nation', Club: 'club', Age: 'ageYears', Position: 'positionText',
   Minutes: 'minutes', Goals: 'goals', 'Goals per 90 minutes': 'goalsPer90',
   'NP-xG/90': 'nonPenaltyExpectedGoalsPer90', 'Transfer Value': 'transferValue',
@@ -17,15 +17,15 @@ const fields = {
   'Min WD': 'expectedWageLow', 'Max WD': 'expectedWageHigh',
 } as const
 
-type Field = typeof fields[keyof typeof fields] | 'expirySourceA' | 'expirySourceB'
+export type Field = typeof fields[keyof typeof fields] | 'expirySourceA' | 'expirySourceB'
 export type Column = { position: number; label: string; field: Field | null; treatment: 'ignored' | 'mapped' | 'unresolved' }
 
-export function mapColumns(labels: string[], count: number): Column[] {
+export function mapColumns(labels: string[], count: number, squad = false): Column[] {
   const seen = new Set<string>()
   let expiry = 0
   const columns = labels.map((label, index): Column => {
     const key = label.trim()
-    const field = key === 'Expires' ? (++expiry === 1 ? 'expirySourceA' : 'expirySourceB')
+    const field = squad && key === 'Gls' ? 'goals' : key === 'Expires' ? (++expiry === 1 ? 'expirySourceA' : 'expirySourceB')
       : Object.hasOwn(fields, key) ? fields[key as keyof typeof fields] : null
     if (field && seen.has(field)) throw Error('Ambiguous heading at column ' + (index + 1) + ' (' + key + '). Remove the extra column and retry.')
     if (field) seen.add(field)
@@ -33,7 +33,7 @@ export function mapColumns(labels: string[], count: number): Column[] {
   })
   const missing = ['Player', 'Club', 'Position', 'Minutes', 'Division'].filter(k => !labels.some(l => l.trim() === k))
   if (!seen.has('nonPenaltyExpectedGoals') && !seen.has('nonPenaltyExpectedGoalsPer90')) missing.push('expected goals excluding penalties (NP-xG or NP-xG/90)')
-  if (missing.length) throw Error(count + ' rows · ' + labels.length + ' columns. Missing ' + missing.join(', ') + '. Export the striker view from Player Search and try again.')
+  if (!squad && missing.length) throw Error(count + ' rows · ' + labels.length + ' columns. Missing ' + missing.join(', ') + '. Export the striker view from Player Search and try again.')
   return columns
 }
 
@@ -65,7 +65,7 @@ function euro(text: string, wage: boolean): Money | null {
   return { currency: 'EUR', lowMinor, highMinor, period: wage ? 'year' : 'once' }
 }
 
-function cell(column: Column, raw: string, unit: string | null): Cell {
+export function cell(column: Column, raw: string, unit: string | null): Cell {
   const base = { columnPosition: column.position, raw, unit }
   const text = raw.trim()
   const missing = (state: Exclude<Cell['state'], 'known'>, reason: string): Cell =>

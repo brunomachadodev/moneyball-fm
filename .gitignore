@@ -36,3 +36,4 @@ traces/
 !/tests/fixtures/incomplete-squad.csv
 !/tests/fixtures/duplicate-heading.csv
 !/tests/fixtures/corrupt.moneyball.json
+/src/project/validate.js

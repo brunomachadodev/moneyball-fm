@@ -1,12 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import type { Market, Reply, Settings, Summary } from '../import/market'
-import { resolveGroup } from '../import/market'
+
 
 type Job = { worker: Worker; generation: number; revision: number }
 type Stage = Summary | 'reading' | 'applying' | { error: string } | null
 
-export function useMarket() {
-  const [active, setActive] = useState<Market>()
+export function useMarket(publish:(m:Market)=>void) {
   const [stage, setStage] = useState<Stage>(null)
   const current = useRef<Job | null>(null)
   const session = useRef({ generation: 0, revision: 0 })
@@ -40,7 +39,7 @@ export function useMarket() {
           if ('error' in reply) setStage(reply)
           else {
             session.current = { generation: job.generation + 1, revision: 0 }
-            setActive(reply.market)
+            publish(reply.market)
             setStage(null)
           }
         }
@@ -57,11 +56,5 @@ export function useMarket() {
     setStage('applying')
     current.current?.worker.postMessage(settings)
   }
-  function resolve(group: number[], choice: number | 'separate') {
-    if (active && !stage) {
-      session.current.revision++
-      setActive(resolveGroup(active, group, choice))
-    }
-  }
-  return { active, stage, start, cancel, accept, resolve }
+  return { stage, start, cancel, accept }
 }

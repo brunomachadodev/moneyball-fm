@@ -79,3 +79,9 @@
 .feature { background: #eff5ef; padding: 1.2rem; border-radius: .75rem; margin: 1rem 0 }
 .feature span { font-weight: 650; color: var(--pine) }
 .feature h3 { margin: .55rem 0; font-size: 1.25rem }
+.review textarea { width:100%; display:block; font:inherit; font-weight:400; border:1px solid #78867b; border-radius:.5rem; margin-top:.6rem; padding:.75rem }
+:global(dialog) { width:min(36rem,94%); color:inherit; border:1px solid #dedfd7; padding:2rem; border-radius:1rem }
+:global(dialog::backdrop) { background:rgb(15 32 24 / .45) }
+:global(dialog pre) { white-space:pre-wrap; overflow-wrap:anywhere }
+:global(dialog button) { color:#105d35; font-weight:650 }
+.actions button:disabled { opacity:.6; cursor:default }

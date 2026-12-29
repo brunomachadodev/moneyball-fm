@@ -4,7 +4,7 @@
     "module": "ESNext",
     "moduleResolution": "Bundler",
     "lib": ["ES2022", "DOM", "DOM.Iterable"],
-    "types": ["vite/client", "node"],
+    "types": ["vite/client", "node", "wicg-file-system-access"],
     "jsx": "react-jsx",
     "strict": true,
     "noUncheckedIndexedAccess": true,
@@ -12,5 +12,5 @@
     "skipLibCheck": true
   },
   "include": ["src", "tests", "*.config.ts"],
-  "exclude": ["src/sw.ts", "src/import/import.worker.ts"]
+  "exclude": ["src/sw.ts", "src/import/import.worker.ts", "src/project/project.worker.ts"]
 }

@@ -1,4 +1,4 @@
-import { Analysis } from './Analysis'
+import { Analysis, type Controls } from './Analysis'
 import { useState } from 'react'
 import { cells, ownership, summarize, type Market, type Settings, type Summary } from '../import/market'
 import type { Row } from '../import/reader'
@@ -97,15 +97,15 @@ export function Review({ meta, active, accept }: { meta: Summary; active?: Marke
   </>
 }
 
-export function Workspace({ market, resolve }: { market: Market; resolve: (g: number[], c: number | 'separate') => void }) {
+export function Workspace({ market, resolve, controls }: { controls:Controls; market: Market; resolve: (g: number[], c: number | 'separate') => void }) {
   const meta = summarize(market)
   return <>
     <h1>Market imported</h1>
     <Stats meta={meta}/>
     <p>Period · {market.scope.period || 'Unknown'} · Competitions · {market.scope.competitions.join(', ') || 'Unknown'} · Coverage unconfirmed</p>
     <p>{market.partialAccepted && 'Partial export · '}{market.scope.ownClub || (market.scope.ownClubCheck === 'preExcluded' ? 'Own club excluded in FM' : 'Own club unconfirmed · inspection only')}</p>
-    <p>Session only. Closing this tab clears the market.</p>
-    <Analysis market={market} divisions={meta.divisions}/>
+
+    <Analysis {...controls} market={market} divisions={meta.divisions}/>
     {market.conflicts.map(group => <section key={group[0]} className={s.panel}>
       <h2>Same name · review identity</h2>
       <p>These records stay unresolved until you choose separate players or one representative. Other rows remain as duplicates.</p>

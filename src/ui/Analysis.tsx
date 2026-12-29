@@ -1,3 +1,4 @@
+import type { Terms } from '../analysis/costs'
 import { useState } from 'react'
 import { defaults, discover, type Filters } from '../analysis/discover'
 import type { Market } from '../import/market'
@@ -95,10 +96,11 @@ function ResultsView({ result:r, recover }: { result:Results; recover?:()=>void 
   </>
 }
 
-export function Analysis({ market, divisions }: { market:Market; divisions:string[] }) {
-  const [applied,setApplied] = useState(() => defaults(market))
+export type Controls = { applied:Filters; setApplied:(f:Filters)=>void; terms:Terms; onEdit:(editing:boolean)=>void }
+export function Analysis({ market, divisions, applied, setApplied, terms, onEdit }: Controls & { market:Market; divisions:string[] }) {
   const [previous,setPrevious] = useState<Filters>()
-  const [editing,setEditing] = useState(false)
+  const [editing,edit] = useState(false)
+  function setEditing(value:boolean) { edit(value); onEdit(value) }
   const [draft,setDraft] = useState<Filters | null>(null)
   function commit(next:Filters) { setPrevious(applied); setApplied(next); setEditing(false) }
   const filters = editing ? draft : applied
@@ -112,7 +114,7 @@ export function Analysis({ market, divisions }: { market:Market; divisions:strin
         {previous && <button onClick={() => { setApplied(previous); setPrevious(undefined) }}>Undo filters</button>}
         <button onClick={() => commit(defaults(market))}>Reset filters</button>
       </div>}
-    {filters ? <ResultsView result={discover(market, filters)} recover={editing ? undefined : () => commit({...applied, keepUnknownWages:true})}/> :
+    {filters ? <ResultsView result={discover(market, filters, terms)} recover={editing ? undefined : () => commit({...applied, keepUnknownWages:true})}/> :
       <p role="alert">Enter nonnegative values. Use whole minutes and ages, up to four decimals for rates and eight for millions.</p>}
   </section>
 }

@@ -1,0 +1,127 @@
+import { useState, useEffect, useRef, useMemo } from 'react'
+import { Files, job, type Action } from '../device/files'
+import { resolveGroup, type Market } from '../import/market'
+import { applyNote, filters, fromMarket, terms, toMarket, workspace } from '../project/model'
+import type { Project } from '../project/schema'
+import type { Filters } from '../analysis/discover'
+
+type Session = { project:Project; revision:number; files:Files; key:string }
+type Draft = { playerId:string; text:string }
+type Candidate = { project:Project; saved:boolean; destination?:Files['destination'] }
+type Undo = { playerId:string; reviews:Project['reviews'] }
+
+export function useProject() {
+  const [session,setSession]=useState<Session>()
+  const [draft,setDraft]=useState<Draft>()
+  const [undo,setUndo]=useState<Undo>()
+  const [preview,setPreview]=useState(false)
+  const [pending,setPending]=useState<Candidate>()
+  const [inspection,setInspection]=useState<Project>()
+  const [action,setAction]=useState<Action>()
+  const [message,report]=useState('')
+  const [saving,setSaving]=useState(false)
+  const [reading,setReading]=useState(false)
+  const sequence=useRef(0)
+  const p=session?.project
+  const market=useMemo(()=>p && toMarket(p),[p])
+  const dirty=!!session && session.revision!==session.files.confirmed
+  const busy=saving||reading
+  useEffect(()=>{
+    if(!dirty&&!draft&&!saving&&!preview) return
+    const warn=(e:BeforeUnloadEvent)=>{e.preventDefault();e.returnValue=true}
+    window.addEventListener('beforeunload',warn)
+    return ()=>window.removeEventListener('beforeunload',warn)
+  },[dirty,draft,saving,preview])
+
+  function replace(candidate:Candidate) {
+    const files=new Files()
+    files.destination=candidate.destination
+    if(candidate.saved) files.confirmed=0
+    setSession({project:candidate.project,revision:0,files,key:crypto.randomUUID()})
+    setDraft(undefined);setUndo(undefined);setPreview(false);setPending(undefined);setAction(undefined)
+    report(candidate.saved?'Project verified and reopened.':'')
+  }
+  function offer(candidate:Candidate) {
+    if(candidate.project.rules.methodVersion!=='0.2') {setInspection(candidate.project);return}
+    // Always reconfirm against the live session, even when edits happened during the read.
+    if(session) setPending(candidate)
+    else replace(candidate)
+  }
+  function migrate() {
+    if (!inspection) return
+    const project={...inspection,rules:{...inspection.rules,methodVersion:'0.2'}}
+    setInspection(undefined)
+    offer({project,saved:false})
+  }
+  async function read(file:File | undefined,verify=false,handle?:FileSystemFileHandle) {
+    if(!file || saving) return
+    const token=++sequence.current
+    setReading(true);report('')
+    try {
+      const result=await job({file})
+      if(token!==sequence.current) return
+      if(verify) report(session?.files.verify(result) ?? 'Valid project file.')
+      else offer({project:result.project,saved:true,destination:handle?{handle,fingerprint:result.fingerprint}:undefined})
+    } catch(error) { if(token===sequence.current) report(problem(error)) }
+    finally { if(token===sequence.current) setReading(false) }
+  }
+  async function openDirect() {
+    const token=++sequence.current
+    setReading(true)
+    try {
+      const [handle]=await window.showOpenFilePicker({multiple:false})
+      const file=await handle?.getFile()
+      if(token===sequence.current && file) await read(file,false,handle)
+    } catch(error){if(token===sequence.current) report(problem(error))}
+    finally {if(token===sequence.current) setReading(false)}
+  }
+  function edit(project:Project) {
+    if(!session) throw Error('No project')
+    const next={...session,project,revision:session.revision+1}
+    setSession(next); report('')
+    return next
+  }
+  function select(id:string) {
+    if(!p || draft) return
+    const navigation={...p.workspace.navigation,reviewPlayerId:id||null,inspectedPlayerId:id||null}
+    edit({...p,workspace:{...p.workspace,navigation}})
+  }
+  const invalidDraft=!!draft && /[\uD800-\uDFFF]/u.test(draft.text)
+  function apply() {
+    if(!p||!draft||invalidDraft) return
+    setUndo({playerId:draft.playerId,reviews:p.reviews})
+    setDraft(undefined)
+    return edit(applyNote(p,draft.playerId,draft.text))
+  }
+  function resolve(group:number[],choice:number|'separate') {
+    if(!p||!market) return
+    const result=resolveGroup({...market,rows:p.market.rows as Market['rows']},group,choice)
+    const {players}=fromMarket(result)
+    edit({...p,market:{...p.market,rows:result.rows},players:[...p.players,...players.filter(a=>!p.players.some(b=>a.id===b.id))]})
+  }
+  async function save(kind:Action,decision?:'apply'|'discard') {
+    if(!session||busy||preview) return
+    if(draft && !decision){setAction(kind);return}
+    const snapshot=decision==='apply'?apply():session
+    if(!snapshot) return
+    setAction(undefined);setDraft(undefined);setSaving(true);report('')
+    try {
+      const result=await snapshot.files.save(snapshot.project,snapshot.revision,kind)
+      report(result==='Download requested' ? 'Download requested. Verify the file to confirm receipt.' : 'Write completed for revision '+snapshot.revision+'.')
+    } catch(error) { report(problem(error)) }
+    finally {setSaving(false)}
+  }
+  const status=!session?'':dirty ? session.files.confirmed===undefined?'Unsaved':'Changes since save' : 'Saved to file'
+  return {p,session,market,invalidDraft,draft,setDraft,select,apply,undo,undoNote:()=>{
+    if(undo&&p){edit({...p,reviews:undo.reviews});setUndo(undefined)}
+  },pending,setPending,inspection,setInspection,migrate,replace,read,openDirect,save,action,setAction,
+    publish:(market:Market)=>offer({project:fromMarket(market),saved:false}),
+    busy,saving,reading,status,message,report,resolve,preview,dirty,
+    controls:p && {applied:filters(p),terms:terms(p),onEdit:setPreview,
+      setApplied:(f:Filters)=>edit({...p,workspace:workspace(f,p.workspace)})}}
+}
+function problem(error:unknown) {
+  if(error instanceof DOMException) return error.name==='AbortError'?'Canceled. Your work is unchanged.':'File access failed. Check permissions or choose a new file.'
+  return error instanceof Error?error.message:'File operation failed. Retry or choose a new copy.'
+}
+export type Controller = ReturnType<typeof useProject>
