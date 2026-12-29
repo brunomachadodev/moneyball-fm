@@ -1,0 +1,21 @@
+# Spec library
+
+Start with [decisions](decisions.md), then read the document that owns the question. The product is in definition. The next experiment is a field audit in FM27.
+
+| Question | Source of truth | Status |
+|---|---|---|
+| What has the manager chosen? | [Decision history](decisions.md) | Confirmed |
+| What problem do we solve and where does scope end? | [Product definition](product/definition.md) | Confirmed direction, proposed scope |
+| What does a session feel like? | [Discovery and comparison](product/workflow.md) | Proposed |
+| How might we get data and what can we trust? | [FM27 evidence and capture](data/capture.md) | Researched, untested |
+| Which inputs are needed and what do they mean? | [Field dictionary](data/fields.md) | Proposed |
+| How do we surface a useful lead? | [Striker analysis](analysis/strikers.md) | Hypothesis |
+| How will we test decisions and resolve unknowns? | [Validation plan](validation/plan.md) | Pending |
+
+## Maintaining the library
+
+Confirmed means chosen by the manager. Proposed means open to revision. Verified means observed with a recorded sample and scope. Research alone does not verify behavior in a save.
+
+For a new spec, give it a descriptive filename in the relevant folder. Include the question it answers, status, rules, a worked example or acceptance check, unresolved assumptions and links to its inputs. Add a row above. Keep external citations beside the claim. Keep prior decisions in the history and mark replacements explicitly.
+
+For example, when adding a creator profile, reuse the field dictionary, put the new rules in analysis, and add cases to validation. The product definition should only change if the product scope changes.

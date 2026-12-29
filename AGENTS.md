@@ -1,0 +1,10 @@
+# Working on Moneyball FM27
+
+Start in /home/bruno-linux/projects/moneyball-fm27 inside WSL2. Check the working tree and preserve unrelated edits.
+
+1. Read the [library index](docs/README.md) and [decision history](docs/decisions.md). Follow the links for the task at hand.
+2. Check the [product definition](docs/product/definition.md) before proposing scope. Discovery works with zero squad rows. A comparison is optional. Never introduce attributes, stars or hidden ability into recommendations.
+3. The current phase is documentation and design. Wait for an explicit implementation request before adding application code, scaffolding, dependencies or a technology stack.
+4. Keep each rule in its owning document. Link to it elsewhere. Record user-approved changes in the decision history and revise affected examples and tests together. Label suggestions as proposals. Surface conflicts instead of silently choosing an interpretation.
+5. For data claims, distinguish official documentation, community reports and observations from a specific save. Record build, locale, date, scope and units when verifying fields. Keep personal saves, screenshots and raw exports outside Git unless explicitly requested. Use invented or anonymized examples in specs.
+6. Before handoff check relative links, arithmetic, Git diff and the no-squad case. Report what remains untested. Update the index when adding or moving a spec.
