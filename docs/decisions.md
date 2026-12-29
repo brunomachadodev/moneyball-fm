@@ -42,3 +42,7 @@ Separate comparison-group changes from result filters, preview range uncertainty
 ## Shortlist and recruitment | Proposed design decisions
 
 [Studies 14-16](product/recruitment.md) separate bookmarking, investigating dated terms and recording manager decisions. Imported performance and valuations stay intact. Example quotes illustrate the final step only. The [capture backlog](data/capture.md) records the request to simplify own-squad exports and evaluate an optional local extension if the saved view proves insufficient.
+
+## Full journey review | Recommendations pending validation
+
+The [independent review of studies 01-16](validation/journey-review.md) proposes testing a single investigation over two sessions. Clarify import intent, distinguish applying changes from saving a file and reveal quote actions as evidence arrives. Resolve the different-CSV rule for squad attachments before implementing that flow. Consolidating comparison views and deferring column customization are test proposals. No approved scope or methodology changed.

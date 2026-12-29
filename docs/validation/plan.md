@@ -2,6 +2,7 @@
 
 [ST01 experiment](st01-experiment.md) complete for the existing snapshot. The next tests cover football context, actual prices and later performance.
 See the [dashboard and local file scenarios](discovery-ux.md) for the next design review.
+Use the [independent journey review](journey-review.md) for the cross-screen test over two sessions. It includes a single-player path and optional comparison branches.
 
 ## Next session
 

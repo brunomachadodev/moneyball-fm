@@ -1,10 +1,11 @@
 # Spec library
 
-Start with [decisions](decisions.md), then read the document that owns the question. Current focus is shortlist management and recruitment decisions. The first striker methodology has been explored on one market snapshot.
+Start with [decisions](decisions.md), then read the document that owns the question. Current focus is reviewing the full journey and testing a return visit. The first striker methodology has been explored on one market snapshot.
 
 | Question | Source of truth | Status |
 |---|---|---|
 | What has the manager chosen? | [Decision history](decisions.md) | Confirmed |
+| Where does the full recruitment journey break down? | [Independent journey review](validation/journey-review.md) | Studies 01-16 reviewed, revisions proposed |
 | What problem do we solve and where does scope end? | [Product definition](product/definition.md) | Confirmed direction, proposed scope |
 | How does the dashboard work? | [Market discovery](product/market-discovery.md) | Second design, pending testing |
 | How do first import, unrestricted search and player detail connect? | [Dashboard states](product/discovery-states.md) | Three static studies, pending testing |
