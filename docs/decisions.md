@@ -46,3 +46,7 @@ Separate comparison-group changes from result filters, preview range uncertainty
 ## Full journey review | Recommendations pending validation
 
 The [independent review of studies 01-16](validation/journey-review.md) proposes testing a single investigation over two sessions. Clarify import intent, distinguish applying changes from saving a file and reveal quote actions as evidence arrives. Resolve the different-CSV rule for squad attachments before implementing that flow. Consolidating comparison views and deferring column customization are test proposals. No approved scope or methodology changed.
+
+## V3 | Proposed connected journey
+
+The [six v3 studies](product/journey-v3.md) apply the journey review to one market pair across two sessions. Test one featured candidate per visible budget group when overlaps are included, three Explorer presets, one comparison with two evidence views and an integrated shortlist review. Separate applying work from saving the local file. Distinguish new market imports from optional squad attachments. These proposals take precedence for this walkthrough. No implementation or user validation yet.

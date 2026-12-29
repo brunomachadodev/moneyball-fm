@@ -1,5 +1,7 @@
 # Discover, investigate, compare
 
+See the [connected v3 study](journey-v3.md) for the current two-session design and the shorter single-player path.
+
 Proposed experience for [the first version](definition.md). The example below is invented. The [dashboard design](market-discovery.md) uses observed data.
 
 ## First session

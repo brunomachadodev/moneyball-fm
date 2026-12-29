@@ -1,10 +1,11 @@
 # Spec library
 
-Start with [decisions](decisions.md), then read the document that owns the question. Current focus is reviewing the full journey and testing a return visit. The first striker methodology has been explored on one market snapshot.
+Start with [decisions](decisions.md), then read the document that owns the question. Current focus is the connected v3 journey across two sessions. The first striker methodology has been explored on one market snapshot.
 
 | Question | Source of truth | Status |
 |---|---|---|
 | What has the manager chosen? | [Decision history](decisions.md) | Confirmed |
+| How does one investigation continue across two sessions? | [V3 connected journey](product/journey-v3.md) | Six static studies, proposed |
 | Where does the full recruitment journey break down? | [Independent journey review](validation/journey-review.md) | Studies 01-16 reviewed, revisions proposed |
 | What problem do we solve and where does scope end? | [Product definition](product/definition.md) | Confirmed direction, proposed scope |
 | How does the dashboard work? | [Market discovery](product/market-discovery.md) | Second design, pending testing |
