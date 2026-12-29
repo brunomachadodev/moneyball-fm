@@ -9,3 +9,4 @@ Start in /home/bruno-linux/projects/moneyball-fm27 inside WSL2. Check the workin
 5. For data claims, distinguish official documentation, community reports and observations from a specific save. Record build, locale, date, scope and units when verifying fields. Keep personal saves, screenshots and raw exports outside Git unless explicitly requested. Use invented or anonymized examples in specs.
 6. Before handoff check relative links, arithmetic, Git diff and the no-squad case. Report what remains untested. Update the index when adding or moving a spec.
 7. Before looking for FM exports, read the [local setup](docs/data/capture.md). Do not scan the user data tree recursively. Skip graphics and face packs.
+8. Follow D06 and the [local project contract](docs/architecture/local-projects.md). Keep all user data processing on the device. No backend, telemetry or remote analytics.

@@ -54,6 +54,6 @@ A rate mismatch beyond half the displayed unit triggers review. First check whet
 - **Watch** promising short samples separately. Give a concrete recheck trigger such as 900 minutes or a new start. Keep interest, price and exposure reasons visible together.
 - **No qualifying lead** is valid. Explain whether the blocker was performance, exposure, availability or budget. Never quietly relax a limit. Scout, Watch and Pass remain the manager's saved decisions. Suggested actions must not overwrite them.
 
-Start each card with the proposed action, rate versus peer median, minutes and shots, distinguishing profile, fee range and demand status, key caveat and one follow-up. Link to the same filtered rows in the table. See [tested examples](../validation/st01-experiment.md).
+Present the action and financial caveat once for each group. Show rate, median, minutes and estimated fee on each card. Reveal shots, profile, wage evidence and follow-up in the [detail drawer](../product/market-discovery.md). Link to the same filtered rows in the table. See [tested examples](../validation/st01-experiment.md).
 
 Optional own-player comparison subtracts the pinned player's rate from the market lead's rate. Pinning never changes the market, shortlist or benchmark. With incompatible scope or thin evidence show the caveat and suppress an upgrade claim. Keep the [small invented workflow](../product/workflow.md) as a separate manual-comparison test.

@@ -11,3 +11,12 @@
 | D05 | Design before implementation | Build a linked specification library now. No application code in this phase. |
 
 These choices supersede the initial concept's mandatory starter and upgrade-only shortlist. The original research informs the [proposed scope](product/definition.md). Position, minimum minutes, cost thresholds, supported file types and technical architecture remain undecided.
+
+## 2026-12-29 | Local processing and dashboard direction
+
+| ID | Decision | Status |
+|---|---|---|
+| D06 | All project data, analysis and file processing stay on the user's device. No application backend. The manager can export and reopen a portable local project. | Confirmed. Supersedes the earlier open question about processing location. |
+| D07 | Make the first dashboard calmer and give the candidates more space. | Confirmed design preference. The two-card layout and drawer are proposed responses, pending a usability test. |
+
+The [local file proposal](architecture/local-projects.md) uses readable versioned JSON with fingerprints for change detection. Serialization details, hashing algorithm and recovery policy are proposals. The [dashboard](product/market-discovery.md) records the independent UX critique and the resulting design choices. No implementation stack is selected.

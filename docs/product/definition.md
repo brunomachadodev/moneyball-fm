@@ -1,6 +1,6 @@
 # Product definition
 
-**Direction confirmed** in [D01-D05](../decisions.md). The release boundaries and success measures below are proposals.
+**Direction confirmed** in [D01-D07](../decisions.md). The release boundaries and success measures below are proposals.
 
 ## The job
 
@@ -24,11 +24,11 @@ Performance comes exclusively from match statistics. Position and competition de
 | Compare | Add one own player, inspect differences, then remove them without losing work | No squad-wide analysis required |
 | Decide | Keep a shortlist with reasons, watch cases and terms to check for this save | Manual follow-up in FM |
 
-The first profile proposed for testing is a central striker who gets good scoring chances. It has an intelligible outcome and a small input set. The first real sample should determine whether it is viable.
+The first profile proposed for testing is a central striker who gets good scoring chances. It has an intelligible outcome and a small input set. The [first dashboard](market-discovery.md) uses the 125-player experiment.
 
 ## What stays outside the first version
 
-No attribute-based scouting, hidden ability lookup or potential forecasts. Leave live game connections, automated bids, all-position ratings, league-strength adjustments, tactical simulations, account systems and multi-season trends for separate decisions. No specific platform, storage model or import format is chosen.
+No attribute-based scouting, hidden ability lookup or potential forecasts. Leave live game connections, automated bids, all-position ratings, league-strength adjustments, tactical simulations, account systems and multi-season trends for separate decisions. All processing stays on the device. See the [local project specification](../architecture/local-projects.md) for the proposed JSON workflow.
 
 ## How to judge success
 

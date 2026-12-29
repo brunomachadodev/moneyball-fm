@@ -1,11 +1,14 @@
 # Spec library
 
-Start with [decisions](decisions.md), then read the document that owns the question. The first striker methodology has been tested against one market snapshot. Future performance and negotiated prices remain unverified.
+Start with [decisions](decisions.md), then read the document that owns the question. Current focus is the local Market discovery dashboard. The first striker methodology has been explored on one market snapshot.
 
 | Question | Source of truth | Status |
 |---|---|---|
 | What has the manager chosen? | [Decision history](decisions.md) | Confirmed |
 | What problem do we solve and where does scope end? | [Product definition](product/definition.md) | Confirmed direction, proposed scope |
+| How does the dashboard work? | [Market discovery](product/market-discovery.md) | Second design, pending testing |
+| How are projects processed and saved? | [Local projects](architecture/local-projects.md) | Local-only confirmed, format proposed |
+| How will the dashboard be tested? | [UX and file tests](validation/discovery-ux.md) | Expected results, untested UI |
 | What does a session feel like? | [Discovery and comparison](product/workflow.md) | Proposed |
 | How might we get data and what can we trust? | [FM27 evidence and capture](data/capture.md) | First capture verified |
 | Can the exporter coexist with Heffem? | [Compatibility review](data/exporter.md) | Selected export verified |

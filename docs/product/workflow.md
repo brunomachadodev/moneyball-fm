@@ -1,6 +1,6 @@
 # Discover, investigate, compare
 
-Proposed experience for [the first version](definition.md). All figures below are invented.
+Proposed experience for [the first version](definition.md). The example below is invented. The [dashboard design](market-discovery.md) uses observed data.
 
 ## First session
 
@@ -10,6 +10,7 @@ Proposed experience for [the first version](definition.md). All figures below ar
 4. Open the same selection in the table. Inspect excluded rows and change filters. Return without losing the selected player, sort order or limits.
 5. Optionally pin an own player. Compare like-for-like rates and minutes. Remove the comparison at any time.
 6. Record Scout, Watch or Pass with a reason. Revisit the shortlist for this save after checking terms in FM. Preserve the imported estimates alongside dated corrections.
+7. Save a [portable project](../architecture/local-projects.md) to keep decisions and resume on this or another device.
 
 ## Example search
 
@@ -36,7 +37,7 @@ Lower the fee cap to EUR 2m. A moves to over budget, B stays eligible and D stil
 
 ## Shared interface behavior
 
-- **Dashboard** with budget controls, optional squad comparison, decision cards, and a fee versus NP-xG/90 plot with optional comparison and budget lines. List unknown fees separately. Show ranges as intervals. Avoid displaying a guessed midpoint as a quote.
+- **Dashboard** with budget controls, optional squad comparison, paired candidate cards, a detail drawer and an expandable fee versus NP-xG/90 plot with optional comparison and budget lines. List unknown fees separately. Show ranges as intervals. Avoid displaying a guessed midpoint as a quote.
 - **Table** with sortable, filterable rows with pinned name and status, raw and calculated columns, units in headers, an optional pinned comparison row and a clear reason for every exclusion. Allow corrections to terms while preserving the imported value. No formula editing required.
 - **Shared detail** showing source value, calculation, minutes, group size and caveats on demand. A user should be able to challenge any recommendation in two clicks.
 

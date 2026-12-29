@@ -1,6 +1,7 @@
 # Validation plan
 
 [ST01 experiment](st01-experiment.md) complete for the existing snapshot. The next tests cover football context, actual prices and later performance.
+See the [dashboard and local file scenarios](discovery-ux.md) for the next design review.
 
 ## Next session
 
