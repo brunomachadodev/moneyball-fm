@@ -14,7 +14,7 @@ Names are search terms in English. Verify the actual localized labels and CSV he
 
 | Order | Find in FM | What to capture |
 |---|---|---|
-| 01 | Name | Player label. Retain accents. |
+| 01 | Player | Player label. Retain accents. |
 | 02 | Club | Disambiguate names. |
 | 03 | Position | Flag mixed striker and wing appearances. |
 | 04 | Age | Identity and optional filters only. |
@@ -48,4 +48,4 @@ Read [the analysis rules](../analysis/strikers.md) for cost comparisons and [the
 5. Confirm 90 times shots divided by minutes agrees with shots/90 to displayed precision for positive minutes. Check penalty takers for distinct xG and NP-xG where applicable. Investigate a missing or ambiguous NP-xG field before ranking. Retain genuine zeros and unknowns separately.
 6. Log observed headers, units, raw sample strings and exceptions using anonymized values. Report performance-only readiness separately from cost readiness. Repeat after material game, skin or exporter updates.
 
-**Current result** | No live sample yet. This is a reproducible view specification. An importable FM view file requires creation and verification in FM.
+**Current result** | The [first export](../validation/first-export.md) used an existing view. ST01 remains untested. This is a reproducible view specification. An importable FM view file requires creation and verification in FM.

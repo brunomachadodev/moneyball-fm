@@ -1,8 +1,8 @@
 # FM27 Exporter and Heffem
 
-**2026-12-29 | Joint startup verified. Table export pending.** Installed [FM27 Exporter 1.1.0](https://github.com/v1adicke/FM27-Exporter/releases/tag/v1.1.0) from the plugin-only release. The ZIP matched the GitHub SHA-256 digest. The extracted DLL matched the archive. Heffem and BepInEx core and configuration hashes were unchanged at installation.
+**2026-12-29 | Joint startup verified. Selected table exported.** Installed [FM27 Exporter 1.1.0](https://github.com/v1adicke/FM27-Exporter/releases/tag/v1.1.0) from the plugin-only release. The ZIP matched the GitHub SHA-256 digest. The extracted DLL matched the archive. Heffem and BepInEx core and configuration hashes were unchanged at installation.
 
-The fresh Steam launch log confirms FM 27.2.1.2536568, Heffem Skin 2.1.6 with version check OK, FM27 Exporter 1.1.0 loaded and chainloader startup complete. The exporter reported F8 and the OneDrive Documents FM user data exports folder. Generated defaults include MaxRows = 25000, SelectedRowsMinimum = 2 and DropEmptyColumns = true. Check for omitted all-blank fields before inferring that a column is unsupported. No save was opened for this test. Locale, wage units and CSV alignment remain unverified.
+The fresh Steam launch log confirms FM 27.2.1.2536568, Heffem Skin 2.1.6 with version check OK, FM27 Exporter 1.1.0 loaded and chainloader startup complete. The exporter reported F8 and the OneDrive Documents FM user data exports folder. Generated defaults include MaxRows = 25000, SelectedRowsMinimum = 2 and DropEmptyColumns = true. Check for omitted all-blank fields before inferring that a column is unsupported. No save was opened for this test. See the subsequent [file comparison](../validation/first-export.md).
 
 ## Evidence
 

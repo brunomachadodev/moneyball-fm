@@ -7,8 +7,9 @@ Start with [decisions](decisions.md), then read the document that owns the quest
 | What has the manager chosen? | [Decision history](decisions.md) | Confirmed |
 | What problem do we solve and where does scope end? | [Product definition](product/definition.md) | Confirmed direction, proposed scope |
 | What does a session feel like? | [Discovery and comparison](product/workflow.md) | Proposed |
-| How might we get data and what can we trust? | [FM27 evidence and capture](data/capture.md) | Researched, untested |
-| Can the exporter coexist with Heffem? | [Compatibility review](data/exporter.md) | Joint startup verified, export pending |
+| How might we get data and what can we trust? | [FM27 evidence and capture](data/capture.md) | First capture verified |
+| Can the exporter coexist with Heffem? | [Compatibility review](data/exporter.md) | Selected export verified |
+| What did the first export contain? | [Player Search audit](validation/first-export.md) | Verified for 26 rows |
 | Which columns go in the first view? | [ST01 striker view](data/striker-view.md) | Proposed, awaiting sample |
 | Which inputs are needed and what do they mean? | [Field dictionary](data/fields.md) | Proposed |
 | How do we surface a useful lead? | [Striker analysis](analysis/strikers.md) | Hypothesis |

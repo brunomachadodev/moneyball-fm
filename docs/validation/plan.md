@@ -1,6 +1,6 @@
 # Validation plan
 
-Pending. Can the manager collect a useful market sample without maintaining another spreadsheet?
+[First export](first-export.md) verified across three formats. Next test the minimal striker columns before expanding to ST01.
 
 ## Next session
 

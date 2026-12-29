@@ -1,6 +1,6 @@
 # Field dictionary
 
-Proposed logical fields, pending [capture](capture.md). The labels below are not verified FM27 headers.
+Logical fields for [capture](capture.md). See [observed headers](../validation/first-export.md) for the initial selection. Match statistics still require verification.
 
 **Minimum for discovery**. Identify a player and establish position, competition and period from the row or snapshot. Require minutes and a verified performance measure for ranking. A market with no price evidence can show performance only. A cost comparison needs comparable prices. Own-player data is optional.
 

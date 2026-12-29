@@ -1,6 +1,6 @@
 # FM27 evidence and capture
 
-Research from 2026-12-29. Local setup checked. Export validation pending. The first experiment asks whether the [minimum fields](fields.md) survive capture with their meaning intact.
+Research from 2026-12-29. Local setup checked. First selection verified. ST01 pending. The first experiment asks whether the [minimum fields](fields.md) survive capture with their meaning intact.
 
 ## Personal Windows installation
 
@@ -8,13 +8,13 @@ Research from 2026-12-29. Local setup checked. Export validation pending. The fi
 - User data folder `%USERPROFILE%\OneDrive\Documents\Sports Interactive\Football Manager 27`
 - Inspect only named directories and top-level export files. Never recursively enumerate the user data root. Skip graphics, face packs and saves when locating exports.
 
-**Local baseline.** See the [exporter compatibility review](exporter.md) for the current FM patch, skin, loader and output paths. In-game language and wage period remain unverified.
+**Local baseline.** See the [exporter compatibility review](exporter.md) for the current FM patch, skin, loader and output paths. Observed English headers and annual WD amounts.
 
 **First capture.** Use the [striker view](striker-view.md) and [controlled trial](exporter.md). A manual sample remains possible without changing the game.
 
 **Confirmed by Sports Interactive.** FM27 has [custom table views](https://www.footballmanager.com/fm27/features/fm27-clearer-interface-smoother-navigation) and [Player Database quick filters](https://www.footballmanager.com/the-dugout/maximising-your-first-hours-fm27) for contract and availability situations. A view configures columns. It does not itself contain the save's player rows.
 
-**Community evidence.** The [FM27 interface AMA recap](https://sortitoutsi.net/content/77801/fm27-what-we-learned-from-chris-ama) reports no native player data export. [SsorLoser's views documented by FMPortugal](https://fmportugal.net/en/vistas-moneyball-ssorloser-fm27/) show a plausible striker dataset. [FM27 Exporter](https://github.com/v1adicke/FM27-Exporter) documents an F8 export of lists to CSV, HTML and RTF using BepInEx. These are third-party findings. Joint startup passed. A real export is pending.
+**Community evidence.** The [FM27 interface AMA recap](https://sortitoutsi.net/content/77801/fm27-what-we-learned-from-chris-ama) reports no native player data export. [SsorLoser's views documented by FMPortugal](https://fmportugal.net/en/vistas-moneyball-ssorloser-fm27/) show a plausible striker dataset. [FM27 Exporter](https://github.com/v1adicke/FM27-Exporter) documents an F8 export of lists to CSV, HTML and RTF using BepInEx. These are third-party findings. Joint startup passed. See the [first export audit](../validation/first-export.md).
 
 **First capture procedure for desktop FM27**
 
