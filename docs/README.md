@@ -7,6 +7,7 @@ Start with [decisions](decisions.md), then read the document that owns the quest
 | What has the manager chosen? | [Decision history](decisions.md) | Confirmed |
 | What problem do we solve and where does scope end? | [Product definition](product/definition.md) | Confirmed direction, proposed scope |
 | How does the dashboard work? | [Market discovery](product/market-discovery.md) | Second design, pending testing |
+| How do first import, unrestricted search and player detail connect? | [Dashboard states](product/discovery-states.md) | Three static studies, pending testing |
 | How are projects processed and saved? | [Local projects](architecture/local-projects.md) | Local-only confirmed, format proposed |
 | How will the dashboard be tested? | [UX and file tests](validation/discovery-ux.md) | Expected results, untested UI |
 | What does a session feel like? | [Discovery and comparison](product/workflow.md) | Proposed |

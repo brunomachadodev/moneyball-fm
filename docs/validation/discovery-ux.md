@@ -34,3 +34,12 @@ Follow the [portable project contract](../architecture/local-projects.md). These
 4. Cancel a save, decline file permission, interrupt a download and try to replace an unsaved project. Verify the status remains accurate and cancellation keeps the session intact.
 5. Open a truncated file, a modified note with stale checksum, duplicate JSON keys and a future format version. Keep the last valid project intact and explain recovery. Whitespace-only reformatting of a valid canonicalizable project should pass.
 6. Check all application network activity through import, analysis, navigation, saving and reopening. Expect zero app-initiated external requests in the locally packaged version. Confirm that the file notice explains readable contents and possible folder synchronization.
+
+## Three-state walkthrough
+
+Run the [dashboard sequence](../product/discovery-states.md) with the 125-player file. The counts below are observed data expectations. The interactions remain untested.
+
+1. Give the manager a fresh CSV and a saved project. Ask which one restores notes. A correct answer identifies Open saved project. Cancel each picker once and verify the empty screen remains empty.
+2. Import the CSV with no caps. Ask why two players appear when nine qualify. Expect the highest output and the lowest upper fee estimate. Ask to inspect one of the other seven and return. Check that View all 9 and View all 125 open distinct groups. The three watch suggestions remain outside the nine.
+3. Set EUR 10m. Expect two main matches and two watch rows. Open B and ask what the wage would be. The correct response is unknown, despite a visible current salary. Trace the rate to the source record. Return and close with Escape. Verify focus, cap, scroll and prior shortlist membership.
+4. Repeat at narrow width using only the keyboard. Confirm that the background cannot be focused while the drawer is open. Record time to the first justified action, mistaken clicks and anything the manager could not explain.

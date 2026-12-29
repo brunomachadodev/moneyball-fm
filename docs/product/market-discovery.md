@@ -10,6 +10,8 @@ Lead with the next scouting action. Keep the source table one click away. The ma
 
 ## From launch to a useful list
 
+See [three dashboard states](discovery-states.md) for entry, unrestricted results and player evidence. The EUR 10m layout below follows an explicit fee-cap change.
+
 1. **New project** offers Import FM CSV and Open project. Explain that data stays on the device and saving creates a portable file. Allow drag and drop, a keyboard-accessible file picker and Cancel.
 2. **Review import** previews the table title, row and column counts, field matches, currency, pay period and game-date scope. Detect a First Team export instead of silently treating it as Player Search. Preserve both Expires headings by position. Leave ambiguous fields unused until resolved. Keep nonessential missing data visible without blocking discovery.
 3. Ask for the save label, optional own club, season and competition scope. Record unknowns honestly. A file timestamp is not an in-game date. If cup coverage is unknown, show "Match scope unverified" with a way to resolve it. An available Division column alone cannot clear that warning.

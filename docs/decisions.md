@@ -20,3 +20,7 @@ These choices supersede the initial concept's mandatory starter and upgrade-only
 | D07 | Make the first dashboard calmer and give the candidates more space. | Confirmed design preference. The two-card layout and drawer are proposed responses, pending a usability test. |
 
 The [local file proposal](architecture/local-projects.md) uses readable versioned JSON with fingerprints for change detection. Serialization details, hashing algorithm and recovery policy are proposals. The [dashboard](product/market-discovery.md) records the independent UX critique and the resulting design choices. No implementation stack is selected.
+
+## Dashboard states | Proposed design decisions
+
+The [three-state study](product/discovery-states.md) extends D07. Start with a local CSV or saved project. Keep unrestricted discovery to two explained choices, with all qualifying leads one action away. Open evidence in a temporary drawer that preserves market context. These layout decisions await testing. The local processing boundary in D06 still applies.
