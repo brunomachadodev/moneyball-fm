@@ -34,7 +34,7 @@ Start with Fee cap Any, no wage cap and the proposed default of 900 minutes. Kee
 
 The 0.18 difference is historical. Both wage demands are unknown. The second card illustrates a conservative fee comparison. Another player has a lower starting estimate. Never call A the guaranteed cheapest signing. The benchmark and price logic belong to [ST01](../analysis/strikers.md).
 
-- **Compare both** opens the two featured candidates together. **View all 9** opens Explorer scoped to the nine, including the seven unfeatured rows. **View all 125 players** opens the entire snapshot with eligibility reasons. Returning restores the prior scroll and focus.
+- **Compare both** opens the two featured candidates together. **View all 9** opens [Explorer](market-explorer.md) scoped to the nine, including the seven unfeatured rows. **View all 125 players** opens the entire snapshot with eligibility reasons. Returning restores the prior scroll and focus.
 - **Watch for more minutes** lists three players outside the nine. In order of proximity to 900 minutes they have 895, 677 and 665 minutes, with rates of 0.55, 0.45 and 0.59. Their remaining exposure is 5, 223 and 235 minutes. At EUR 10m the middle player drops out because the range is EUR 21-26m.
 - For larger pools, show at most three watch rows plus View all watch candidates. Keep the two-card limit at 9, 30 or 100 leads. Only nine were observed here. If one player wins both distinctions, render one card and an optional comparison picker. Explain empty results with a reset action.
 - The EUR 10m view replaces D with B. Nine still clear the performance rule, two fully fit the estimated fee cap. Reset restores unrestricted discovery without changing decisions.

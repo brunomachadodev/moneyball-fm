@@ -24,3 +24,7 @@ The [local file proposal](architecture/local-projects.md) uses readable versione
 ## Dashboard states | Proposed design decisions
 
 The [three-state study](product/discovery-states.md) extends D07. Start with a local CSV or saved project. Keep unrestricted discovery to two explained choices, with all qualifying leads one action away. Open evidence in a temporary drawer that preserves market context. These layout decisions await testing. The local processing boundary in D06 still applies.
+
+## Market explorer | Proposed design decisions
+
+Use Compact for scanning. Change evidence through grouped column presets and reuse the dashboard drawer for individual review. Preserve order, player identity and benchmark across all three layouts. The [Explorer specification](product/market-explorer.md) records the design trade-offs. The [walkthrough](validation/explorer-ux.md) separates observed figures from proposed behavior. D01, D06 and D07 still apply.

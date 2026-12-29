@@ -7,7 +7,7 @@ Proposed experience for [the first version](definition.md). The example below is
 1. Choose a save and bring in one market snapshot. Check how many players are comparable, how many have incomplete terms and which rows need review.
 2. Pick a performance profile. Start with the whole comparable market. Add fee and wage limits independently if desired.
 3. Review the dashboard. Open a lead to see the closest alternatives, relevant match output, cost differences and what to verify.
-4. Open the same selection in the table. Inspect excluded rows and change filters. Return without losing the selected player, sort order or limits.
+4. Open the same selection in [Market explorer](market-explorer.md). Inspect excluded rows and change filters. Return without losing the selected player, sort order or limits.
 5. Optionally pin an own player. Compare like-for-like rates and minutes. Remove the comparison at any time.
 6. Record Scout, Watch or Pass with a reason. Revisit the shortlist for this save after checking terms in FM. Preserve the imported estimates alongside dated corrections.
 7. Save a [portable project](../architecture/local-projects.md) to keep decisions and resume on this or another device.
