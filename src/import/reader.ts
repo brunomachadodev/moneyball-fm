@@ -1,0 +1,70 @@
+import Papa from 'papaparse'
+import { mapColumns, evidence } from './evidence'
+
+// Papa tolerates stray quotes inside unquoted fields. Validate framing separately.
+function checkFraming(text: string) {
+  let quoted = false, start = true, record = 0, column = 1
+  const error = () => Error('Malformed quote in ' + (record ? 'record ' + record : 'header') + ', column ' + column + '.')
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i]
+    if (c === '"') {
+      if (quoted && text[i + 1] === '"') { i++; continue }
+      if (!quoted && !start) throw error()
+      quoted = !quoted
+      if (!quoted && text[i + 1] && !/[,\r\n]/.test(text[i + 1]!)) throw error()
+    }
+    if (quoted) continue
+    start = c === ',' || c === '\r' || c === '\n'
+    if (c === ',') column++
+    if (c === '\n' || c === '\r' && text[i+1] !== '\n') { record++; column = 1 }
+  }
+  if (quoted) throw error()
+}
+
+export async function readMarket(file: Blob) {
+  if (file.size > 16 * 1024 * 1024) throw Error('Choose a smaller export (16 MiB preview limit).')
+  const bytes = await file.arrayBuffer()
+  const hash = await crypto.subtle.digest('SHA-256', bytes)
+  const sourceDigest = Array.from(new Uint8Array(hash), n => n.toString(16).padStart(2,'0')).join('')
+  let text: string
+  try { text = new TextDecoder('utf-8', { fatal: true }).decode(bytes) }
+  catch { throw Error('Choose a UTF-8 CSV. This file could not be decoded.') }
+  checkFraming(text)
+  const parsed = Papa.parse<string[]>(text, { delimiter: ',', header: false, dynamicTyping: false, skipEmptyLines: false })
+  const fault = parsed.errors[0]
+  if (fault) throw Error('CSV record ' + (fault.row ?? 0) + ' — ' + fault.message)
+  const labels = parsed.data.shift()
+  if (text.endsWith(parsed.meta.linebreak) && parsed.data.at(-1)?.length === 1 && parsed.data.at(-1)?.[0] === '') parsed.data.pop()
+  if (!labels || !parsed.data.length) throw Error('Choose a CSV with a header and at least one player.')
+  parsed.data.forEach((values, i) => {
+    if (values.every(value => !value.trim())) throw Error('Blank record ' + (i + 1) + '. Remove it before importing.')
+    if (values.length !== labels.length) throw Error('Record ' + (i + 1) + ' has ' + values.length + ' columns. Expected ' + labels.length + '.')
+  })
+  const columns = mapColumns(labels, parsed.data.length)
+  const groups = new Map<string, number[]>()
+  const rows = parsed.data.map((values, index) => {
+    const data = evidence(columns, values)
+    const name = data.context.displayName?.value
+    if (typeof name === 'string') {
+      const key = name.normalize('NFC').toLowerCase().replace(/\s+/g, ' ')
+      const indices = groups.get(key) ?? []
+      indices.push(index)
+      groups.set(key, indices)
+    }
+    return { ...data, id: crypto.randomUUID(), recordNumber: index + 1, playerId: null as string | null,
+      resolution: 'unresolved' as 'unresolved' | 'representative' | 'duplicate' }
+  })
+  const conflicts: number[][] = []
+  for (const indices of groups.values()) {
+    if (indices.length > 1) conflicts.push(indices)
+    else {
+      const row = rows[indices[0]!]!
+      row.playerId = crypto.randomUUID()
+      row.resolution = 'representative'
+    }
+  }
+  return { id: crypto.randomUUID(), kind: 'marketCsv' as const, columns, rows, sourceDigest, rowCount: rows.length, conflicts }
+}
+
+export type Candidate = Awaited<ReturnType<typeof readMarket>>
+export type Row = Candidate['rows'][number]

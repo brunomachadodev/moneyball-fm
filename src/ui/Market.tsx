@@ -1,0 +1,119 @@
+import { useState } from 'react'
+import { cells, ownership, summarize, type Market, type Settings, type Summary } from '../import/market'
+import type { Row } from '../import/reader'
+import s from './App.module.css'
+
+function Stats({ meta }: { meta: Summary }) {
+  return <>
+    <p className={s.meta}>{meta.divisions.join(' · ') || 'Unknown division'} · {meta.rowCount} rows · {meta.clubs.length} clubs · {meta.columns.length} columns</p>
+    <p>{meta.validMinutes} with positive minutes · {meta.unresolved} unresolved identities · {meta.invalid} rows with invalid values</p>
+    <p>English view · EUR valuations · annual EUR pay only. Other units stay unusable.</p>
+    {meta.optionalMissing.length > 0 && <p>Optional fields missing — {meta.optionalMissing.join(', ')}</p>}
+  </>
+}
+
+function Records({ rows, market }: { rows: Row[]; market?: Market }) {
+  return <div className={s.scroll} role="region" aria-label="Player records" tabIndex={0}>
+    <table><thead><tr><th>Row</th><th>Player</th><th>Club</th><th>Minutes</th><th>Expected goals<br/>excluding penalties</th>{market && <th>Identity / club</th>}</tr></thead>
+      <tbody>{rows.map(r => <tr key={r.id}>
+        <td>{r.recordNumber}</td><td>{r.context.displayName?.raw || 'Unknown'}</td>
+        <td>{r.context.club?.raw || 'Unknown'}</td><td>{r.performance.minutes?.raw || 'Unknown'}</td>
+        <td>{r.performance.nonPenaltyExpectedGoals?.raw || (r.performance.nonPenaltyExpectedGoalsPer90?.raw ? r.performance.nonPenaltyExpectedGoalsPer90.raw + ' per 90' : 'Unknown')}</td>
+        {market && <td>{ownership(r, market)}</td>}
+      </tr>)}</tbody>
+    </table>
+  </div>
+}
+
+function Inspect({ meta, rows }: { meta: Summary; rows: Row[] }) {
+  const [index, setIndex] = useState(0)
+  const row = rows[index]!
+  const values = cells(row)
+  return <details>
+    <summary>Inspect source columns and values</summary>
+    <p>Original CSV · SHA-256 <code>{meta.sourceDigest}</code></p>
+    <label>Source record <select value={index} onChange={e => setIndex(Number(e.target.value))}>
+      {rows.map((r,i) => <option key={r.id} value={i}>{r.recordNumber} · {r.context.displayName?.raw}</option>)}
+    </select></label>
+    <ol>{meta.columns.map(c => {
+      const cell = values.find(v => v.columnPosition === c.position)
+      return <li key={c.position}><strong>{c.label}</strong> · {cell ? (cell.raw || '(blank)') : 'Ignored'}
+        {cell?.reason && ' · ' + cell.reason}</li>
+    })}</ol>
+  </details>
+}
+
+export function Review({ meta, active, accept }: { meta: Summary; active?: Market; accept: (settings: Settings) => void }) {
+  const [expected, setExpected] = useState('')
+  const [partial, setPartial] = useState(false)
+  const [club, setClub] = useState('')
+  const [check, setCheck] = useState<Settings['ownClubCheck']>('unconfirmed')
+  const [period, setPeriod] = useState('')
+  const [competitions, setCompetitions] = useState('')
+  const [verified, setVerified] = useState(false)
+  const mismatch = expected !== '' && Number(expected) !== meta.rowCount
+  const same = active?.sourceDigest === meta.sourceDigest
+  return <>
+    <h1>Review market import</h1>
+    <Stats meta={meta}/>
+    <section className={s.panel}>
+      <h2>Player Search · first records</h2>
+      <Records rows={meta.samples}/>
+      <Inspect meta={meta} rows={meta.samples}/>
+    </section>
+    <form onSubmit={event => {
+      event.preventDefault()
+      accept({ ownClubCheck: check, ownClub: club, period, competitions, rateVerified: verified,
+        expectedCount: expected === '' ? null : Number(expected), partialAccepted: mismatch && partial })
+    }}>
+      <h2>Review scope</h2>
+      <p>Match coverage is unconfirmed. Division alone cannot tell us which matches are included.</p>
+      <div className={s.grid}>
+        <label>Expected rows in FM (optional)
+          <input type="number" min="0" max={Number.MAX_SAFE_INTEGER} value={expected} onChange={e => { setExpected(e.target.value); setPartial(false) }}/>
+        </label>
+        <label>Your club
+          <select value={check} onChange={e => setCheck(e.target.value as Settings['ownClubCheck'])}>
+            <option value="unconfirmed">Unconfirmed · inspect only</option>
+            <option value="identified">Exclude a club in this file</option>
+            <option value="preExcluded">I excluded my club in FM</option>
+          </select>
+        </label>
+        {check === 'identified' && <label>Club to exclude<select required value={club} onChange={e => setClub(e.target.value)}>
+          <option value="">Select club</option>{meta.clubs.map(c => <option key={c}>{c}</option>)}
+        </select></label>}
+        <label>Period {meta.rateOnly ? '(required)' : '(optional)'}<input placeholder="Unconfirmed" value={period} required={meta.rateOnly} onChange={e => { setPeriod(e.target.value); setVerified(false) }}/></label>
+        <label>Competitions (optional)<input placeholder="Unconfirmed" value={competitions} onChange={e => setCompetitions(e.target.value)}/></label>
+      </div>
+      {meta.rateOnly && <label><input type="checkbox" required checked={verified} onChange={e => setVerified(e.target.checked)}/> I verified expected goals exclude penalties and are per 90 minutes for this period.</label>}
+      {mismatch && <label className={s.warning}><input type="checkbox" required checked={partial} onChange={e => setPartial(e.target.checked)}/> FM count differs. Accept {meta.rowCount} rows with partial coverage.</label>}
+      {active && <p className={s.warning}>{same ? 'This is the same file. Cancel to resume or start separately.' : 'Replacing the market discards the current session.'}</p>}
+      <button className={s.primary} disabled={mismatch && !partial || meta.rateOnly && (!verified || !period.trim())}>
+        {same ? 'Start separately' : active ? 'Replace market' : 'Import market'}
+      </button>
+    </form>
+  </>
+}
+
+export function Workspace({ market, resolve }: { market: Market; resolve: (g: number[], c: number | 'separate') => void }) {
+  const meta = summarize(market)
+  return <>
+    <h1>Market imported</h1>
+    <Stats meta={meta}/>
+    <p>Period · {market.scope.period || 'Unknown'} · Competitions · {market.scope.competitions.join(', ') || 'Unknown'} · Coverage unconfirmed</p>
+    <p>{market.partialAccepted && 'Partial export · '}{market.scope.ownClub || (market.scope.ownClubCheck === 'preExcluded' ? 'Own club excluded in FM' : 'Own club unconfirmed · inspection only')}</p>
+    <p>Session only. Closing this tab clears the market.</p>
+    {market.conflicts.map(group => <section key={group[0]} className={s.panel}>
+      <h2>Same name · review identity</h2>
+      <p>These records stay unresolved until you choose separate players or one representative. Other rows remain as duplicates.</p>
+      <Records rows={group.map(i => market.rows[i]!)}/>
+      <button className={s.primary} onClick={() => resolve(group, 'separate')}>Separate players</button>
+      {group.map(i => <button className={s.secondary} key={i} onClick={() => resolve(group, i)}>Use row {i+1}</button>)}
+    </section>)}
+    <section className={s.panel}>
+      <h2>Source records</h2>
+      <Inspect meta={meta} rows={market.rows}/>
+      <Records rows={market.rows} market={market}/>
+    </section>
+  </>
+}

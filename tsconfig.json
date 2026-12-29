@@ -12,5 +12,5 @@
     "skipLibCheck": true
   },
   "include": ["src", "tests", "*.config.ts"],
-  "exclude": ["src/sw.ts"]
+  "exclude": ["src/sw.ts", "src/import/import.worker.ts"]
 }

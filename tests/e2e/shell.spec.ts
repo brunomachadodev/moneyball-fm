@@ -38,27 +38,39 @@ let site: Awaited<ReturnType<typeof host>>
 test.beforeEach(async () => { site = await host() })
 test.afterEach(async () => { await site.stop() })
 
-test('keyboard selection works without a squad or file processing', async ({ page }) => {
+test('keyboard selection, preview, discrepancy and recovery without a squad', async ({ page }) => {
   await page.goto(site.url)
   await expect(page.getByText('Ready offline')).toBeVisible()
   expect((await new AxeBuilder({ page }).analyze()).violations.map(v => v.id)).toEqual([])
-  for (const [button, files] of [
-    ['Choose CSV', ['market.csv', 'incomplete-squad.csv', 'duplicate-heading.csv']],
-    ['Choose saved project', ['corrupt.moneyball.json']],
-  ] as const) {
-    await page.keyboard.press('Tab')
-    const target = page.getByRole('button', { name: button })
-    await expect(target).toBeFocused()
-    await expect(target).not.toHaveCSS('outline-style', 'none')
-    for (const file of files) {
-      const chooser = page.waitForEvent('filechooser')
-      await page.keyboard.press('Enter')
-      await (await chooser).setFiles('tests/fixtures/' + file)
-      await expect(page.getByText(file + ' selected.', { exact: false })).toBeVisible()
-    }
-  }
+  await page.keyboard.press('Tab')
+  const button = page.getByRole('button', { name: 'Choose CSV' })
+  await expect(button).toBeFocused()
+  await expect(button).toHaveCSS('outline-width','3px')
+  const chooser = page.waitForEvent('filechooser')
+  await page.keyboard.press('Enter')
+  await (await chooser).setFiles('tests/fixtures/market.csv')
+  const file = page.locator('input[accept=".csv"]')
+  await expect(page.getByText('Review market import')).toBeVisible()
+  expect((await new AxeBuilder({ page }).analyze()).violations.map(v => v.id)).toEqual([])
   await page.setViewportSize({ width: 320, height: 720 })
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
+  await page.getByLabel('Expected rows').fill('3')
+  await expect(page.getByText('Import market')).toBeDisabled()
+  await page.getByLabel('FM count differs').check()
+  await page.getByLabel('Your club').selectOption('identified')
+  await page.getByLabel('Club to exclude').selectOption('FC Harbor')
+  await page.getByText('Import market').click()
+  await expect(page.getByText('Own club · excluded')).toBeVisible()
+  await file.setInputFiles('tests/fixtures/incomplete-squad.csv')
+  await expect(page.getByRole('alert')).toContainText('Minutes')
+  await file.setInputFiles('tests/fixtures/duplicate-heading.csv')
+  await expect(page.getByRole('alert')).toContainText('Ambiguous')
+  await page.getByRole('button', {name:'Cancel'}).click()
+  await expect(page.getByText('Own club · excluded')).toBeVisible()
+  await file.setInputFiles('tests/fixtures/market.csv')
+  await expect(page.getByRole('button', { name:'Start separately' })).toBeVisible()
+  await page.getByRole('button', {name:'Cancel'}).click()
+  await expect(page.getByText('Partial export', { exact:false })).toBeVisible()
 })
 
 test('restart the same profile disconnected with the host stopped', async ({}, info) => {
@@ -79,7 +91,9 @@ test('restart the same profile disconnected with the host stopped', async ({}, i
     await page.goto(site.url)
     expect(await page.evaluate(() => navigator.onLine)).toBe(false)
     await expect(page.getByText('Ready offline')).toBeVisible()
-    await expect(page.getByRole('button', { name: 'Choose CSV' })).toBeEnabled()
+    await page.locator('input[accept=".csv"]').setInputFiles('tests/fixtures/market.csv')
+    await page.getByText('Import market').click()
+    await expect(page.getByText('Market imported')).toBeVisible()
   } finally {
     await offline.close()
   }
@@ -105,4 +119,49 @@ test('HTML fallback for a missing stylesheet cannot qualify the shell', async ({
   site.replaceCssWithHtml()
   await page.goto(site.url)
   await expect(page.getByText('Offline access unavailable')).toBeVisible()
+})
+
+test('superseded worker completion cannot overwrite the newer error', async ({ page }) => {
+  await page.addInitScript(() => {
+    const Native = window.Worker
+    let first = true
+    window.Worker = class extends Native {
+      constructor(url: string | URL, options?: WorkerOptions) {
+        super(url, options)
+        if (!first) return
+        first = false
+        this.addEventListener('message', event => {
+          event.stopImmediatePropagation()
+          const deliver = this.onmessage
+          Object.assign(window, { release: () => deliver?.call(this, event) })
+        }, { once:true })
+      }
+    }
+  })
+  await page.goto(site.url)
+  const file = page.locator('input[accept=".csv"]')
+  await file.setInputFiles('tests/fixtures/market.csv')
+  await page.waitForFunction(() => 'release' in window)
+  await file.setInputFiles('tests/fixtures/incomplete-squad.csv')
+  await expect(page.getByRole('alert')).toContainText('Minutes')
+  await page.evaluate(() => (window as Window & { release?: () => void }).release?.())
+  await expect(page.getByRole('alert')).toContainText('Minutes')
+  await page.getByRole('button', {name:'Cancel'}).click()
+  await expect(page.getByText('Choose CSV')).toBeFocused()
+  await page.locator('input[accept=".json"]').setInputFiles('tests/fixtures/corrupt.moneyball.json')
+  await expect(page.getByText('Project restoration is not available yet.')).toBeVisible()
+})
+
+test('explicit replacement and same-name resolution retain both records', async ({ page }) => {
+  await page.goto(site.url)
+  const file = page.locator('input[accept=".csv"]')
+  await file.setInputFiles('tests/fixtures/market.csv')
+  await page.getByText('Import market').click()
+  await expect(page.getByText('Market imported')).toBeVisible()
+  const csv = readFileSync('tests/fixtures/market.csv','utf8').replace('Ari Lake','"Vale, Rio"')
+  await file.setInputFiles({ name:'new.csv', mimeType:'text/csv', buffer:Buffer.from(csv) })
+  await page.getByText('Replace market').click()
+  await page.getByText('Use row 2').click()
+  await expect(page.getByRole('cell', {name:'duplicate'})).toHaveCount(1)
+  await expect(page.getByRole('cell', {name:'Vale, Rio'})).toHaveCount(2)
 })

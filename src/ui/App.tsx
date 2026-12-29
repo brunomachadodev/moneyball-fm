@@ -1,12 +1,8 @@
+import { useMarket } from './useMarket'
+import { Review, Workspace } from './Market'
 import { useEffect, useRef, useState } from 'react'
 import { monitorShell, type Availability } from '../device/offline'
 import styles from './App.module.css'
-
-export function fileMessage(name: string, kind: 'market' | 'project') {
-  const extension = kind === 'market' ? '.csv' : '.moneyball.json'
-  if (!name.toLowerCase().endsWith(extension)) return 'Choose a ' + extension + ' file.'
-  return name + ' selected. This preview does not read or import file contents.'
-}
 
 export function App() {
   const [availability, setAvailability] = useState<Availability>('Checking offline access')
@@ -15,12 +11,14 @@ export function App() {
   const project = useRef<HTMLInputElement>(null)
   useEffect(() => monitorShell(setAvailability), [])
 
-  function select(files: FileList | null, kind: 'market' | 'project') {
-    if (!files?.length) return
-    setMessage(files.length === 1
-      ? fileMessage(files[0]!.name, kind)
-      : 'Choose one file at a time.')
-  }
+  const { active, stage, start, cancel, accept, resolve } = useMarket()
+  const choose = useRef<HTMLButtonElement>(null)
+  const main = useRef<HTMLElement>(null)
+  const initial = !active && !stage
+  useEffect(() => {
+    if (stage || active) main.current?.focus()
+    else if (market.current?.dataset.used) choose.current?.focus()
+  }, [stage, active])
 
   return <>
     <header className={styles.header}>
@@ -42,25 +40,28 @@ export function App() {
         {availability}
       </span>
     </header>
-    <main>
+    <main ref={main} tabIndex={-1} className={initial ? undefined : styles.review}>
+      <input hidden type="file" accept=".csv" ref={market} onChange={e => {
+        e.target.dataset.used = 'yes'
+        start(e.target.files)
+        e.target.value = ''
+      }}/>
+      {initial ? <>
       <p className={styles.eyebrow}>Market discovery</p>
       <h1>Start with your player search</h1>
-      <p className={styles.intro}>Choose a Football Manager CSV or a saved Moneyball project.</p>
+      <p className={styles.intro}>Choose a Football Manager CSV to review your market.</p>
       <section aria-labelledby="drop-title" className={styles.drop}
         onDragOver={event => event.preventDefault()}
-        onDrop={event => { event.preventDefault(); select(event.dataTransfer.files, 'market') }}>
+        onDrop={event => { event.preventDefault(); start(event.dataTransfer.files) }}>
         <svg aria-hidden="true" width="52" height="58" viewBox="0 0 48 56" stroke="currentColor" fill="none" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round">
           <path d="M28 3H9a4 4 0 0 0-4 4v42a4 4 0 0 0 4 4h30a4 4 0 0 0 4-4V18L28 3v15h15M24 43V26m-8 8 8-8 8 8"/>
         </svg>
         <h2 id="drop-title">Drop your Player Search CSV here</h2>
-        <input hidden type="file" accept=".csv" ref={market} onChange={e => {
-          select(e.target.files, 'market'); e.target.value = ''
-        }}/>
-        <button className={styles.primary} onClick={() => market.current?.click()}>Choose CSV</button>
+        <button ref={choose} className={styles.primary} onClick={() => market.current?.click()}>Choose CSV</button>
         <p>Using FM27 Exporter? Hover over the player list and press F8.</p>
       </section>
       <input hidden type="file" accept=".json" ref={project} onChange={e => {
-        select(e.target.files, 'project'); e.target.value = ''
+        setMessage('Project restoration is not available yet.'); e.target.value = ''
       }}/>
       <button className={styles.secondary} onClick={() => project.current?.click()}>
         <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round">
@@ -68,7 +69,20 @@ export function App() {
         </svg>
         Choose saved project
       </button>
-      <p role="status" className={styles.notice}>{message || 'Preview only. Files stay on this device. Import is not available yet.'}</p>
+      <p role="status" className={styles.notice}>{message || 'Files stay on this device. Project restoration is coming later.'}</p>
+      </> : <>
+        <p className={styles.eyebrow}>Market discovery</p>
+        {stage && active && <p>Current market · {active.rowCount} rows · unchanged until confirmed</p>}
+        {typeof stage === 'string' ? <h1 role="status">{stage === 'reading' ? 'Reading CSV…' : 'Opening market…'}</h1>
+          : stage && 'error' in stage ? <><h1>Check your export</h1><p role="alert">{stage.error}</p></>
+          : stage ? <Review key={stage.id} meta={stage} active={active} accept={accept}/>
+          : active && <Workspace market={active} resolve={resolve}/>}
+        <div className={styles.actions}>
+          {stage && <button onClick={cancel}>Cancel</button>}
+          <button onClick={() => market.current?.click()}>Choose another file</button>
+        </div>
+        <details><summary>Which FM view?</summary>Open Player Search and include Player, Club, Position, Division, Minutes and Non Penalty Expected Goals. Check the selection and row count, then export with F8.</details>
+      </>}
     </main>
   </>
 }
