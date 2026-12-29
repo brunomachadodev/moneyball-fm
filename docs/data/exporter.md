@@ -1,6 +1,8 @@
 # FM27 Exporter and Heffem
 
-**2026-12-29 | Static checks passed. Joint runtime test pending.** Candidate is [v1adicke/FM27-Exporter 1.1.0](https://github.com/v1adicke/FM27-Exporter/releases/tag/v1.1.0). FM was running during discovery. No game file was changed and no exporter was loaded.
+**2026-12-29 | Joint startup verified. Table export pending.** Installed [FM27 Exporter 1.1.0](https://github.com/v1adicke/FM27-Exporter/releases/tag/v1.1.0) from the plugin-only release. The ZIP matched the GitHub SHA-256 digest. The extracted DLL matched the archive. Heffem and BepInEx core and configuration hashes were unchanged at installation.
+
+The fresh Steam launch log confirms FM 27.2.1.2536568, Heffem Skin 2.1.6 with version check OK, FM27 Exporter 1.1.0 loaded and chainloader startup complete. The exporter reported F8 and the OneDrive Documents FM user data exports folder. Generated defaults include MaxRows = 25000, SelectedRowsMinimum = 2 and DropEmptyColumns = true. Check for omitted all-blank fields before inferring that a column is unsupported. No save was opened for this test. Locale, wage units and CSV alignment remain unverified.
 
 ## Evidence
 
@@ -19,10 +21,10 @@
 
 Defaults are HTML, RTF and CSV. Formats can be restricted to csv. [CSV writer](https://github.com/v1adicke/FM27-Exporter/blob/v1.1.0/src/FM27Exporter.Core/CsvWriter.cs) writes UTF-8 with BOM and CRLF. CsvDelimiter defaults to comma, with semicolon and tab available. Preserve raw strings and record decimal conventions. Inspect the unedited file before opening in a spreadsheet.
 
-## Controlled trial if installation is authorized
+## Installation record and remaining trial (resume at step 3)
 
 1. With FM fully closed, use FM27Exporter-1.1.0-plugin-only.zip from the release above. Copy only the new FM27Exporter plugin directory under BepInEx/plugins. Stop if it already exists. Preserve the loader, skin, patchers and configuration.
-2. Launch normally. Check BepInEx/LogOutput.log for both plugins, completion and new errors. Verify Heffem renders, F1 works and the player list scrolls.
+2. Launch normally. Check BepInEx/LogOutput.log for both plugins, completion and new errors. Before first capture, verify Heffem renders, F1 works and the player list scrolls.
 3. Use the [striker view test](striker-view.md). The [exporter guide](https://github.com/v1adicke/FM27-Exporter/tree/v1.1.0) says two or more selected rows limit export to the selection. Zero or one exports the full list on the current page. Hover the intended table and press F8. Record selection and page counts.
 4. If fast export skips or repeats rows, repeat the same sample with FastExport set to false after a restart. If headers are wrong, reject the file even if row counts match. If F8 does nothing, check plugin startup and focus before changing any keys.
 5. If the skin fails or FM becomes unstable, close FM and move only the newly introduced FM27Exporter directory outside plugins. Recheck the Heffem baseline. Keep personal logs and exports private.

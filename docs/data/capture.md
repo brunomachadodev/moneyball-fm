@@ -14,7 +14,7 @@ Research from 2026-12-29. Local setup checked. Export validation pending. The fi
 
 **Confirmed by Sports Interactive.** FM27 has [custom table views](https://www.footballmanager.com/fm27/features/fm27-clearer-interface-smoother-navigation) and [Player Database quick filters](https://www.footballmanager.com/the-dugout/maximising-your-first-hours-fm27) for contract and availability situations. A view configures columns. It does not itself contain the save's player rows.
 
-**Community evidence.** The [FM27 interface AMA recap](https://sortitoutsi.net/content/77801/fm27-what-we-learned-from-chris-ama) reports no native player data export. [SsorLoser's views documented by FMPortugal](https://fmportugal.net/en/vistas-moneyball-ssorloser-fm27/) show a plausible striker dataset. [FM27 Exporter](https://github.com/v1adicke/FM27-Exporter) documents an F8 export of lists to CSV, HTML and RTF using BepInEx. These are third-party findings. A joint runtime test and real export are pending.
+**Community evidence.** The [FM27 interface AMA recap](https://sortitoutsi.net/content/77801/fm27-what-we-learned-from-chris-ama) reports no native player data export. [SsorLoser's views documented by FMPortugal](https://fmportugal.net/en/vistas-moneyball-ssorloser-fm27/) show a plausible striker dataset. [FM27 Exporter](https://github.com/v1adicke/FM27-Exporter) documents an F8 export of lists to CSV, HTML and RTF using BepInEx. These are third-party findings. Joint startup passed. A real export is pending.
 
 **First capture procedure for desktop FM27**
 
