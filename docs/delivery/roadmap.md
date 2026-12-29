@@ -1,8 +1,8 @@
 # Incremental delivery | M0-M8
 
-**Proposed engineering plan. All work is pending.** The [MVP](../product/mvp.md) owns scope, the [technical design](../architecture/technical-design.md) owns technology and [A1-A12](../validation/mvp-acceptance.md) own release acceptance. This plan sequences that work. It does not authorize implementation. No start dates or effort estimates are assumed.
+**Engineering plan. M0 complete.** The [MVP](../product/mvp.md) owns scope, the [technical design](../architecture/technical-design.md) owns technology and [A1-A12](../validation/mvp-acceptance.md) own release acceptance. This plan sequences that work. It does not authorize implementation. No start dates or effort estimates are assumed.
 
-**First item after implementation approval:** M0.1 in the [implementation backlog](backlog.md). Each backlog ID is a unit of work. The milestone numbers identify outcomes. They do not require all work to run serially.
+**Next pending item:** M1.1 in the [implementation backlog](backlog.md). Each backlog ID is a unit of work. The milestone numbers identify outcomes. They do not require all work to run serially.
 
 ## Delivery map
 
@@ -10,7 +10,7 @@ The prerequisite column names the milestones whose outputs must be complete to c
 
 | Milestone | Prerequisites for closure | Required demonstration | Status |
 |---|---|---|---|
-| [M0](backlog.md#m0-foundation) Foundation | None | From a clean checkout, reproduce the build and checks, provision locally and relaunch the empty app offline. | Pending |
+| [M0](backlog.md#m0-foundation) Foundation | None | From a clean checkout, reproduce the build and checks, provision locally and relaunch the empty app offline. | [Done](m0-evidence.md) |
 | [M1](backlog.md#m1-import) Import | M0 | Import the 125-row market, inspect its source and reject the incomplete squad file as a replacement without losing the market. | Pending |
 | [M2](backlog.md#m2-analysis) Analysis | M1 | Reproduce the 31-player reference group, nine leads, six budget results and filter reversals independently of screen layout. | Pending |
 | [M3](backlog.md#m3-project-files) Project files | M2 | After M2.5, repeat the M3.5 synthetic demonstration on the private reference export. Apply one note, save and close. Reopen offline without the CSV. Prove that a canceled or late operation cannot lose newer work. | Pending |

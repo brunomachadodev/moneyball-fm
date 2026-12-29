@@ -1,11 +1,12 @@
 # Spec library
 
-Start with [decisions](decisions.md), then read the document that owns the question. Current focus is the pre-implementation checkpoint. Implementation has not started. The first striker methodology has been explored on one market snapshot.
+Start with [decisions](decisions.md), then read the document that owns the question. M0 is complete. M1 import is pending. The first striker methodology has been explored on one market snapshot.
 
 | Question | Source of truth | Status |
 |---|---|---|
 | What has the manager chosen? | [Decision history](decisions.md) | Confirmed |
-| Are we ready for implementation? | [Readiness review](delivery/checkpoint.md) | M0 recommended, no implementation started |
+| Are we ready for implementation? | [Readiness review](delivery/checkpoint.md) | Historical checkpoint |
+| What passed in M0? | [Foundation evidence](delivery/m0-evidence.md) | Build, privacy, offline shell and timing rehearsal |
 | In what order should the MVP be delivered? | [Delivery roadmap](delivery/roadmap.md) | M0-M8 dependencies and completion conditions |
 | What can an engineer pick up next? | [Implementation backlog](delivery/backlog.md) | Proposed items with dependencies and acceptance checks |
 | What evidence is needed for release? | [Release record](delivery/release.md) | A1-A12 pending, paired trial worksheet |

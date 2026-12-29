@@ -1,6 +1,6 @@
 # Implementation backlog | Striker MVP
 
-**Planning only.** Every item starts Pending. Use the [roadmap](roadmap.md) for completion rules and the [release record](release.md) for evidence. Each Depends column lists direct item prerequisites. All listed prerequisites are required. A-numbers refer to [MVP acceptance](../validation/mvp-acceptance.md). The rightmost column defines the observable outcome for the item. Full release tests remain independent.
+[M0.1–M0.4 are Done](m0-evidence.md). Remaining items are Pending. Use the [roadmap](roadmap.md) for completion rules and the [release record](release.md) for evidence. Each Depends column lists direct item prerequisites. All listed prerequisites are required. A-numbers refer to [MVP acceptance](../validation/mvp-acceptance.md). The rightmost column defines the observable outcome for the item. Full release tests remain independent.
 
 Use [B and C](../product/journey-v3.md) as anonymized aliases. Amounts in budget examples are EUR millions. Numerical expectations come from the [LaLiga checks](../validation/v3-interactions.md). Never substitute example negotiation terms for observed data.
 

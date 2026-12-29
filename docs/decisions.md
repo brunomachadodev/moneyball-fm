@@ -78,3 +78,7 @@ The [roadmap](delivery/roadmap.md) and [backlog](delivery/backlog.md) bring a mi
 ## Pre-implementation review | Proposed clarifications
 
 The [checkpoint](delivery/checkpoint.md) records three independent reviews. Keep the existing MVP and architecture. Separate synthetic development evidence from private milestone sign-off, require explicit source confirmations and preserve both navigation intent and newer edits. Review findings are reflected in the relevant backlog and acceptance checks. No implementation or release authorization is implied.
+
+## 2026-12-29 | M0 implementation
+
+The manager authorized foundation work and its WSL and project dependencies. [M0 evidence](delivery/m0-evidence.md) records the local production build, synthetic checks and rehearsal. Entry stops at selection. M1 import remains pending.
