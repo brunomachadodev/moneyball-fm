@@ -86,3 +86,7 @@ The manager authorized foundation work and its WSL and project dependencies. [M0
 ## 2026-12-29 | M1 implementation
 
 The manager authorized market import and private reconciliation. [M1 evidence](delivery/m1-evidence.md) records the positional mapping, explicit replacement and identity review. An accepted source stays in memory. M2 analysis remains pending.
+
+## 2026-12-29 | M2 implementation
+
+The manager authorized ST01 analysis and reconciliation. [M2 evidence](delivery/m2-evidence.md) records the shared selector, provisional filter controls, synthetic checks and reference results. No saved project or M3 implementation is implied.

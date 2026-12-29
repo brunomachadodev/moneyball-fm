@@ -59,3 +59,9 @@ A rate mismatch beyond half the displayed unit triggers review. First check whet
 Present the action and financial caveat once for each group. Show rate, median, minutes and estimated fee on each card. Reveal shots, profile, wage evidence and follow-up in the [detail drawer](../product/market-discovery.md). Link to the same filtered rows in the table. See [tested examples](../validation/st01-experiment.md).
 
 Optional own-player comparison subtracts the pinned player's rate from the market lead's rate. Pinning never changes the market, shortlist or benchmark. With incompatible scope or thin evidence show the caveat and suppress an upgrade claim. Keep the [small invented workflow](../product/workflow.md) as a separate manual-comparison test.
+
+## M2 implementation conventions
+
+[Implementation evidence](../delivery/m2-evidence.md) records the first live reconciliation. Scoring observations use integer hundredths. Thresholds use ten-thousandths so linear quartiles stay exact. Treat English FM expected totals as rounded to hundredths even when trailing zeros are omitted. Allow half a hundredth on the reported rate plus the propagated half-hundredth of a rounded total. Exact counts have no total-rounding allowance. Total-only rates round half up. A discrepancy in all-shot quality is checked against goals minus reported overperformance where available.
+
+A blank fixed rate selects Top quarter. Price, wage and age restrictions apply after the benchmark. Show all performance leads without a fee limit, including missing or unavailable estimates, and exclude unpriced cases from numeric fee comparisons. A crossing verified wage estimate needs checking. The unknown-wage switch applies to missing evidence. Use the lower maximum valuation to feature a tied leader, then original record order for display stability. Keep all ties accessible.
