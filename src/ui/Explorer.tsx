@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { defaults, discover, type Filters } from '../analysis/discover'
-import { terms, workspace } from '../project/model'
+import { terms, toggleSlot, workspace } from '../project/model'
 import { summarize } from '../import/market'
 import { decimal, Editor, mode } from './Analysis'
 import { Evidence, name, rate, useModal } from './Evidence'
@@ -9,11 +9,11 @@ import type { Controller } from './useProject'
 import s from './App.module.css'
 
 const size=50
-function Replace({candidate,pair,choose}:{candidate:Item;pair:Item[];choose:(slot?:number)=>void}){
+function Replace({candidate,pair,choose}:{candidate:string;pair:string[];choose:(slot?:number)=>void}){
   const ref=useModal()
   return <dialog ref={ref} aria-labelledby="replace" onCancel={()=>choose()}>
-    <h2 id="replace">Make room for {name(candidate)}</h2>
-    <div className={s.actions}>{pair.map((i,k)=><button key={k} onClick={()=>choose(k)}>Replace {k+1} · {name(i)}</button>)}
+    <h2 id="replace">Make room for {candidate}</h2>
+    <div className={s.actions}>{pair.map((i,k)=><button key={k} onClick={()=>choose(k)}>Replace {k+1} · {i}</button>)}
       <button onClick={()=>choose()}>Cancel</button></div>
   </dialog>
 }
@@ -34,6 +34,17 @@ export function Explorer({c}:{c:Controller}){
   const r=useMemo(()=>discover(market,f,terms(p)),[market,p.quotes,p.reviews,f.division,f.minimumMinutes,
     f.fixedMinimum,f.transferCap,f.annualWageCap,f.includeOverlaps,f.maximumAge,f.keepUnknownWages])
   const divisions=useMemo(()=>summarize(market).divisions,[market])
+  const ambiguous=useMemo(()=>{
+    const seen=new Set<string>(),duplicates=new Set<string>()
+    for(const row of market.rows){
+      const key=String(row.context.displayName?.value??'Unknown').normalize().toLowerCase()
+      if(seen.has(key)) duplicates.add(key)
+      seen.add(key)
+    }
+    return duplicates
+  },[market])
+  const identity=(i:Item)=>ambiguous.has(name(i).normalize().toLowerCase())
+    ?name(i)+' · '+(i.row.context.club?.raw||'Unknown club')+' · Row '+i.row.recordNumber:name(i)
   const matches=matching(r,e)
   const rows=editing?matches:sorted(matches,e)
   const hasWages=rows.some(i=>i.wage.range)
@@ -67,9 +78,8 @@ export function Explorer({c}:{c:Controller}){
     finish()
   }
   function pick(i:Item,slot:number){
-    const key=slot===0?'leftPlayerId':'rightPlayerId'
-    update({comparison:{...comparison,[key]:pair[slot]===i.row.playerId?null:i.row.playerId}},
-      rows.some(v=>v.row.id===i.row.id)?i.row.id:anchor)
+    const next=toggleSlot(comparison,slot,i.row.playerId!)
+    update({comparison:next},pair[slot]===i.row.playerId?anchor:i.row.id)
     replace(undefined)
   }
   function toggle(i:Item){
@@ -91,6 +101,7 @@ export function Explorer({c}:{c:Controller}){
         <button ref={filterButton} onClick={()=>{preview(filters);onEdit(true)}}>Filters</button>
         {previous && <button onClick={()=>{
           update({benchmark:previous.benchmark,budget:previous.budget,explorer:{...saved,
+            search:previous.explorer.entryScope?previous.explorer.search:saved.search,
             maximumAge:previous.explorer.maximumAge,keepUnknownWages:previous.explorer.keepUnknownWages,
             includeOverlaps:previous.explorer.includeOverlaps,entryScope:previous.explorer.entryScope,rowScope:previous.explorer.rowScope}})
           undo(undefined)
@@ -131,11 +142,11 @@ export function Explorer({c}:{c:Controller}){
       {index<0 && <p role="status">Saved row outside this view. Returned to Market explorer.</p>}
       {pair.some(Boolean) && <section className={s.tray} aria-label="Selected pair" aria-live="polite">
         {selected.map((i,k)=><div key={k}>
-          <strong>{k+1} · {i?name(i):'Choose a player'}</strong>
+          <strong>{k+1} · {i?identity(i):'Choose a player'}</strong>
           {i && <>
             {!rows.some(v=>v.row.id===i.row.id) && <span>Outside filters · {i.reason??'Search or row scope'}</span>}
-            <button className={s.link} aria-label={'Reveal '+name(i)} onClick={()=>inspect(i)}>Reveal</button>
-            <button className={s.link} aria-label={'Remove '+name(i)} onClick={()=>pick(i,k)}>Remove</button>
+            <button className={s.link} aria-label={'Reveal '+identity(i)} onClick={()=>inspect(i)}>Reveal</button>
+            <button className={s.link} aria-label={'Remove '+identity(i)} onClick={()=>pick(i,k)}>Remove</button>
           </>}
         </div>)}
       </section>}
@@ -148,12 +159,12 @@ export function Explorer({c}:{c:Controller}){
       </div>
       <p id="units">xG / 90 = expected goals per 90 minutes excluding penalties. {e.preset==='shooting'?'Shots and expected assists per 90 minutes. xG / shot includes penalties.':'Transfer values are estimates.'} — means missing or unusable.</p>
       {e.preset==='financials' && !!rows.length && !hasWages && <p>Incoming wages unknown for all shown players. Current pay is annual.</p>}
-      {!!rows.length && <ExplorerTable hasWages={hasWages} key={start} rows={rows.slice(start,start+size)} e={e} slots={pair} toggle={toggle}
+      {!!rows.length && <ExplorerTable identity={identity} hasWages={hasWages} key={start} rows={rows.slice(start,start+size)} e={e} slots={pair} toggle={toggle}
         bookmarks={new Set(p.reviews.filter(v=>v.shortlisted).map(v=>v.playerId))}
         inspect={i=>{update({},i.row.id);inspect(i)}}
         sort={field=>update({explorer:{...saved,sortField:field,sortDirection:field===e.sortField?direction:'ascending'}})}/>}
       {active && <Evidence c={c} item={active} results={r} close={()=>inspect(undefined)}/>}
-      {candidate && <Replace candidate={candidate} pair={selected as Item[]} choose={slot=>slot===undefined?replace(undefined):pick(candidate,slot)}/>}
+      {candidate && <Replace candidate={identity(candidate)} pair={selected.map(i=>identity(i!))} choose={slot=>slot===undefined?replace(undefined):pick(candidate,slot)}/>}
     </>}
   </>
 }

@@ -89,3 +89,10 @@ export function applyNote(p:Project, playerId:string, note:string):Project {
   const review = existing ? {...existing,note} : {playerId,note,shortlisted:false,decision:null,activeAskingPriceId:null,activeWageRequestId:null}
   return {...p,reviews:[...p.reviews.filter(r=>r.playerId!==playerId),review]}
 }
+
+export function toggleSlot(pair:Project['workspace']['comparison'],slot:number,id:string) {
+  const key=slot===0?'leftPlayerId':'rightPlayerId'
+  const next={...pair,[key]:pair[key]===id?null:id}
+  if(!next.leftPlayerId) next.opponent='market'
+  return next
+}

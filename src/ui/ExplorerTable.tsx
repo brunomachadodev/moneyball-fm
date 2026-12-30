@@ -48,8 +48,8 @@ export function sorted(rows:Item[],e:Settings){
     return diff || a.row.recordNumber-b.row.recordNumber
   })
 }
-export function ExplorerTable({rows,e,hasWages,slots,sort,inspect,toggle,bookmarks}:{
-  rows:Item[];e:Settings;hasWages:boolean;slots:(string|null)[];sort:(field:string)=>void
+export function ExplorerTable({rows,e,identity,hasWages,slots,sort,inspect,toggle,bookmarks}:{
+  rows:Item[];e:Settings;identity:(i:Item)=>string;hasWages:boolean;slots:(string|null)[];sort:(field:string)=>void
   inspect:(i:Item)=>void;toggle:(i:Item)=>void;bookmarks:Set<string>
 }){
   const columns=['player',...presets[e.preset].filter(k=>k!=='wage'||hasWages)]
@@ -68,9 +68,9 @@ export function ExplorerTable({rows,e,hasWages,slots,sort,inspect,toggle,bookmar
       const slot=id?slots.indexOf(id):-1
       const label=name(i)
       return <tr key={i.row.id} data-selected={slot>=0}>
-        <td>{id && <button aria-label={'Select '+label} aria-pressed={slot>=0}
+        <td>{id && <button aria-label={'Select '+identity(i)} aria-pressed={slot>=0}
           onClick={()=>toggle(i)}>{slot>=0?slot+1:'+'}</button>}</td>
-        <td><button data-row={i.row.id} className={s.link} onClick={()=>inspect(i)}>{label}</button>
+        <td><button aria-label={identity(i)} data-row={i.row.id} className={s.link} onClick={()=>inspect(i)}>{label}</button>
           <small>{i.row.context.club?.raw||'Unknown club'}{id&&bookmarks.has(id)?' · Bookmarked':''}</small>
         </td>
         {columns.slice(1).map(k=>{

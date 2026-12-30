@@ -5,7 +5,7 @@ import canonicalize from 'canonicalize'
 import { publish } from '../../src/import/market'
 import { readMarket } from '../../src/import/reader'
 import { encode, decode } from '../../src/project/codec'
-import { applyNote, fromMarket, filters, terms, toMarket } from '../../src/project/model'
+import { applyNote, fromMarket, filters, terms, toggleSlot, toMarket } from '../../src/project/model'
 import type { Project } from '../../src/project/schema'
 import { discover } from '../../src/analysis/discover'
 
@@ -110,4 +110,17 @@ test('confirmed scope needs a period and competitions after corrections',async()
   p.corrections=[]
   p.market.scope.period=null
   await expect(round(p)).rejects.toThrow('corrected scope')
+})
+
+test('clearing the first market slot exits a squad overlay without losing the attachment',async()=>{
+  const p=await example()
+  const w=p.workspace
+  Object.assign(w.navigation,{view:'explorer',returnView:'discover',reviewPlayerId:null})
+  w.comparison.opponent='squad'
+  const original=await round(p)
+  const pair=original.workspace.comparison
+  original.workspace.comparison=toggleSlot(pair,0,pair.leftPlayerId!)
+  const saved=await round(original)
+  expect(saved.workspace.comparison).toEqual({...pair,leftPlayerId:null,opponent:'market'})
+  expect(saved.squad).toEqual(p.squad)
 })

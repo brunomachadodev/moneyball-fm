@@ -127,7 +127,7 @@ export function Scope({c,close}:{c:Controller;close:()=>void}) {
       <p>Eligible · {before.eligible} → {after.eligible}</p>
       <p>Median · {rate(before.median)} → {rate(after.median)}</p>
       <p>Threshold · {rate(before.threshold)} → {rate(after.threshold)}</p>
-      <p>Results · {before.visible.length} → {after.visible.length}</p>
+      <p>Discover results · {before.visible.length} → {after.visible.length}</p>
     </section>
     {blocked && <p role="alert">{incompatible?'Club conflicts with attached squad evidence.':'Complete the selected club and match confirmations.'}</p>}
     <div className={s.actions}>
