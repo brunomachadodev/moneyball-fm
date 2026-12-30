@@ -1,4 +1,5 @@
-import { Analysis, type Controls } from './Analysis'
+import type { Controller } from './useProject'
+import { Analysis } from './Analysis'
 import { useState } from 'react'
 import { cells, ownership, summarize, type Market, type Settings, type Summary } from '../import/market'
 import type { Row } from '../import/reader'
@@ -97,14 +98,12 @@ export function Review({ meta, active, accept }: { meta: Summary; active?: Marke
   </>
 }
 
-export function Workspace({ market, resolve, controls }: { controls:Controls; market: Market; resolve: (g: number[], c: number | 'separate') => void }) {
-  const meta = summarize(market)
+export function Workspace({c}:{c:Controller}) {
+  const market=c.market!
+  const resolve=c.resolve
+  const meta=summarize(market)
   return <>
-    <Stats meta={meta}/>
-    <p>Period · {market.scope.period || 'Unknown'} · Competitions · {market.scope.competitions.join(', ') || 'Unknown'} · Coverage unconfirmed</p>
-    <p>{market.partialAccepted && 'Partial export · '}{market.scope.ownClub || (market.scope.ownClubCheck === 'preExcluded' ? 'Own club excluded in FM' : 'Own club unconfirmed · inspection only')}</p>
-
-    <Analysis {...controls} market={market} divisions={meta.divisions}/>
+    <Analysis c={c} {...c.controls!} market={market} divisions={meta.divisions}/>
     {market.conflicts.map(group => <section key={group[0]} className={s.panel}>
       <h2>Same name · review identity</h2>
       <p>These records stay unresolved until you choose separate players or one representative. Other rows remain as duplicates.</p>
@@ -112,10 +111,11 @@ export function Workspace({ market, resolve, controls }: { controls:Controls; ma
       <button className={s.primary} onClick={() => resolve(group, 'separate')}>Separate players</button>
       {group.map(i => <button className={s.secondary} key={i} onClick={() => resolve(group, i)}>Use row {i+1}</button>)}
     </section>)}
-    <section className={s.panel}>
-      <h2>Source records</h2>
+    <details className={s.sources}>
+      <summary>Source records</summary>
+      <Stats meta={meta}/>
       <Inspect meta={meta} rows={market.rows}/>
       <Records rows={market.rows} market={market}/>
-    </section>
+    </details>
   </>
 }

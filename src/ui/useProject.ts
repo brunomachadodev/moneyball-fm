@@ -6,9 +6,10 @@ import type { Project } from '../project/schema'
 import type { Filters } from '../analysis/discover'
 
 type Session = { project:Project; revision:number; files:Files; key:string }
-type Draft = { playerId:string; text:string }
+type Review = Project['reviews'][number]
+type Draft = { playerId:string; text:string; decision:Review['decision'] }
 type Candidate = { project:Project; saved:boolean; destination?:Files['destination'] }
-type Undo = { playerId:string; reviews:Project['reviews'] }
+type Undo = { playerId:string; previous?:Review }
 
 export function useProject() {
   const [session,setSession]=useState<Session>()
@@ -81,17 +82,39 @@ export function useProject() {
     setSession(next); report('')
     return next
   }
-  function select(id:string) {
-    if(!p || draft) return
-    const navigation={...p.workspace.navigation,reviewPlayerId:id||null,inspectedPlayerId:id||null}
+  function navigate(view:'discover'|'shortlist',id:string|null=null) {
+    if(!p || draft || preview) return
+    const current=p.workspace.navigation
+    const navigation={...current,view,reviewPlayerId:id,inspectedPlayerId:id,
+      returnView:id && current.view==='discover'?'discover' as const:null}
     edit({...p,workspace:{...p.workspace,navigation}})
+  }
+  function select(id:string) { navigate('shortlist',id||null) }
+  function bookmark(id:string) {
+    if(!p || draft || preview) return
+    const existing=p.reviews.find(r=>r.playerId===id)
+    const project=existing?p:applyNote(p,id,'')
+    edit({...project,reviews:project.reviews.map(r=>r.playerId===id ? {...r,shortlisted:!r.shortlisted}:r)})
+  }
+  function undoNote() {
+    if(!p || !undo || draft) return
+    const reviews=p.reviews.flatMap(r=>{
+      if(r.playerId!==undo.playerId) return [r]
+      if(!undo.previous && !r.shortlisted && !r.activeAskingPriceId && !r.activeWageRequestId) return []
+      return [{...r,note:undo.previous?.note??'',decision:undo.previous?.decision??null}]
+    })
+    edit({...p,reviews})
+    setUndo(undefined)
   }
   const invalidDraft=!!draft && /[\uD800-\uDFFF]/u.test(draft.text)
   function apply() {
     if(!p||!draft||invalidDraft) return
-    setUndo({playerId:draft.playerId,reviews:p.reviews})
+    setUndo({playerId:draft.playerId,previous:p.reviews.find(r=>r.playerId===draft.playerId)})
     setDraft(undefined)
-    return edit(applyNote(p,draft.playerId,draft.text))
+    const next=applyNote(p,draft.playerId,draft.text)
+    const updated=edit({...next,reviews:next.reviews.map(r=>r.playerId===draft.playerId?{...r,decision:draft.decision}:r)})
+    report('Review applied. Save project to keep your changes.')
+    return updated
   }
   function resolve(group:number[],choice:number|'separate') {
     if(!p||!market) return
@@ -112,9 +135,8 @@ export function useProject() {
     finally {setSaving(false)}
   }
   const status=!session?'':dirty ? session.files.confirmed===undefined?'Unsaved':'Changes since save' : 'Saved to file'
-  return {p,session,market,invalidDraft,draft,setDraft,select,apply,undo,undoNote:()=>{
-    if(undo&&p){edit({...p,reviews:undo.reviews});setUndo(undefined)}
-  },pending,setPending,inspection,setInspection,migrate,replace,read,openDirect,save,action,setAction,
+  return {p,session,market,invalidDraft,draft,setDraft,select,apply,undo,undoNote,navigate,bookmark,edit,
+    pending,setPending,inspection,setInspection,migrate,replace,read,openDirect,save,action,setAction,
     publish:(market:Market)=>offer({project:fromMarket(market),saved:false}),
     busy,saving,reading,status,message,report,resolve,preview,dirty,
     controls:p && {applied:filters(p),terms:terms(p),onEdit:setPreview,

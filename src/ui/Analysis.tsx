@@ -3,16 +3,15 @@ import { useState } from 'react'
 import { defaults, discover, type Filters } from '../analysis/discover'
 import type { Market } from '../import/market'
 import s from './App.module.css'
+import { Bookmark, Evidence, price, rate, name, type Results } from './Evidence'
+import type { Controller } from './useProject'
 
-type Results = ReturnType<typeof discover>
-const rate = (value:number | null) => value === null ? '—' : (value / 10000).toFixed(4).replace(/0{1,2}$/, '')
 function decimal(value:number, digits:number) {
   if (!digits) return String(value)
   const text = String(value).padStart(digits+1,'0')
   return (text.slice(0,-digits) + '.' + text.slice(-digits)).replace(/0+$/, '').replace(/\.$/,'')
 }
 const mode = (f:Filters) => f.fixedMinimum === null ? 'Top quarter' : 'Fixed minimum'
-const name = (r:Results['inspected'][number]) => String(r.row.context.displayName?.value ?? 'Unknown')
 const numberFields = [
   ['minimumMinutes','Minimum minutes',0], ['fixedMinimum','Fixed rate · blank for top quarter',4],
   ['transferCap','Transfer cap (€ millions)',8], ['annualWageCap','Annual wage cap (€ millions)',8],
@@ -22,8 +21,10 @@ const numberFields = [
 function Editor({ initial, divisions, preview, cancel, apply }: {
   initial:Filters; divisions:string[]; preview:(draft:Filters | null) => void; cancel:()=>void; apply:()=>void
 }) {
+  const [capped,cap]=useState(initial.transferCap!==null)
   function change(form:HTMLFormElement) {
     const fields = new FormData(form)
+    cap(!!fields.get('transferCap'))
     const draft = { ...initial }
     for (const [key,,digits] of numberFields) {
       const input = String(fields.get(key)).trim()
@@ -50,72 +51,104 @@ function Editor({ initial, divisions, preview, cancel, apply }: {
           defaultValue={initial[key] === null ? '' : decimal(initial[key],digits)}/>
       </label>)}
     </div>
-    <label><input type="checkbox" name="includeOverlaps" defaultChecked={initial.includeOverlaps}/> Include crossing transfer ranges when capped</label>
+    <label hidden={!capped}><input type="checkbox" name="includeOverlaps" defaultChecked={initial.includeOverlaps}/> Include crossing transfer ranges when capped</label>
     <label><input type="checkbox" name="keepUnknownWages" defaultChecked={initial.keepUnknownWages}/> Keep unknown wage demands</label>
     <div className={s.actions}><button type="submit">Apply filters</button><button type="button" onClick={cancel}>Cancel preview</button></div>
   </form>
 }
 
-function ResultsView({ result:r, recover }: { result:Results; recover?:()=>void }) {
-  const capped = r.filters.transferCap !== null
+function ResultsView({ result:r, c, recover }: { result:Results; c:Controller; recover?:()=>void }) {
+  const [selected,inspect]=useState<string>()
+  const [list,setList]=useState<'visible'|'all'|'imported'|'watch'>()
+  const active=r.inspected.find(i=>i.row.id===selected)
+  const capped=r.filters.transferCap!==null
+  const rows=list==='imported'?r.inspected:list==='all'?r.leads:list==='watch'?r.watch:r.visible
+  const players=new Map(c.p!.reviews.map(v=>[v.playerId,v]))
+  const h=r.counts
+  const open=(kind:typeof list)=>setList(kind===list?undefined:kind)
   return <>
-    <div aria-live="polite">
-      <p className={s.meta}>{r.eligible} eligible · {r.leads.length} leads · {r.visible.length} shown</p>
-      <p>{r.filters.minimumMinutes}+ minutes · Median {rate(r.median)} · {mode(r.filters)} {rate(r.threshold)}</p>
-      {capped && <p>Before age and wage filters · €{decimal(r.filters.transferCap!,8)}m · {r.counts.fits} fit · {r.counts.overlaps} overlap · {r.counts.above} above · Overlaps {r.filters.includeOverlaps ? 'included' : 'excluded'}</p>}
-      {r.filters.annualWageCap !== null && <p>Annual cap €{decimal(r.filters.annualWageCap,8)}m · {r.counts.pending} pending wage checks · Unknowns {r.filters.keepUnknownWages ? 'included' : 'excluded'}</p>}
+    <div className={s.summary} aria-live="polite">
+      <p>Central strikers · {r.filters.minimumMinutes}+ minutes · {r.eligible} eligible · {r.leads.length} leads · {r.visible.length} shown · {r.inspected.length} imported</p>
+      <h2>{r.empty ?? (capped ? h.fits+' '+(h.fits===1?'range fits':'ranges fit')+'. '+h.overlaps+(h.overlaps===1?' needs a price check.':' need a price check.') : r.leads.length+(r.leads.length===1?' meets':' meet')+' the scoring threshold.')}</h2>
+      <p>{mode(r.filters)} {rate(r.threshold)} · Median {rate(r.median)} · Expected goals per 90 excluding penalties</p>
+      {capped && <p>€{decimal(r.filters.transferCap!,8)}m before age and wage filters · {h.fits} fit · {h.overlaps} overlap · {h.above} above · Overlaps {r.filters.includeOverlaps?'included':'excluded'}</p>}
+      {r.filters.annualWageCap !== null && <p>Annual cap €{decimal(r.filters.annualWageCap,8)}m · {h.pending} pending wage checks · Unknowns {r.filters.keepUnknownWages?'included':'excluded'}</p>}
       {r.filters.maximumAge !== null && <p>Age up to {r.filters.maximumAge}</p>}
-      {r.empty && <p className={s.warning}>{r.empty}</p>}
     </div>
-    {recover && r.empty && r.hiddenForWages > 0 && <div className={s.actions}>
-      <button onClick={recover}>Include unknown wages</button>
-    </div>}
-    <div className={s.grid}>
-      {r.cards.map(card => {
-        const lead = r.visible.find(item => item.id === card.id)!
-        return <article key={card.id} className={s.feature}>
-          <span>{card.reason}</span>
-          <h3>{name(lead)} · {rate(lead.rate*100)}</h3>
-          <p>{lead.stats.minutes} min · {lead.row.financials.transferValue?.raw || 'Price unknown'}</p>
-          <p>{lead.tags.join(' · ')}</p>
-          {card.tied.length > 1 && <p>{card.tied.length} tied · {r.visible.filter(item => card.tied.includes(item.id)).map(name).join(', ')}</p>}
+    {recover && r.empty && r.hiddenForWages > 0 && <button className={s.link} onClick={recover}>Include unknown wages</button>}
+    <div className={s.cards}>
+      {r.cards.map(card=>{
+        const lead=r.visible.find(i=>i.id===card.id)!
+        return <article key={card.id} className={s.lead}>
+          <div className={s.line}>
+            <span className={s.eyebrow}>{card.reason}</span>
+            <Bookmark c={c} id={lead.id} label={name(lead)}/>
+          </div>
+          <h3><button aria-describedby={'why-'+lead.record} onClick={()=>inspect(lead.row.id)}>{name(lead)}</button></h3>
+          <p>{lead.row.context.club?.raw} · {lead.stats.minutes.toLocaleString('en-US')} min</p>
+          <div className={s.metric} id={'why-'+lead.record}>
+            <strong>{rate(lead.rate*100)}</strong><span>Expected goals per 90<br/>excluding penalties</span>
+            <span className={s.sr}>{card.reason}</span>
+          </div>
+          <div className={s.price}>Transfer value <strong>{price(lead)}</strong></div>
+          <div className={s.line}>
+            <span>{lead.fee==='fit'?'✓ Range fits':lead.fee==='overlap'?'◷ Check price':'Check terms'}</span>
+            <button className={s.link} onClick={()=>inspect(lead.row.id)}>View evidence →</button>
+          </div>
+          {card.tied.length>1 && <details><summary>{card.tied.length} tied · see players</summary>
+            {r.visible.filter(i=>card.tied.includes(i.id)).map(i=><button key={i.id} className={s.link} onClick={()=>inspect(i.row.id)}>{name(i)}</button>)}
+          </details>}
         </article>
       })}
     </div>
-    <p>Valuations are estimates. Check price and wage demands before making an offer.</p>
-    <details><summary>Review results and shorter samples ({r.watch.length})</summary>
-      <ol>{[...r.visible,...r.watch].map(item => <li key={item.id}>
-        {name(item)} · {rate(item.rate*100)} · {item.stats.minutes} min · {item.short ? 'Short sample' : 'Lead'} · {item.row.financials.transferValue?.raw || 'Unknown'} · {item.wage.basis}
-      </li>)}</ol>
-    </details>
-    <details><summary>Check all {r.inspected.length} records and exclusions</summary>
-      <ol>{r.inspected.map(item => <li key={item.row.id}>
-        {name(item)} · {item.reason ?? (item.short ? 'Short sample' : 'Lead')} · {item.stats.primary.reason}
-        {item.stats.warnings.map(w => ' · ' + w)}
-      </li>)}</ol>
-    </details>
+    {r.visible.length>0 && <p>{r.visible.every(i=>!i.wage.range)?'Incoming wages are unknown for all shown players. ':''}Transfer values are estimates.</p>}
+    <div className={s.routes}>
+      <button className={s.link} onClick={()=>open('imported')}>Inspect {r.inspected.length} imported</button>
+      {r.watch.length>0 && <button className={s.link} onClick={()=>open('watch')}>Shorter samples ({r.watch.length})</button>}
+      {r.leads.length!==r.visible.length && <button className={s.link} onClick={()=>open('all')}>All {r.leads.length} leads</button>}
+      {!!r.visible.length && <button className={s.primary} onClick={()=>open('visible')}>Explore {r.visible.length} {r.visible.length===1?'player':'players'} →</button>}
+    </div>
+    {list && <section className={s.panel} aria-label="Player results">
+      <div className={s.line}><h2>{list==='imported'?'Imported records':list==='watch'?'Shorter samples':list==='all'?'All leads':'Matching players'}</h2><button onClick={()=>setList(undefined)}>Close list</button></div>
+      {!rows.length && <p>No players in this group.</p>}
+      {rows.map(i=>{
+        const saved=players.get(i.row.playerId??'')
+        return <div className={s.result} key={i.row.id}>
+          <button className={s.link} onClick={()=>inspect(i.row.id)}>{name(i)}</button>
+          <span>{i.row.context.club?.raw} · {i.stats.minutes} min</span>
+          <strong>{i.stats.primary.value===null?'—':rate(i.stats.primary.value*100)}</strong>
+          <span>{i.reason??(i.short?'Short sample':'Lead')}{saved?.shortlisted?' · Bookmarked':''}{saved?.note || saved?.decision?' · Reviewed':''}</span>
+        </div>
+      })}
+    </section>}
+    {active && <Evidence c={c} item={active} results={r} close={()=>inspect(undefined)}/>}
   </>
 }
 
 export type Controls = { applied:Filters; setApplied:(f:Filters)=>void; terms:Terms; onEdit:(editing:boolean)=>void }
-export function Analysis({ market, divisions, applied, setApplied, terms, onEdit }: Controls & { market:Market; divisions:string[] }) {
+export function Analysis({ c, market, divisions, applied, setApplied, terms, onEdit }: Controls & { c:Controller; market:Market; divisions:string[] }) {
   const [previous,setPrevious] = useState<Filters>()
   const [editing,edit] = useState(false)
   function setEditing(value:boolean) { edit(value); onEdit(value) }
   const [draft,setDraft] = useState<Filters | null>(null)
   function commit(next:Filters) { setPrevious(applied); setApplied(next); setEditing(false) }
   const filters = editing ? draft : applied
-  return <section className={s.panel} aria-label="Striker analysis">
-    <h2>Expected goals per 90 excluding penalties</h2>
-    <p>Provisional · within this export</p>
+  return <section aria-label="Striker analysis">
+    <div className={s.line}>
+      <h1>Market discovery</h1>
+      {!editing && <button className={s.outline} onClick={()=>{setDraft(applied);setEditing(true)}}>
+        Transfer budget · {applied.transferCap===null?'Any':'€'+decimal(applied.transferCap,8)+'m'} ▾
+      </button>}
+    </div>
     {editing ? <Editor initial={applied} divisions={divisions} preview={setDraft}
       apply={() => draft && commit(draft)} cancel={() => setEditing(false)}/>
-      : <div className={s.actions}>
+      : <div className={s.toolbar}>
         <button onClick={() => { setDraft(applied); setEditing(true) }}>Filters</button>
         {previous && <button onClick={() => { setApplied(previous); setPrevious(undefined) }}>Undo filters</button>}
+        {(applied.transferCap!==null||applied.annualWageCap!==null) && <button onClick={()=>commit({...applied,transferCap:null,annualWageCap:null})}>Clear budget</button>}
         <button onClick={() => commit(defaults(market))}>Reset filters</button>
       </div>}
-    {filters ? <ResultsView result={discover(market, filters, terms)} recover={editing ? undefined : () => commit({...applied, keepUnknownWages:true})}/> :
+    {filters ? <ResultsView c={c} result={discover(market, filters, terms)} recover={editing ? undefined : () => commit({...applied, keepUnknownWages:true})}/> :
       <p role="alert">Enter nonnegative values. Use whole minutes and ages, up to ten whole digits and four decimals for rates and eight for millions.</p>}
   </section>
 }

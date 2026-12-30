@@ -1,5 +1,6 @@
 import { useProject } from './useProject'
-import { ProjectTools, Prompt } from './Projects'
+import { Scope } from './Evidence'
+import { ProjectTools, ReviewPage, Prompt } from './Projects'
 import { useMarket } from './useMarket'
 import { Review, Workspace } from './Market'
 import { useEffect, useRef, useState } from 'react'
@@ -9,7 +10,11 @@ import styles from './App.module.css'
 export function App() {
   const [availability, setAvailability] = useState<Availability>('Checking offline access')
   const c = useProject()
-  const {market:active,resolve} = c
+  const {market:active} = c
+  const [scope,setScope]=useState(false)
+  const nav=c.p?.workspace.navigation
+  const reviewing=!!nav?.reviewPlayerId || nav?.view==='shortlist'
+
   const market = useRef<HTMLInputElement>(null)
   const project = useRef<HTMLInputElement>(null)
   useEffect(() => monitorShell(setAvailability), [])
@@ -17,11 +22,12 @@ export function App() {
   const { stage, start, cancel, accept } = useMarket(c.publish)
   const choose = useRef<HTMLButtonElement>(null)
   const main = useRef<HTMLElement>(null)
+  const live=!!active && !stage
   const initial = !active && !stage
   useEffect(() => {
-    if (stage || active) main.current?.focus()
+    if (stage || active) { main.current?.focus({preventScroll:true}); window.scrollTo(0,0) }
     else if (market.current?.dataset.used) choose.current?.focus()
-  }, [stage, c.session?.key])
+  }, [stage, c.session?.key, reviewing])
 
   return <>
     <header className={styles.header}>
@@ -33,15 +39,20 @@ export function App() {
         Moneyball
       </div>
       <nav aria-label="Workspace">
-        <span aria-current="page">Discover</span>
-        <button disabled>Explorer</button><button disabled>Shortlist</button>
+        {live ? <button aria-current={!reviewing?'page':undefined} disabled={!!c.draft||c.preview} onClick={()=>c.navigate('discover')}>Discover</button> : <span aria-current="page">Discover</span>}
+        <button disabled>Explorer</button>
+        <button aria-current={reviewing?'page':undefined} disabled={!live||!!c.draft||c.preview}
+          onClick={()=>c.navigate('shortlist')}>Shortlist{live?' ('+c.p!.reviews.filter(r=>r.shortlisted).length+')':''}</button>
       </nav>
-      <span role="status" className={styles.status}>
+      {live ? <div className={styles.status}>
+        <span>{c.draft?'Draft':c.status}</span>
+        <button className={styles.outline} disabled={c.busy||c.preview} onClick={()=>c.save('Save')}>Save project ›</button>
+      </div> : <span role="status" className={styles.status}>
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
           <rect x="4" y="4" width="16" height="13" rx="1"/><path d="M4 17l-2 3h20l-2-3"/>
         </svg>
         {availability}
-      </span>
+      </span>}
     </header>
     <main ref={main} tabIndex={-1} className={initial ? undefined : styles.review}>
       <input hidden type="file" accept=".csv" ref={market} onChange={e => {
@@ -77,14 +88,28 @@ export function App() {
       {'showOpenFilePicker' in window && <button disabled={c.busy} className={styles.secondary} onClick={c.openDirect}>Open for editing</button>}
       <p role="status" className={styles.notice}>Files stay on this device.</p>
       </> : <>
-        <p className={styles.eyebrow}>Market discovery</p>
+        {stage && <p className={styles.eyebrow}>Market discovery</p>}
         {stage && active && <p>Current market · {active.rowCount} rows · unchanged until confirmed</p>}
         {typeof stage === 'string' ? <h1 role="status">{stage === 'reading' ? 'Reading CSV…' : 'Opening market…'}</h1>
           : stage && 'error' in stage ? <><h1>Check your export</h1><p role="alert">{stage.error}</p></>
           : stage ? <Review key={stage.id} meta={stage} active={active} accept={accept}/>
           : null}
-        {active && <div hidden={!!stage}><h1>Market imported</h1><ProjectTools c={c} open={()=>project.current?.click()}/>
-        <Workspace key={c.session!.key} controls={c.controls!} market={active} resolve={resolve}/></div>}
+        {active && <div hidden={!!stage} key={c.session!.key}>
+          <div className={styles.line}>
+            <span className={styles.eyebrow}>{active.scope.ownClub || 'Central strikers'}　/　{c.controls!.applied.division??'Select division'}</span>
+            <button className={String(active.scope.coverage)==='confirmed'?styles.link:styles.scope}
+              disabled={c.preview||!!c.draft} onClick={()=>setScope(true)}>
+              {String(active.scope.coverage)==='confirmed'?'Match coverage confirmed':'◷ Match coverage unconfirmed'} · Review scope
+            </button>
+          </div>
+          {active.partialAccepted && <p className={styles.warning}>Partial export · {active.rowCount} of {active.expectedCount} expected</p>}
+          {scope && <Scope c={c} close={()=>setScope(false)}/>}
+          <div hidden={reviewing}><Workspace c={c}/></div>
+          <ReviewPage c={c}/>
+          <ProjectTools c={c} open={()=>project.current?.click()}/>
+          <p className={styles.sr}>Market imported</p>
+          <p className={styles.notice}>{availability}</p>
+        </div>}
         <div className={styles.actions}>
           {stage && <button onClick={cancel}>Cancel</button>}
           <button onClick={() => market.current?.click()} disabled={c.busy||c.preview}>Choose another file</button>
