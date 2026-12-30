@@ -100,6 +100,7 @@ export function Review({ meta, active, accept }: { meta: Summary; active?: Marke
 
 export function Workspace({c}:{c:Controller}) {
   const market=c.market!
+  const [sources,show]=useState(false)
   const resolve=c.resolve
   const meta=summarize(market)
   return <>
@@ -111,11 +112,11 @@ export function Workspace({c}:{c:Controller}) {
       <button className={s.primary} onClick={() => resolve(group, 'separate')}>Separate players</button>
       {group.map(i => <button className={s.secondary} key={i} onClick={() => resolve(group, i)}>Use row {i+1}</button>)}
     </section>)}
-    <details className={s.sources}>
+    <details className={s.sources} onToggle={e=>show(e.currentTarget.open)}>
       <summary>Source records</summary>
       <Stats meta={meta}/>
-      <Inspect meta={meta} rows={market.rows}/>
-      <Records rows={market.rows} market={market}/>
+      {sources && <Inspect meta={meta} rows={market.rows}/>}
+      {sources && <Records rows={market.rows} market={market}/>}
     </details>
   </>
 }

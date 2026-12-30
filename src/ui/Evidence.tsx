@@ -18,7 +18,7 @@ export function price(item:Item,compact=false) {
   return lowMinor===highMinor?money(lowMinor):money(lowMinor)+' – '+money(highMinor)
 }
 
-function useModal() {
+export function useModal() {
   const ref=useRef<HTMLDialogElement>(null)
   useEffect(()=>{
     const node=ref.current!

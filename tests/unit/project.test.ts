@@ -85,7 +85,7 @@ test('reject semantic errors even with recomputed checksums',async()=>{
     v=>v.quotes[0]!.playerId=v.players[1]!.id,v=>v.quotes[0]!.amount.period='once',
     v=>v.quotes[0]!.gameDate='2027-02-30',v=>v.market.rows[0]!.playerId='missing',
     v=>v.market.rows[0]!.performance.minutes!.unit='seconds',v=>v.market.columns[0]!.position=3,
-    v=>v.workspace.navigation.rowAnchorId='missing',v=>v.workspace.comparison.rightPlayerId=v.players[0]!.id,
+    v=>v.workspace.navigation.rowAnchorId='missing',v=>v.workspace.comparison.rightPlayerId=v.workspace.comparison.leftPlayerId=v.players[0]!.id,
     v=>v.squad!.scope.sameSaveConfirmed=false,v=>v.corrections[0]!.replacement='abc',
     v=>v.corrections.push({...v.corrections[0]!,id:'extra'}),v=>Object.assign(v,{ranks:[1]}),
   ]

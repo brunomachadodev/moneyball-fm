@@ -6,20 +6,20 @@ import s from './App.module.css'
 import { Bookmark, Evidence, price, rate, name, type Results } from './Evidence'
 import type { Controller } from './useProject'
 
-function decimal(value:number, digits:number) {
+export function decimal(value:number, digits:number) {
   if (!digits) return String(value)
   const text = String(value).padStart(digits+1,'0')
   return (text.slice(0,-digits) + '.' + text.slice(-digits)).replace(/0+$/, '').replace(/\.$/,'')
 }
-const mode = (f:Filters) => f.fixedMinimum === null ? 'Top quarter' : 'Fixed minimum'
+export const mode = (f:Filters) => f.fixedMinimum === null ? 'Top quarter' : 'Fixed minimum'
 const numberFields = [
   ['minimumMinutes','Minimum minutes',0], ['fixedMinimum','Fixed rate · blank for top quarter',4],
   ['transferCap','Transfer cap (€ millions)',8], ['annualWageCap','Annual wage cap (€ millions)',8],
   ['maximumAge','Maximum age',0],
 ] as const
 
-function Editor({ initial, divisions, preview, cancel, apply }: {
-  initial:Filters; divisions:string[]; preview:(draft:Filters | null) => void; cancel:()=>void; apply:()=>void
+export function Editor({ count, initial, divisions, preview, cancel, apply }: {
+  count?:number|null; initial:Filters; divisions:string[]; preview:(draft:Filters | null) => void; cancel:()=>void; apply:()=>void
 }) {
   const [capped,cap]=useState(initial.transferCap!==null)
   function change(form:HTMLFormElement) {
@@ -27,6 +27,7 @@ function Editor({ initial, divisions, preview, cancel, apply }: {
     cap(!!fields.get('transferCap'))
     const draft = { ...initial }
     for (const [key,,digits] of numberFields) {
+      if(!fields.has(key)) continue
       const input = String(fields.get(key)).trim()
       if (!input && key !== 'minimumMinutes') { draft[key] = null; continue }
       const [whole, fraction = ''] = input.split('.')
@@ -37,32 +38,32 @@ function Editor({ initial, divisions, preview, cancel, apply }: {
     }
     draft.division = String(fields.get('division')) || null
     draft.includeOverlaps = fields.has('includeOverlaps')
-    draft.keepUnknownWages = fields.has('keepUnknownWages')
+    if(count!==undefined) draft.keepUnknownWages = fields.has('keepUnknownWages')
     preview(draft)
   }
-  return <form onChange={e => change(e.currentTarget)} onSubmit={e => { e.preventDefault(); apply() }}>
+  return <form onKeyDown={e=>{if(e.key==='Escape')cancel()}} onChange={e => change(e.currentTarget)} onSubmit={e => { e.preventDefault(); apply() }}>
     <h2>Preview filters</h2>
     <div className={s.grid}>
       <label>Division<select name="division" defaultValue={initial.division ?? ''}>
         <option value="">Select division</option>{divisions.map(d => <option key={d}>{d}</option>)}
       </select></label>
-      {numberFields.map(([key,label,digits]) => <label key={key}>{label}
-        <input name={key} inputMode="decimal" placeholder={key === 'fixedMinimum' ? 'Top quarter' : 'No limit'}
+      {numberFields.filter(([key])=>count!==undefined||key!=='maximumAge').map(([key,label,digits]) => <label key={key}>{label}
+        <input autoFocus={key==='minimumMinutes'} name={key} inputMode="decimal" placeholder={key === 'fixedMinimum' ? 'Top quarter' : 'No limit'}
           defaultValue={initial[key] === null ? '' : decimal(initial[key],digits)}/>
       </label>)}
     </div>
     <label hidden={!capped}><input type="checkbox" name="includeOverlaps" defaultChecked={initial.includeOverlaps}/> Include crossing transfer ranges when capped</label>
-    <label><input type="checkbox" name="keepUnknownWages" defaultChecked={initial.keepUnknownWages}/> Keep unknown wage demands</label>
-    <div className={s.actions}><button type="submit">Apply filters</button><button type="button" onClick={cancel}>Cancel preview</button></div>
+    <label hidden={count===undefined}><input type="checkbox" name="keepUnknownWages" defaultChecked={initial.keepUnknownWages}/> Keep unknown wage demands</label>
+    <div className={s.actions}><button type="submit" disabled={count===null}>{count==null?'Apply filters':'Show '+count+(count===1?' player':' players')}</button><button type="button" onClick={cancel}>Cancel preview</button></div>
   </form>
 }
 
 function ResultsView({ result:r, c, recover }: { result:Results; c:Controller; recover?:()=>void }) {
   const [selected,inspect]=useState<string>()
-  const [list,setList]=useState<'visible'|'all'|'imported'|'watch'>()
+  const [list,setList]=useState<'all'|'watch'>()
   const active=r.inspected.find(i=>i.row.id===selected)
   const capped=r.filters.transferCap!==null
-  const rows=list==='imported'?r.inspected:list==='all'?r.leads:list==='watch'?r.watch:r.visible
+  const rows=list==='all'?r.leads:list==='watch'?r.watch:r.visible
   const players=new Map(c.p!.reviews.map(v=>[v.playerId,v]))
   const h=r.counts
   const open=(kind:typeof list)=>setList(kind===list?undefined:kind)
@@ -104,13 +105,13 @@ function ResultsView({ result:r, c, recover }: { result:Results; c:Controller; r
     </div>
     {r.visible.length>0 && <p>{r.visible.every(i=>!i.wage.range)?'Incoming wages are unknown for all shown players. ':''}Transfer values are estimates.</p>}
     <div className={s.routes}>
-      <button className={s.link} onClick={()=>open('imported')}>Inspect {r.inspected.length} imported</button>
+      <button disabled={c.preview} className={s.link} onClick={()=>c.navigate('explorer',null,'imported')}>Inspect {r.inspected.length} imported</button>
       {r.watch.length>0 && <button className={s.link} onClick={()=>open('watch')}>Shorter samples ({r.watch.length})</button>}
       {r.leads.length!==r.visible.length && <button className={s.link} onClick={()=>open('all')}>All {r.leads.length} leads</button>}
-      {!!r.visible.length && <button className={s.primary} onClick={()=>open('visible')}>Explore {r.visible.length} {r.visible.length===1?'player':'players'} →</button>}
+      {!!r.visible.length && <button disabled={c.preview} className={s.primary} onClick={()=>c.navigate('explorer',null,'discoverResults')}>Explore {r.visible.length} {r.visible.length===1?'player':'players'} →</button>}
     </div>
     {list && <section className={s.panel} aria-label="Player results">
-      <div className={s.line}><h2>{list==='imported'?'Imported records':list==='watch'?'Shorter samples':list==='all'?'All leads':'Matching players'}</h2><button onClick={()=>setList(undefined)}>Close list</button></div>
+      <div className={s.line}><h2>{list==='watch'?'Shorter samples':list==='all'?'All leads':'Matching players'}</h2><button onClick={()=>setList(undefined)}>Close list</button></div>
       {!rows.length && <p>No players in this group.</p>}
       {rows.map(i=>{
         const saved=players.get(i.row.playerId??'')

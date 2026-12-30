@@ -53,8 +53,8 @@ export function ReviewPage({c}:{c:Controller}) {
       </div>
     </>}
     {row && selected && <>
-      <button className={s.link} disabled={!!draft} onClick={()=>c.navigate(p.workspace.navigation.returnView==='discover'?'discover':'shortlist')}>
-        ← Back to {p.workspace.navigation.returnView==='discover'?'Discover':'Shortlist'}
+      <button className={s.link} disabled={!!draft} onClick={()=>c.navigate(p.workspace.navigation.returnView==='explorer'?'explorer':p.workspace.navigation.returnView==='discover'?'discover':'shortlist')}>
+        ← Back to {p.workspace.navigation.returnView==='explorer'?'Explorer':p.workspace.navigation.returnView==='discover'?'Discover':'Shortlist'}
       </button>
       <h1>{name}</h1>
       <p>{row.context.club?.raw} · {String(row.performance.minutes?.value ?? 'Unknown')} minutes · {String(row.performance.nonPenaltyExpectedGoals?.value ?? 'Unknown')} expected goals excluding penalties</p>

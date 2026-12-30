@@ -24,7 +24,7 @@ export function useProject() {
   const [reading,setReading]=useState(false)
   const sequence=useRef(0)
   const p=session?.project
-  const market=useMemo(()=>p && toMarket(p),[p])
+  const market=useMemo(()=>p && toMarket(p),[p?.market,p?.corrections,p?.project.ownClub])
   const dirty=!!session && session.revision!==session.files.confirmed
   const busy=saving||reading
   useEffect(()=>{
@@ -82,12 +82,15 @@ export function useProject() {
     setSession(next); report('')
     return next
   }
-  function navigate(view:'discover'|'shortlist',id:string|null=null) {
+  function navigate(view:'discover'|'shortlist'|'explorer',id:string|null=null,entry:Project['workspace']['explorer']['entryScope']=null) {
     if(!p || draft || preview) return
     const current=p.workspace.navigation
-    const navigation={...current,view,reviewPlayerId:id,inspectedPlayerId:id,
-      returnView:id && current.view==='discover'?'discover' as const:null}
-    edit({...p,workspace:{...p.workspace,navigation}})
+    const returning=current.returnView==='explorer' && current.view==='shortlist' && view==='explorer'
+    const explorer={...p.workspace.explorer,entryScope:id || returning?p.workspace.explorer.entryScope:entry}
+    const navigation:Project['workspace']['navigation']={...current,view,reviewPlayerId:id,inspectedPlayerId:id,
+      rowAnchorId:entry?null:current.rowAnchorId,
+      returnView:id && current.view!=='shortlist'?current.view:view==='explorer'?'discover':null}
+    edit({...p,workspace:{...p.workspace,explorer,navigation}})
   }
   function select(id:string) { navigate('shortlist',id||null) }
   function bookmark(id:string) {
@@ -140,7 +143,7 @@ export function useProject() {
     publish:(market:Market)=>offer({project:fromMarket(market),saved:false}),
     busy,saving,reading,status,message,report,resolve,preview,dirty,
     controls:p && {applied:filters(p),terms:terms(p),onEdit:setPreview,
-      setApplied:(f:Filters)=>edit({...p,workspace:workspace(f,p.workspace)})}}
+      setApplied:(f:Filters)=>edit({...p,workspace:{...workspace(f,p.workspace),explorer:p.workspace.explorer}})}}
 }
 function problem(error:unknown) {
   if(error instanceof DOMException) return error.name==='AbortError'?'Canceled. Your work is unchanged.':'File access failed. Check permissions or choose a new file.'

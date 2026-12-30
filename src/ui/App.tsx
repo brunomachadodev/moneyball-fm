@@ -1,4 +1,5 @@
 import { useProject } from './useProject'
+import { Explorer } from './Explorer'
 import { Scope } from './Evidence'
 import { ProjectTools, ReviewPage, Prompt } from './Projects'
 import { useMarket } from './useMarket'
@@ -13,6 +14,7 @@ export function App() {
   const {market:active} = c
   const [scope,setScope]=useState(false)
   const nav=c.p?.workspace.navigation
+  const exploring=nav?.view==='explorer'
   const reviewing=!!nav?.reviewPlayerId || nav?.view==='shortlist'
 
   const market = useRef<HTMLInputElement>(null)
@@ -25,9 +27,10 @@ export function App() {
   const live=!!active && !stage
   const initial = !active && !stage
   useEffect(() => {
+    if (exploring && !stage && nav?.rowAnchorId) return
     if (stage || active) { main.current?.focus({preventScroll:true}); window.scrollTo(0,0) }
     else if (market.current?.dataset.used) choose.current?.focus()
-  }, [stage, c.session?.key, reviewing])
+  }, [stage, c.session?.key, reviewing, exploring])
 
   return <>
     <header className={styles.header}>
@@ -39,8 +42,8 @@ export function App() {
         Moneyball
       </div>
       <nav aria-label="Workspace">
-        {live ? <button aria-current={!reviewing?'page':undefined} disabled={!!c.draft||c.preview} onClick={()=>c.navigate('discover')}>Discover</button> : <span aria-current="page">Discover</span>}
-        <button disabled>Explorer</button>
+        {live ? <button aria-current={!reviewing&&!exploring?'page':undefined} disabled={!!c.draft||c.preview} onClick={()=>c.navigate('discover')}>Discover</button> : <span aria-current="page">Discover</span>}
+        <button aria-current={exploring?'page':undefined} disabled={!live||!!c.draft||c.preview} onClick={()=>c.navigate('explorer')}>Explorer</button>
         <button aria-current={reviewing?'page':undefined} disabled={!live||!!c.draft||c.preview}
           onClick={()=>c.navigate('shortlist')}>Shortlist{live?' ('+c.p!.reviews.filter(r=>r.shortlisted).length+')':''}</button>
       </nav>
@@ -104,8 +107,10 @@ export function App() {
           </div>
           {active.partialAccepted && <p className={styles.warning}>Partial export · {active.rowCount} of {active.expectedCount} expected</p>}
           {scope && <Scope c={c} close={()=>setScope(false)}/>}
-          <div hidden={reviewing}><Workspace c={c}/></div>
-          <ReviewPage c={c}/>
+          {exploring ? <Explorer c={c}/> : <>
+            {!reviewing && <Workspace c={c}/>}
+            {(reviewing || active.rowCount<=500) && <ReviewPage c={c}/>}
+          </>}
           <ProjectTools c={c} open={()=>project.current?.click()}/>
           <p className={styles.sr}>Market imported</p>
           <p className={styles.notice}>{availability}</p>

@@ -139,3 +139,28 @@
   .price { padding:.65rem 0 }
   .routes { margin:1rem 0 }
 }
+
+.controls { display:grid; grid-template-columns:2fr repeat(3,1fr); gap:1rem; margin-bottom:1.4rem }
+.sheet { overflow:auto; max-height:65vh; background:white; border:1px solid #dfe3dd; border-radius:.85rem; margin-bottom:2rem; scroll-padding-top:4rem }
+.sheet th { z-index:1 }
+.sheet th button { padding:0; font-weight:650 }
+.sheet th[aria-sort] { color:var(--pine) }
+.sheet td small { display:block; color:var(--muted) }
+.sheet td .link { padding:0; text-decoration:none }
+.sheet td .link:hover { text-decoration:underline }
+.sheet td button[aria-pressed] { border:1px solid #abbfb0; border-radius:50%; width:2rem; height:2rem; color:var(--pine); font-weight:650 }
+.sheet td button[aria-pressed=true] { background:var(--pine); color:white }
+.sheet tr:hover,.sheet tr[data-selected=true] { background:#f2f7f2 }
+.tray { background:#e9f1e9; padding:.85rem 1rem; border-radius:.75rem; display:flex; flex-wrap:wrap; gap:1rem 2rem; margin:1rem 0 }
+.tray div { display:flex; align-items:center; flex-wrap:wrap; gap:.75rem }
+.tray span { color:#784503 }
+.review .actions button:disabled { color:white; opacity:1 }
+@media(max-width:60rem){.controls { grid-template-columns:repeat(2,minmax(0,1fr)) }}
+@media(max-width:32rem){.controls { grid-template-columns:1fr }}
+@media(min-width:42rem) {
+  .sheet :is(th,td):nth-child(2) { position:sticky; left:0; max-width:18rem; white-space:normal; overflow-wrap:anywhere }
+  .sheet th:nth-child(2) { z-index:2 }
+  .sheet td:nth-child(2) { background:white }
+  .sheet tr[data-selected=true] td:nth-child(2) { background:#f2f7f2 }
+  .sheet { scroll-padding-left:18rem }
+}

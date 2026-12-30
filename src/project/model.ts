@@ -5,13 +5,13 @@ import { defaults } from '../analysis/discover'
 import type { Terms } from '../analysis/costs'
 
 export function filters(p: Project): Filters {
-  const { benchmark:b, budget, explorer:e, discover } = p.workspace
+  const { benchmark:b, budget, discover } = p.workspace
   const [whole, fraction=''] = (b.fixedMinimum ?? '').split('.')
   return {
     division:b.division, minimumMinutes:b.minimumMinutes,
     fixedMinimum:b.fixedMinimum === null ? null : Number(whole + fraction.padEnd(4,'0')),
     transferCap:budget.transferCap?.lowMinor ?? null, annualWageCap:budget.annualWageCap?.lowMinor ?? null,
-    maximumAge:e.maximumAge, includeOverlaps:discover.includeOverlaps, keepUnknownWages:e.keepUnknownWages
+    maximumAge:null, includeOverlaps:discover.includeOverlaps, keepUnknownWages:true
   }
 }
 

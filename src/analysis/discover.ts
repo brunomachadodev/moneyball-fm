@@ -106,7 +106,7 @@ export function discover(market: Market, f = defaults(market), terms: Terms = {}
       : f.transferCap !== null && cost.fee === 'unavailable' ? 'Unavailable'
       : f.transferCap !== null && cost.fee === 'unknown' ? 'Missing valuation'
       : cost.fee === 'overlap' && !f.includeOverlaps ? 'Range crosses cap'
-      : f.annualWageCap !== null && cost.pay === 'unknown' && !f.keepUnknownWages ? 'Unknown wage' : null
+      : cost.pay === 'unknown' && !f.keepUnknownWages ? 'Unknown wage' : null
     return { row, stats, eligible, short, tags, ...cost, performance, restriction, reason:performance ?? restriction }
   })
 

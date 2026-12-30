@@ -139,7 +139,7 @@ export function semantics(doc:Document) {
   if(budget.transferCap) point(budget.transferCap,false)
   if(budget.annualWageCap) {point(budget.annualWageCap,true);check(budget.annualWageCap.period==='year')}
   for(const id of [c.leftPlayerId,c.rightPlayerId,n.reviewPlayerId,n.inspectedPlayerId]) if(id) check(ids.has(id),'workspace identity')
-  check(!c.rightPlayerId || (c.leftPlayerId && c.rightPlayerId!==c.leftPlayerId),'comparison')
+  check(!c.rightPlayerId || c.rightPlayerId!==c.leftPlayerId,'comparison')
   if(c.opponent==='squad') check(squad && c.leftPlayerId,'opponent')
   if(n.view==='comparison'||n.returnView==='comparison') check(c.leftPlayerId && (c.rightPlayerId||c.opponent==='squad'),'comparison')
   if(n.rowAnchorId) check(market.rows.some(r=>r.id===n.rowAnchorId),'row anchor')
