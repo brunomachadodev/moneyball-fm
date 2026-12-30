@@ -31,6 +31,11 @@ async function host() {
         "self.addEventListener('message', e=>{if(e.data==='revision')e.ports[0].postMessage(2)})"
       files.set('/sw.js',Buffer.concat([original,Buffer.from('\n;'+extra)]))
     },
+    changeIndex(){
+      const old=files.get('/index.html')!
+      files.set('/index.html',Buffer.concat([old,Buffer.from('<!-- next release -->')]))
+      return ()=>files.set('/index.html',old)
+    },
     replaceCssWithHtml() {
       for (const path of files.keys()) {
         if (path.endsWith('.css')) files.set(path, files.get('/index.html')!)
@@ -1349,4 +1354,38 @@ test('keyboard changes the second decision alone at half desktop width',async({p
   await page.locator('input[accept=".csv"]').setInputFiles('tests/fixtures/duplicate-heading.csv')
   await expect(page.getByRole('alert')).toBeVisible()
   await audit()
+})
+
+test('index eviction repairs only from the same release with registration intact',async({page,context})=>{
+  await investigation(page)
+  await expect(page.getByText('Ready offline')).toBeVisible()
+  await context.setOffline(true)
+  const restore=site.changeIndex()
+  expect(await page.evaluate(async()=>{
+    for(const name of await caches.keys()){
+      const cache=await caches.open(name)
+      for(const request of await cache.keys()){
+        if(new URL(request.url).pathname==='/index.html')return cache.delete(request)
+      }
+    }
+    return false
+  })).toBe(true)
+  await page.evaluate(()=>window.dispatchEvent(new Event('focus')))
+  await expect(page.getByText('Offline access unavailable')).toBeVisible()
+  await context.setOffline(false)
+  await page.evaluate(()=>new Promise<void>(resolve=>{
+    const channel=new MessageChannel()
+    channel.port1.onmessage=event=>{
+      if(event.data===false)resolve()
+    }
+    navigator.serviceWorker.controller!.postMessage('verify-shell',[channel.port2])
+  }))
+  await expect(notes(page)).toHaveValue('An applied note')
+  restore()
+  await page.evaluate(()=>window.dispatchEvent(new Event('focus')))
+  await expect(page.getByText('Ready offline')).toBeVisible()
+  await context.setOffline(true)
+  await site.stop()
+  await page.reload()
+  await expect(page.getByText('Ready offline')).toBeVisible()
 })

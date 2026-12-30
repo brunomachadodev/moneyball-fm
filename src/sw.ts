@@ -1,7 +1,7 @@
 import { clientsClaim, cacheNames } from 'workbox-core'
 import { addPlugins, getCacheKeyForURL, matchPrecache, precacheAndRoute } from 'workbox-precaching'
 
-declare const self: ServiceWorkerGlobalScope & { __WB_MANIFEST: Array<string | { url: string, revision: string | null }> }
+declare const self: ServiceWorkerGlobalScope & { __WB_MANIFEST: Array<string | { url: string, revision: string | null, integrity?: string }> }
 
 const manifest = self.__WB_MANIFEST
 const assets = manifest.map(asset => typeof asset === 'string' ? asset : asset.url)
@@ -27,12 +27,12 @@ function valid(asset:string,response:Response|undefined){
 
 async function available(asset:string){
   if(valid(asset,await matchPrecache(asset)))return true
-  // Only recover immutable assets belonging to this active release. The HTML
-  // entry may already belong to a waiting version and must not be mixed in.
-  if(!asset.startsWith('assets/')||!self.navigator.onLine)return false
+  // The origin may already serve a different release, even for index.html.
+  const entry=manifest.find(item=>typeof item!=='string'&&item.url===asset)
+  if(!entry||typeof entry==='string'||!entry.integrity||!self.navigator.onLine)return false
   const key=getCacheKeyForURL(asset)
   if(!key)return false
-  const replacement=await fetch(asset,{cache:'no-store',redirect:'error'})
+  const replacement=await fetch(asset,{integrity:entry.integrity,cache:'no-store',redirect:'error'})
   if(!valid(asset,replacement))return false
   await (await caches.open(cacheNames.precache)).put(key,replacement)
   return valid(asset,await matchPrecache(asset))
