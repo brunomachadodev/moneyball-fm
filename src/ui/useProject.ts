@@ -84,19 +84,24 @@ export function useProject() {
     setSession(next); report('')
     return next
   }
-  function navigate(view:'discover'|'shortlist'|'explorer'|'comparison',id:string|null=null,entry:Project['workspace']['explorer']['entryScope']=null) {
+  function navigate(view:'discover'|'shortlist'|'explorer'|'comparison',id:string|null=null,entry:Project['workspace']['explorer']['entryScope']=null,viaTerms=false) {
     if(!p || draft || preview) return
     const current=p.workspace.navigation
     const returning=current.returnView==='explorer' && current.view==='shortlist' && view==='explorer'
     const explorer={...p.workspace.explorer,entryScope:id || returning || view==='comparison'?p.workspace.explorer.entryScope:entry}
-    const fromList=current.view==='shortlist'&&!current.reviewPlayerId
-    const anchor=(fromList||current.view==='comparison'&&p.workspace.comparison.origin==='shortlist')&&id?p.market.rows.find(r=>r.playerId===id&&r.resolution==='representative')?.id:null
-    const navigation:Project['workspace']['navigation']={...current,view,reviewPlayerId:id,inspectedPlayerId:id,
+    // The shortlist list and its review editor share one route. Switching the
+    // reviewed player must retain the original caller, including across saves.
+    const caller=current.view==='shortlist'?current.returnView:current.view
+    const fromList=caller===null || (caller==='comparison' && p.workspace.comparison.origin==='shortlist')
+    const anchor=fromList && id?p.market.rows.find(r=>r.playerId===id&&r.resolution==='representative')?.id:null
+    const inspectedPlayerId=caller==='comparison' && id && current.reviewPlayerId
+      ? current.inspectedPlayerId : viaTerms?null:id
+    const navigation:Project['workspace']['navigation']={...current,view,reviewPlayerId:id,inspectedPlayerId,
       rowAnchorId:entry?null:anchor??current.rowAnchorId,
-      returnView:id && current.view!=='shortlist'?current.view:view==='comparison'?p.workspace.comparison.origin:view==='explorer'?'discover':null}
+      returnView:id?caller:view==='comparison'?p.workspace.comparison.origin:view==='explorer'?'discover':null}
     edit({...p,workspace:{...p.workspace,explorer,navigation}})
   }
-  function select(id:string) { navigate('shortlist',id||null) }
+  function select(id:string,viaTerms=false) { navigate('shortlist',id||null,null,viaTerms) }
   function bookmark(id:string) {
     if(!p || draft || preview) return
     const existing=p.reviews.find(r=>r.playerId===id)

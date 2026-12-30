@@ -112,7 +112,7 @@ export function Comparison({c}:{c:Controller}){
           {costs?<p className={s.price}>Transfer value <strong>{squad?'Incumbent':price(k===0?a:b,true)}</strong></p>:
             <div className={s.metric}><strong>{metric(item.stats.primary.value)}</strong>Expected goals per 90<br/>excluding penalties</div>}
           {squad?<p>{source!.kind==='manualSquad'?'Manual entry':'Squad CSV · '+source!.rowCount+' rows'} · {source!.scope.period??'Period unknown'} · {source!.scope.competitions.join(', ')||'Competitions unknown'} · {source!.scope.coverage}</p>:
-            <button className={s.link} onClick={()=>inspect(k===0?a:b)}>View evidence for {label}</button>}
+            <button id={'evidence-'+row.playerId} className={s.link} onClick={()=>inspect(k===0?a:b)}>View evidence for {label}</button>}
         </article>
       })}
     </div>

@@ -45,7 +45,14 @@ export function ReviewPage({c}:{c:Controller}) {
   if(p.workspace.navigation.view==='shortlist' && !selected)return <Shortlist c={c}/>
   function back(){
     if(target==='shortlist')c.returnFocus.current='review-'+row!.id
-    if(target==='comparison')c.returnFocus.current='terms-'+selected
+    if(target==='comparison'){
+      const {comparison:pair,navigation}=p.workspace
+      const inspected=navigation.inspectedPlayerId
+      const terms=!inspected && pair.tab==='costs' && pair.opponent==='market'
+      const candidate=inspected??selected
+      const visible=candidate===pair.leftPlayerId || (pair.opponent==='market' && candidate===pair.rightPlayerId)
+      c.returnFocus.current=(terms?'terms-':'evidence-')+(visible?candidate:pair.leftPlayerId)
+    }
     c.navigate(target)
   }
   return <>

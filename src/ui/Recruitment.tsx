@@ -1,5 +1,6 @@
+import { useState } from 'react'
 import { discover } from '../analysis/discover'
-import { price, rate } from './Evidence'
+import { price, rate, useModal } from './Evidence'
 import { currentAnnualPay } from '../analysis/costs'
 import { activeTerms, blank, euros, outstanding, quoteText, type Draft, type Input, type Quote } from '../project/recruitment'
 import { compare } from '../project/comparison'
@@ -7,25 +8,39 @@ import { toggleSlot } from '../project/model'
 import type { Controller } from './useProject'
 import s from './App.module.css'
 
+function ReplaceSlot({slot,current,next,finish}:{slot:number;current:string;next:string;finish:(apply:boolean)=>void}){
+  const ref=useModal()
+  return <dialog ref={ref} aria-labelledby="replace-title" onCancel={()=>finish(false)}>
+    <h2 id="replace-title">Replace player {slot+1}?</h2>
+    <p>Replace {current} with {next} in the comparison shared with Explorer?</p>
+    <div className={s.actions}>
+      <button onClick={()=>finish(false)}>Cancel</button>
+      <button onClick={()=>finish(true)}>Replace player {slot+1}</button>
+    </div>
+  </dialog>
+}
+
 export function Shortlist({c}:{c:Controller}){
   const p=c.p!,w=p.workspace,n=w.navigation
   const result=discover(c.market!,c.controls!.applied,c.controls!.terms)
   const evidence=new Map(result.inspected.map(item=>[item.row.id,item]))
   const filter=n.shortlistFilter
   const reviews=new Map(p.reviews.filter(r=>r.shortlisted).map(r=>[r.playerId,r]))
-  const rows=c.market!.rows.filter(r=>r.resolution==='representative'&&reviews.has(r.playerId!))
+  const players=c.market!.rows.filter(r=>r.resolution==='representative')
+  const rows=players.filter(r=>reviews.has(r.playerId!))
+  const [replacement,replace]=useState<{slot:number;id:string}>()
+  function label(row:typeof players[number]){
+    return row.context.displayName?.raw+' · '+(row.context.club?.raw||'Unknown club')+' · Row '+row.recordNumber
+  }
   const visible=rows.filter(r=>filter==='all'||(reviews.get(r.playerId!)?.decision??'pending')===filter)
   const pair=w.comparison
   const ids=[pair.leftPlayerId,pair.rightPlayerId]
-  const chosen=ids.map(id=>rows.find(r=>r.playerId===id))
+  const chosen=ids.map(id=>players.find(r=>r.playerId===id))
+  const outside=chosen.some(row=>row&&!reviews.has(row.playerId!))
   const actions=['all','pending','scout','watch','pass']
   const labels=['All','To review','Scout','Watch','Pass']
   const next=visible.find(r=>{const v=reviews.get(r.playerId!)!;return v.decision==='scout'&&outstanding(v)})??
     visible.find(r=>!reviews.get(r.playerId!)!.decision)
-  function review(id:string){
-    const row=rows.find(r=>r.playerId===id)!
-    c.edit({...p,workspace:{...w,navigation:{...n,rowAnchorId:row.id,reviewPlayerId:id,inspectedPlayerId:id,returnView:null}}})
-  }
   function choose(slot:number,id:string){
     c.edit({...p,workspace:{...w,comparison:toggleSlot(pair,slot,id)}})
   }
@@ -44,20 +59,28 @@ export function Shortlist({c}:{c:Controller}){
       {labels[i]} ({key==='all'?rows.length:rows.filter(r=>(reviews.get(r.playerId!)!.decision??'pending')===key).length})
     </button>)}</div>
     {!rows.length?<p>No bookmarks yet. Open a player in Discover to add one.</p>:!visible.length?<p>No bookmarks match this filter.</p>:null}
-    {next && <p className={s.feature}>Next · <button className={s.link} onClick={()=>review(next.playerId!)}>
+    {next && <p className={s.feature}>Next · <button className={s.link} onClick={()=>c.select(next.playerId!)}>
       {next.context.displayName?.raw} · {next.context.club?.raw} · Row {next.recordNumber} · {reviews.get(next.playerId!)!.decision?'Check '+outstanding(reviews.get(next.playerId!)):'Review player'}
     </button></p>}
     {rows.length===1 && <p>Bookmark a second player to compare from Shortlist.</p>}
     {rows.length>=2 && filter!=='all' && <p>Compare any two bookmarks, including players outside this filter.</p>}
+    {rows.length>=2 && outside && <p>One or more selected players are outside Shortlist. Choose two bookmarks here or return to Explorer to compare the current selection.</p>}
+    {replacement && <ReplaceSlot slot={replacement.slot} current={label(chosen[replacement.slot]!)}
+      next={label(rows.find(r=>r.playerId===replacement.id)!)} finish={apply=>{
+        if(apply)choose(replacement.slot,replacement.id)
+        replace(undefined)
+      }}/>}
     {rows.length>=2 && <div className={s.grid}>
       {chosen.map((row,k)=><label key={k}>Player {k+1}<select value={row?.playerId??''} onChange={event=>{
         const value=event.target.value
-        if(value||row)choose(k,value||row!.playerId!)
+        if(value && row)replace({slot:k,id:value})
+        else if(value||row)choose(k,value||row!.playerId!)
       }}>
-        <option value="">Choose a bookmark</option>
+        <option value="">{row?'Clear player '+(k+1):'Choose a bookmark'}</option>
+        {row&&!reviews.has(row.playerId!)&&<option value={row.playerId!}>{label(row)} · Outside Shortlist</option>}
         {rows.filter(r=>r.playerId!==ids[1-k]).map(r=><option key={r.id} value={r.playerId!}>{r.context.displayName?.raw} · {r.context.club?.raw} · Row {r.recordNumber}</option>)}
       </select></label>)}
-      <button className={s.primary} id="shortlist-pair" disabled={!chosen.every(Boolean)} onClick={open}>Compare players</button>
+      <button className={s.primary} id="shortlist-pair" disabled={outside||!chosen.every(Boolean)} onClick={open}>Compare players</button>
     </div>}
     {!!visible.length && <div className={s.shortlist} tabIndex={0} role="region" aria-label="Bookmarked players">
       <table><thead><tr><th>Player</th><th>Expected goals per 90<br/>excluding penalties</th><th>Transfer value</th><th>My decision</th></tr></thead>
@@ -66,7 +89,7 @@ export function Shortlist({c}:{c:Controller}){
         const label=row.context.displayName?.raw+' · '+(row.context.club?.raw||'Unknown club')+' · Row '+row.recordNumber
         const value=item.stats.primary.value
         return <tr key={row.id}>
-          <td><button className={s.link} aria-label={label} id={'review-'+row.id} onClick={()=>review(id)}>{row.context.displayName?.raw}</button>
+          <td><button className={s.link} aria-label={label} id={'review-'+row.id} onClick={()=>c.select(id)}>{row.context.displayName?.raw}</button>
             <small>{row.context.club?.raw||'Unknown club'} · {String(row.performance.minutes?.value??'Unknown')} min · Row {row.recordNumber}</small></td>
           <td>{value===null?'—':rate(value*100)}</td>
           <td>{price(item,true)}</td>
@@ -117,9 +140,9 @@ export function QuoteComparison({c,left,right}:{c:Controller;left:string;right:s
   function difference(x:number,y:number,measure:string){
     return x===y?'Equal '+measure:(x<y?left:right)+' has the lower '+measure+' by '+euros(Math.abs(x-y))
   }
-  function limit(value:number|undefined,cap:number|null){
+  function limit(value:number|undefined,cap:number|null,unit='cap'){
     if(value===undefined||cap===null)return ''
-    return value<=cap?' · Within cap':' · '+euros(value-cap)+' over cap'
+    return value<=cap?' · Within '+unit:' · '+euros(value-cap)+' over '+unit
   }
   return <section className={s.panel} aria-label="Compare quotes">
     <h2>Quoted terms</h2>
@@ -127,8 +150,8 @@ export function QuoteComparison({c,left,right}:{c:Controller;left:string;right:s
       const id=k?pair.rightPlayerId!:pair.leftPlayerId!,label=k?right:left
       return <div key={id}><h3>{label}</h3>
         <p>Asking price · {v.price?quoteText(v.price):'Unknown'}{limit(v.fee,transferCap)}</p>
-        <p>Requested wage · {v.wage?quoteText(v.wage):'Unknown'}{limit(v.annual,annualWageCap)}</p>
-        <button id={'terms-'+id} className={s.link} onClick={()=>c.select(id)}>Record terms for {label}</button>
+        <p>Requested wage · {v.wage?quoteText(v.wage):'Unknown'}{v.wage?.amount.period==='week'?' · '+euros(v.annual!)+' per year':''}{limit(v.annual,annualWageCap,'annual cap')}</p>
+        <button id={'terms-'+id} className={s.link} onClick={()=>c.select(id,true)}>Record terms for {label}</button>
       </div>
     })}</div>
     {a.fee!==undefined&&a.annual!==undefined&&b.fee!==undefined&&b.annual!==undefined?
