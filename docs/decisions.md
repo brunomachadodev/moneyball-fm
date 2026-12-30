@@ -102,3 +102,7 @@ The manager authorized Discover and the private single-player rehearsal. The [M4
 ## 2026-12-29 | M5 implementation
 
 The manager authorized the [Explorer milestone](delivery/m5-evidence.md) and independent review. The local format retains its existing keys. A single occupied right slot is valid outside a comparison. Benchmark and budget are shared. Age, unknown wage visibility and overlap choices belong to Explorer independently of Discover.
+
+## 2026-12-29 | M6 implementation
+
+The manager authorized [M6 comparison](delivery/m6-evidence.md) and independent engineering review. Performance and Costs share an ordered market pair. One optional same-save observation has independent scope. The private First Team export supports context only. A compatible test incumbent is synthetic.

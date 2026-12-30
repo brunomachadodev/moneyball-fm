@@ -55,3 +55,11 @@ C leads by 0.07 on displayed rates. The closest endpoints are EUR 18.8m apart (2
 Budget edits follow Explorer's shared Apply and Cancel rules. With no cap omit the check. Record terms for [player] opens the named [recruitment review](recruitment.md). Compare quotes stays in Costs when compatible evidence exists for both players. Keep incomplete terms visible and preserve the imported ranges. Only compare complete, compatible quotes under ST01. No automatic contact with clubs or remote processing.
 
 Run the [comparison walkthrough](../validation/comparison-ux.md) before accepting the design.
+
+## M6 delivered behavior
+
+Choose Compare both from Discover or Compare players from the Explorer pair. Financials opens Costs. The other presets and Discover open Performance. Back follows the caller. A new pair requires confirmation if it would displace an existing selection in Discover. Membership changes only through the individual bookmark buttons.
+
+From slot one alone or from the comparison page choose Compare with my squad. Select one CSV row or enter a player manually, then confirm same-save provenance. Period and competition confirmation is separate. A standalone per-90 observation also requires explicit unit verification. The active market and the attachment must both have confirmed coverage with matching periods and competition lists before showing a candidate-minus-incumbent difference. The app compares trimmed, case-insensitive names and ignores competition order. Known season conflicts also block the difference. Review scope changes the market. Replace squad stats changes the incumbent after confirmation.
+
+Restore the market opponent to keep the attachment for later. Remove squad player asks for confirmation and discards the attached observation and its corrections. Removing the only opponent returns to the caller with one candidate. See [M6 evidence](../delivery/m6-evidence.md).
