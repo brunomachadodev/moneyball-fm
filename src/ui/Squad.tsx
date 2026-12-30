@@ -56,7 +56,7 @@ export function Squad({c,close}:{c:Controller;close:()=>void}){
   const club=sample?.context.club?.value
   const mismatch=p.project.ownClub && club && club!==p.project.ownClub
   const invalid=!csv && (Object.values(sample!.performance).some(v=>v.state==='invalid') ||
-    (preview?.stats.minutes && (values[3]||values[4]) && preview.stats.primary.value===null && preview.stats.primary.reason!=='Missing or unverified rate'))
+    (!!preview?.stats.minutes && (values[3]||values[4]) && preview.stats.primary.value===null && preview.stats.primary.reason!=='Missing or unverified rate'))
   const ready=source && !!sample?.context.displayName?.value && !invalid && !mismatch && save==='same' &&
     (!confirmed || (scope.period && competitions.length)) && (!units||scope.period)
   function attach(squad:Source){

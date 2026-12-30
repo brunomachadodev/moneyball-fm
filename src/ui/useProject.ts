@@ -22,6 +22,7 @@ export function useProject() {
   const [message,report]=useState('')
   const [saving,setSaving]=useState(false)
   const [reading,setReading]=useState(false)
+  const squadCaller=useRef('reuse-caller')
   const returnFocus=useRef<string|null>(null)
   const sequence=useRef(0)
   const p=session?.project
@@ -36,6 +37,7 @@ export function useProject() {
   },[dirty,draft,saving,preview])
 
   function replace(candidate:Candidate) {
+    squadCaller.current='reuse-caller'
     const files=new Files()
     files.destination=candidate.destination
     if(candidate.saved) files.confirmed=0
@@ -139,7 +141,7 @@ export function useProject() {
     finally {setSaving(false)}
   }
   const status=!session?'':dirty ? session.files.confirmed===undefined?'Unsaved':'Changes since save' : 'Saved to file'
-  return {returnFocus,p,session,market,invalidDraft,draft,setDraft,select,apply,undo,undoNote,navigate,bookmark,edit,
+  return {returnFocus,squadCaller,p,session,market,invalidDraft,draft,setDraft,select,apply,undo,undoNote,navigate,bookmark,edit,
     pending,setPending,inspection,setInspection,migrate,replace,read,openDirect,save,action,setAction,
     publish:(market:Market)=>offer({project:fromMarket(market),saved:false}),
     busy,saving,reading,status,message,report,resolve,preview,dirty,

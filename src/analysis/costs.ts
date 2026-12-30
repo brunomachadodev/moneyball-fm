@@ -55,3 +55,9 @@ export function costs(market: Market, row: Row, feeCap: number | null, wageCap: 
   return { price, fee:value?.state === 'unavailable' ? 'unavailable' as const : classify(price, feeCap),
     wage, pay:classify(wage.range, wageCap) }
 }
+
+export function currentAnnualPay(cell:{state:string;value:unknown}|undefined){
+  if(cell?.state!=='known'||!compatible(cell.value,'year')||cell.value.lowMinor!==cell.value.highMinor)return 'Unknown'
+  return new Intl.NumberFormat('en-IE',{style:'currency',currency:'EUR',minimumFractionDigits:0,
+    maximumFractionDigits:2}).format(cell.value.lowMinor/100)
+}

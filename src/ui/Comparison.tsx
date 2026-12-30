@@ -1,3 +1,4 @@
+import { currentAnnualPay } from '../analysis/costs'
 import { useState } from 'react'
 import { back, compare, incumbent, withSquad } from '../project/comparison'
 import { corrected } from '../project/model'
@@ -10,12 +11,12 @@ import s from './App.module.css'
 
 const metric=(n:number|null)=>rate(n===null?null:n*100)
 const money=(n:number)=>'€'+n/1e8+'m'
-function gap(a:Item,b:Item){
+function gap(a:Item,b:Item,left:string,right:string){
   if(!a.price||!b.price)return 'Two usable transfer ranges are needed to measure the gap.'
   const [low,high]=a.price.highMinor<b.price.lowMinor?[a,b]:[b,a]
   const x=high.price!.lowMinor,y=low.price!.highMinor
   if(x<=y)return 'The valuations overlap. There is no minimum price advantage.'
-  return name(high)+' is valued at least '+money(x-y)+' higher ('+money(x)+' − '+money(y)+'). Actual fees may differ.'
+  return (high===a?left:right)+' is valued at least '+money(x-y)+' higher ('+money(x)+' − '+money(y)+'). Actual fees may differ.'
 }
 const fee=(i:Item)=>({fit:'Range fits',overlap:'Check price',above:'Above cap',unavailable:'Unavailable',unknown:'Unknown',unrestricted:'No cap'})[i.fee]??'Unknown'
 const wage=(i:Item)=>i.wage.range?i.wage.basis+' · '+money(i.wage.range.lowMinor)+' – '+money(i.wage.range.highMinor):'Unknown'
@@ -25,8 +26,11 @@ export function SquadButton({c}:{c:Controller}){
   const p=c.p!,pair=p.workspace.comparison
   return <>
     {p.squad && (pair.opponent!=='squad'||p.workspace.navigation.view!=='comparison') &&
-      <button onClick={()=>c.edit(compare(p,pair.leftPlayerId!,pair.rightPlayerId,'squad'))}>Compare with {p.squad.rows[0]!.context.displayName?.raw}</button>}
-    <button id="squad-caller" onClick={()=>show(true)}>{p.squad?'Replace squad stats':'Compare with my squad'}</button>
+      <button id="reuse-caller" onClick={()=>{
+        c.squadCaller.current='reuse-caller'
+        c.edit(compare(p,pair.leftPlayerId!,pair.rightPlayerId,'squad'))
+      }}>Compare with {p.squad.rows[0]!.context.displayName?.raw}</button>}
+    <button id="squad-caller" onClick={()=>{if(p.workspace.navigation.view==='explorer')c.squadCaller.current='squad-caller';show(true)}}>{p.squad?'Replace squad stats':'Compare with my squad'}</button>
     {editing && <Squad c={c} close={()=>show(false)}/>}
   </>
 }
@@ -37,19 +41,25 @@ export function Comparison({c}:{c:Controller}){
   const find=(id:string|null)=>r.inspected.find(i=>i.row.playerId===id && i.row.resolution==='representative')!
   const a=find(pair.leftPlayerId),b=find(pair.rightPlayerId)
   const [active,inspect]=useState<Item>()
-  const [removing,ask]=useState(false)
+  const [removing,ask]=useState<string>()
   const source=pair.opponent==='squad'&&p.squad?corrected(p,p.squad):null
   const own=source?incumbent(source,market.scope):null
   const right=own??b
-  const title=own?String(own.row.context.displayName?.value):name(b)
+  const other=own?String(own.row.context.displayName?.value):name(b)
+  const same=name(a).normalize().toLowerCase()===other.normalize().toLowerCase()
+  function identity(label:string,item:typeof right,isSquad=false){
+    if(!same)return label
+    return label+' · '+(isSquad?'My squad':item.row.context.club?.raw||'Market')+' · Row '+item.row.recordNumber
+  }
+  const left=identity(name(a),a),title=identity(other,right,!!own)
   const x=a.stats.primary.value,y=right.stats.primary.value
   const issues=own?[...own.issues]:[]
-  if(x===null)issues.push(name(a)+' · '+a.stats.primary.reason)
+  if(x===null)issues.push(left+' · '+a.stats.primary.reason)
   if(!own && y===null)issues.push(title+' · '+right.stats.primary.reason)
   const delta=issues.length||x===null||y===null?null:x-y
   const costs=pair.tab==='costs'
   function leave(doc=p){
-    c.returnFocus.current=pair.origin==='explorer'?(pair.rightPlayerId?'pair-caller':'squad-caller'):'discover-caller'
+    c.returnFocus.current=pair.origin==='explorer'?(pair.rightPlayerId?'pair-caller':doc.squad?c.squadCaller.current:'squad-caller'):'discover-caller'
     c.edit(back(doc))
   }
   function restore(remove:boolean){
@@ -57,7 +67,7 @@ export function Comparison({c}:{c:Controller}){
     const updated=compare(doc,pair.leftPlayerId!,pair.rightPlayerId,'market')
     if(pair.rightPlayerId)c.edit(updated)
     else leave(updated)
-    ask(false)
+    ask(undefined)
   }
   function line(label:string,left:string,right:string){
     return <tr><th scope="row">{label}</th><td>{left}</td><td>{right}</td></tr>
@@ -73,12 +83,12 @@ export function Comparison({c}:{c:Controller}){
       <div className={s.toolbar}>
         {own && pair.rightPlayerId && <button onClick={()=>restore(false)}>Restore {name(b)}</button>}
         <SquadButton c={c}/>
-        {own && <button onClick={()=>ask(true)}>Remove squad player</button>}
+        {own && <button onClick={()=>ask(source!.id)}>Remove squad player</button>}
       </div>
     </div>
-    {removing && own && <div className={s.warning}>
+    {own && removing===source!.id && <div className={s.warning}>
       <p>Remove {title} and their attached evidence from this project?</p>
-      <div className={s.actions}><button onClick={()=>restore(true)}>Confirm removal</button><button onClick={()=>ask(false)}>Cancel</button></div>
+      <div className={s.actions}><button onClick={()=>restore(true)}>Confirm removal</button><button onClick={()=>ask(undefined)}>Cancel</button></div>
     </div>}
     <p>Market median {rate(r.median)} · {r.eligible} eligible of {market.rowCount} imported · {r.filters.minimumMinutes}+ minutes</p>
     {issues.length>0 && <div className={s.warning} role="status">
@@ -89,7 +99,7 @@ export function Comparison({c}:{c:Controller}){
     <div className={s.cards}>
       {[a,right].map((item,k)=>{
         const squad=k===1&&own
-        const label=k===0?name(a):title
+        const label=k===0?left:title
         const row=item.row
         return <article key={row.id} className={s.lead}>
           <div className={s.line}>
@@ -107,15 +117,15 @@ export function Comparison({c}:{c:Controller}){
     </div>
     {delta!==null && <p className={s.meta}>{own?
       'Candidate minus incumbent · '+(delta>0?'+':'')+(delta/100).toFixed(2):
-      delta===0?'Equal displayed rates':(delta>0?name(a):title)+' recorded '+(Math.abs(delta)/100).toFixed(2)+' more'} expected goals per 90 excluding penalties.</p>}
+      delta===0?'Equal displayed rates':(delta>0?left:title)+' recorded '+(Math.abs(delta)/100).toFixed(2)+' more'} expected goals per 90 excluding penalties.</p>}
     {[a,right].some(i=>i.stats.minutes>0&&i.stats.minutes<900) && <p className={s.warning}>Short sample · under 900 minutes. Treat rates as provisional.</p>}
-    {costs && !own && <p>{gap(a,b)}</p>}
+    {costs && !own && <p>{gap(a,b,left,title)}</p>}
     {costs && <p>Transfer values are estimates. Current pay does not establish incoming demands.</p>}
     <div className={s.comparison}><table aria-label={costs?'Costs':'Performance'}>
-      <thead><tr><th>Measure</th><th scope="col">{name(a)}</th><th scope="col">{title}</th></tr></thead>
+      <thead><tr><th>Measure</th><th scope="col">{left}</th><th scope="col">{title}</th></tr></thead>
       <tbody>{costs?<>
         {r.filters.transferCap!==null&&line('Transfer cap · '+money(r.filters.transferCap),fee(a),own?'—':fee(b))}
-        {line('Current annual pay',a.row.financials.currentWage?.raw||'Unknown',right.row.financials.currentWage?.raw||'Unknown')}
+        {line('Current annual pay',currentAnnualPay(a.row.financials.currentWage),currentAnnualPay(right.row.financials.currentWage))}
         {line('Incoming annual wage',wage(a),own?'—':wage(b))}
       </>:<>
         {line('Shots per 90',metric(a.stats.volume.value),metric(right.stats.volume.value))}
@@ -124,6 +134,9 @@ export function Comparison({c}:{c:Controller}){
         {line('Goals scored',String(a.row.performance.goals?.value??'—'),String(right.row.performance.goals?.value??'—'))}
       </>}</tbody>
     </table></div>
+    {costs && source && <details><summary>Squad pay evidence</summary>
+      <p>Original imported pay · {p.squad!.rows[0]!.financials.currentWage?.raw||'Unknown'}</p>
+    </details>}
     <p>— means unavailable or inapplicable.</p>
     {active && <Evidence c={c} item={active} results={r} close={()=>inspect(undefined)}/>}
   </section>

@@ -1,3 +1,4 @@
+import { currentAnnualPay } from '../analysis/costs'
 import type { Project } from '../project/schema'
 import { name, price, rate, type Results } from './Evidence'
 import s from './App.module.css'
@@ -78,7 +79,7 @@ export function ExplorerTable({rows,e,identity,hasWages,slots,sort,inspect,toggl
           return <td key={k}>{field.display?.(i)??field.value(i,e)??'—'}</td>
         })}
         <td>{i.reason??(i.short?'Short sample':i.fee==='fit'?'Range fits':i.fee==='overlap'?'Check price':'Lead')}
-          {e.preset==='financials' && <small>Current pay · {i.row.financials.currentWage?.raw||'Unknown'}</small>}
+          {e.preset==='financials' && <small>Current annual pay · {currentAnnualPay(i.row.financials.currentWage)}</small>}
         </td>
       </tr>
     })}</tbody></table>
