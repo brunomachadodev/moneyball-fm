@@ -1,3 +1,4 @@
+import { commitReview, problemWith, type Draft, type Review } from '../project/recruitment'
 import { useState, useEffect, useRef, useMemo } from 'react'
 import { Files, job, type Action } from '../device/files'
 import { resolveGroup, type Market } from '../import/market'
@@ -5,10 +6,8 @@ import { applyNote, filters, fromMarket, terms, toMarket, workspace } from '../p
 import type { Project } from '../project/schema'
 import type { Filters } from '../analysis/discover'
 
-type Session = { project:Project; revision:number; files:Files; key:string }
-type Review = Project['reviews'][number]
-type Draft = { playerId:string; text:string; decision:Review['decision'] }
-type Candidate = { project:Project; saved:boolean; destination?:Files['destination'] }
+type Session = { project:Project; opened?:string; revision:number; files:Files; key:string }
+type Candidate = { project:Project; opened?:string; saved:boolean; destination?:Files['destination'] }
 type Undo = { playerId:string; previous?:Review }
 
 export function useProject() {
@@ -41,7 +40,7 @@ export function useProject() {
     const files=new Files()
     files.destination=candidate.destination
     if(candidate.saved) files.confirmed=0
-    setSession({project:candidate.project,revision:0,files,key:crypto.randomUUID()})
+    setSession({project:candidate.project,opened:candidate.opened,revision:0,files,key:crypto.randomUUID()})
     setDraft(undefined);setUndo(undefined);setPreview(false);setPending(undefined);setAction(undefined)
     report(candidate.saved?'Project verified and reopened.':'')
   }
@@ -65,7 +64,7 @@ export function useProject() {
       const result=await job({file})
       if(token!==sequence.current) return
       if(verify) report(session?.files.verify(result) ?? 'Valid project file.')
-      else offer({project:result.project,saved:true,destination:handle?{handle,fingerprint:result.fingerprint}:undefined})
+      else offer({project:result.project,opened:file.name,saved:true,destination:handle?{handle,fingerprint:result.fingerprint}:undefined})
     } catch(error) { if(token===sequence.current) report(problem(error)) }
     finally { if(token===sequence.current) setReading(false) }
   }
@@ -90,8 +89,10 @@ export function useProject() {
     const current=p.workspace.navigation
     const returning=current.returnView==='explorer' && current.view==='shortlist' && view==='explorer'
     const explorer={...p.workspace.explorer,entryScope:id || returning || view==='comparison'?p.workspace.explorer.entryScope:entry}
+    const fromList=current.view==='shortlist'&&!current.reviewPlayerId
+    const anchor=(fromList||current.view==='comparison'&&p.workspace.comparison.origin==='shortlist')&&id?p.market.rows.find(r=>r.playerId===id&&r.resolution==='representative')?.id:null
     const navigation:Project['workspace']['navigation']={...current,view,reviewPlayerId:id,inspectedPlayerId:id,
-      rowAnchorId:entry?null:current.rowAnchorId,
+      rowAnchorId:entry?null:anchor??current.rowAnchorId,
       returnView:id && current.view!=='shortlist'?current.view:view==='comparison'?p.workspace.comparison.origin:view==='explorer'?'discover':null}
     edit({...p,workspace:{...p.workspace,explorer,navigation}})
   }
@@ -106,19 +107,20 @@ export function useProject() {
     if(!p || !undo || draft) return
     const reviews=p.reviews.flatMap(r=>{
       if(r.playerId!==undo.playerId) return [r]
-      if(!undo.previous && !r.shortlisted && !r.activeAskingPriceId && !r.activeWageRequestId) return []
-      return [{...r,note:undo.previous?.note??'',decision:undo.previous?.decision??null}]
+      if(!undo.previous && !r.shortlisted && !p.quotes.some(q=>q.playerId===r.playerId)) return []
+      return [{...r,note:undo.previous?.note??'',decision:undo.previous?.decision??null,
+        activeAskingPriceId:undo.previous?.activeAskingPriceId??null,activeWageRequestId:undo.previous?.activeWageRequestId??null}]
     })
     edit({...p,reviews})
     setUndo(undefined)
   }
-  const invalidDraft=!!draft && /[\uD800-\uDFFF]/u.test(draft.text)
+  const draftError=draft && problemWith(draft)
+  const invalidDraft=!!draftError
   function apply() {
     if(!p||!draft||invalidDraft) return
     setUndo({playerId:draft.playerId,previous:p.reviews.find(r=>r.playerId===draft.playerId)})
     setDraft(undefined)
-    const next=applyNote(p,draft.playerId,draft.text)
-    const updated=edit({...next,reviews:next.reviews.map(r=>r.playerId===draft.playerId?{...r,decision:draft.decision}:r)})
+    const updated=edit(commitReview(p,draft))
     report('Review applied. Save project to keep your changes.')
     return updated
   }
@@ -141,7 +143,7 @@ export function useProject() {
     finally {setSaving(false)}
   }
   const status=!session?'':dirty ? session.files.confirmed===undefined?'Unsaved':'Changes since save' : 'Saved to file'
-  return {returnFocus,squadCaller,p,session,market,invalidDraft,draft,setDraft,select,apply,undo,undoNote,navigate,bookmark,edit,
+  return {returnFocus,squadCaller,p,session,market,invalidDraft,draftError,draft,setDraft,select,apply,undo,undoNote,navigate,bookmark,edit,
     pending,setPending,inspection,setInspection,migrate,replace,read,openDirect,save,action,setAction,
     publish:(market:Market)=>offer({project:fromMarket(market),saved:false}),
     busy,saving,reading,status,message,report,resolve,preview,dirty,

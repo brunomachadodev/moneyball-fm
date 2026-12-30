@@ -1,3 +1,4 @@
+import { QuoteComparison } from './Recruitment'
 import { currentAnnualPay } from '../analysis/costs'
 import { useState } from 'react'
 import { back, compare, incumbent, withSquad } from '../project/comparison'
@@ -59,7 +60,7 @@ export function Comparison({c}:{c:Controller}){
   const delta=issues.length||x===null||y===null?null:x-y
   const costs=pair.tab==='costs'
   function leave(doc=p){
-    c.returnFocus.current=pair.origin==='explorer'?(pair.rightPlayerId?'pair-caller':doc.squad?c.squadCaller.current:'squad-caller'):'discover-caller'
+    c.returnFocus.current=pair.origin==='shortlist'?(w.navigation.rowAnchorId?'review-'+w.navigation.rowAnchorId:'shortlist-pair'):pair.origin==='explorer'?(pair.rightPlayerId?'pair-caller':doc.squad?c.squadCaller.current:'squad-caller'):'discover-caller'
     c.edit(back(doc))
   }
   function restore(remove:boolean){
@@ -138,6 +139,7 @@ export function Comparison({c}:{c:Controller}){
       <p>Original imported pay · {p.squad!.rows[0]!.financials.currentWage?.raw||'Unknown'}</p>
     </details>}
     <p>— means unavailable or inapplicable.</p>
+    {costs && !own && <QuoteComparison c={c} left={left} right={title}/>}
     {active && <Evidence c={c} item={active} results={r} close={()=>inspect(undefined)}/>}
   </section>
 }

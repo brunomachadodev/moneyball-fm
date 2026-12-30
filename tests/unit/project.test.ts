@@ -1,3 +1,4 @@
+import { commitReview, problemWith, blank, activeTerms } from '../../src/project/recruitment'
 import { test, expect } from 'vitest'
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
@@ -123,4 +124,24 @@ test('clearing the first market slot exits a squad overlay without losing the at
   const saved=await round(original)
   expect(saved.workspace.comparison).toEqual({...pair,leftPlayerId:null,opponent:'market'})
   expect(saved.squad).toEqual(p.squad)
+})
+
+
+test('partial quotes retain active references, exact cents and superseded observations',async()=>{
+  const p=await example()
+  const playerId=p.players[1]!.id
+  const draft={playerId,text:'',decision:null}
+  const askingPrice={...blank,date:'2027-01-02',source:'Club',amount:'0'}
+  const first=commitReview(p,{...draft,askingPrice})
+  const wageRequest={...askingPrice,source:'Agent',period:'week' as const,amount:'123.45'}
+  const second=await round(commitReview(first,{...draft,wageRequest}))
+  expect(activeTerms(second,playerId)).toMatchObject({fee:0,annual:641940})
+  const third=await round(commitReview(second,{...draft,askingPrice:{...blank,clear:true}}))
+  expect(activeTerms(third,playerId).fee).toBeUndefined()
+  expect(activeTerms(third,playerId).annual).toBe(641940)
+  expect(third.quotes).toEqual(second.quotes)
+  expect(third.reviews[0]).toEqual(p.reviews[0])
+  for(const change of [{date:''},{date:'2027-02-29'},{amount:'1e6'},{amount:'1.234'},{source:' '},{amount:'-1'},{amount:'90071992547409.91'}]){
+    expect(problemWith({...draft,wageRequest:{...wageRequest,...change}})).toBeTruthy()
+  }
 })

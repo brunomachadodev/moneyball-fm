@@ -32,12 +32,17 @@ export function App() {
     if(c.returnFocus.current && !stage){
       const target=document.getElementById(c.returnFocus.current)
       c.returnFocus.current=null
-      if(target){target.focus();return}
+      if(target && !target.matches(':disabled')){target.focus();return}
+      if(nav?.view==='shortlist'&&!nav.reviewPlayerId){
+        document.getElementById('filter-'+nav.shortlistFilter)?.focus()
+        c.report('The player left this filter. Returned to the shortlist filter.')
+        return
+      }
     }
     if (exploring && !stage && nav?.rowAnchorId) return
     if (stage || active) { main.current?.focus({preventScroll:true}); window.scrollTo(0,0) }
     else if (market.current?.dataset.used) choose.current?.focus()
-  }, [stage, c.session?.key, reviewing, exploring, comparing])
+  }, [stage, c.session?.key, reviewing, exploring, comparing, nav?.reviewPlayerId])
 
   return <>
     <header className={styles.header}>

@@ -1,3 +1,5 @@
+import { Shortlist, TermsEditor } from './Recruitment'
+import { outstanding } from '../project/recruitment'
 import { useEffect, useRef } from 'react'
 import type { Controller } from './useProject'
 import s from './App.module.css'
@@ -31,39 +33,36 @@ export function ReviewPage({c}:{c:Controller}) {
   const rows=c.market!.rows.filter(r=>r.resolution==='representative')
   const row=rows.find(r=>r.playerId===selected)
   const note=p.reviews.find(r=>r.playerId===selected)?.note ?? ''
-  const name=String(row?.context.displayName?.raw ?? '')
+  const raw=String(row?.context.displayName?.raw ?? '')
+  const name=row&&rows.some(r=>r.id!==row.id&&r.context.displayName?.raw===raw)?raw+' · '+row.context.club?.raw+' · Row '+row.recordNumber:raw
   const draft=c.draft
   const review=p.reviews.find(r=>r.playerId===selected)
   const decision=draft ? draft.decision : review?.decision??null
+  const base=draft??{playerId:selected!,text:note,decision}
   const update=(text:string,choice:typeof decision)=>{
-    if(selected) c.setDraft({playerId:selected,text,decision:choice})
+    if(selected)c.setDraft({...base,text,decision:choice})
   }
-  const list=p.workspace.navigation.view==='shortlist' && !selected
+  if(p.workspace.navigation.view==='shortlist' && !selected)return <Shortlist c={c}/>
+  function back(){
+    if(target==='shortlist')c.returnFocus.current='review-'+row!.id
+    if(target==='comparison')c.returnFocus.current='terms-'+selected
+    c.navigate(target)
+  }
   return <>
-    {list && <>
-      <h1>Shortlist</h1>
-      {!p.reviews.some(r=>r.shortlisted) && <p>No bookmarks yet. Open a player in Discover to add one.</p>}
-      <div className={s.actions}>
-        <button onClick={()=>c.navigate('discover')}>Go to Discover</button>
-        {rows.map(r=>{
-          const saved=p.reviews.find(v=>v.playerId===r.playerId)
-          return saved?.shortlisted && <button key={r.id} onClick={()=>c.select(r.playerId!)}>
-            {r.context.displayName?.raw} · {saved.decision ?? 'To review'}
-          </button>
-        })}
-      </div>
-    </>}
     {row && selected && <>
-      <button className={s.link} disabled={!!draft} onClick={()=>c.navigate(target)}>
+      <button className={s.link} disabled={!!draft} onClick={back}>
         ← Back to {target[0]!.toUpperCase()+target.slice(1)}
       </button>
       <h1>{name}</h1>
+      {c.session?.opened && <p>Opened from {c.session.opened}</p>}
       <p>{row.context.club?.raw} · {String(row.performance.minutes?.value ?? 'Unknown')} minutes · {String(row.performance.nonPenaltyExpectedGoals?.value ?? 'Unknown')} expected goals excluding penalties</p>
       {p.corrections.filter(v=>v.sourceId===p.market.id && v.rowId===row.id).map(v=>
         <p key={v.id}>Corrected {p.market.columns.find(col=>col.field===v.field)?.label} · {v.reason} · {v.source} · {v.recordedAt}</p>)}
       <button className={s.link} disabled={!!draft} onClick={()=>c.bookmark(selected)}>{review?.shortlisted?'Remove bookmark':'Add bookmark'}</button>
     </>}
-    <section className={s.panel} aria-label="Player review">
+    <section key={selected} className={s.panel} aria-label="Player review">
+      <div className={selected?s.reviewGrid:undefined}>
+      <div>
       {selected && <h2>My notes</h2>}
       <label>Inspect player<select disabled={!!draft||c.preview} value={selected??''} onChange={e=>c.select(e.target.value)}>
         <option value="">Choose a player</option>
@@ -74,15 +73,19 @@ export function ReviewPage({c}:{c:Controller}) {
           <option value="">To review</option><option value="scout">Scout</option><option value="watch">Watch</option><option value="pass">Pass</option>
         </select></label>
         <label>Note for {name}<textarea rows={3} value={draft?.text ?? note} onChange={e=>update(e.target.value,decision)}/></label>
-        {c.invalidDraft && <p role="alert">Remove invalid Unicode before applying.</p>}
+        {outstanding(review) && <p className={s.feature}>Still unverified · {outstanding(review)}</p>}
+      </>}
+      </div>
+      {row && selected && <div><TermsEditor c={c} id={selected} label={name} base={base}/></div>}
+      </div>
+      {row && selected && <>
+        {c.draftError && <p role="alert">{c.draftError}</p>}
         {draft && <p>Apply or discard this draft before switching players.</p>}
         <div className={s.actions}>
           {draft && <><button disabled={c.invalidDraft} onClick={c.apply}>Apply review</button><button onClick={()=>c.setDraft(undefined)}>Discard draft</button></>}
           {!draft && c.undo?.playerId===selected && <button onClick={c.undoNote}>Undo review</button>}
         </div>
         <p>Decisions stay in this project. Nothing is sent to Football Manager.</p>
-        {(!review?.activeAskingPriceId || !review.activeWageRequestId) && <p>Still unverified · {[
-          !review?.activeAskingPriceId && 'asking price',!review?.activeWageRequestId && 'requested wage'].filter(Boolean).join(' and ')}</p>}
       </>}
     </section>
   </>
