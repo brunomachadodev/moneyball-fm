@@ -22,7 +22,7 @@ function checkFraming(text: string) {
       if (linebreak && ending !== linebreak) throw Error('Mixed line endings at record ' + record + '. Export the CSV again.')
       linebreak = ending
       if (ending.length === 2) i++
-      if (++record > 25000 && i < text.length - 1) throw Error('Preview limit is 25,000 rows. Narrow your search.')
+      if (++record > 10000 && i < text.length - 1) throw Error('Preview limit is 10,000 rows. Narrow your search.')
       column = 1
     }
   }

@@ -32,6 +32,7 @@ export function monitorShell(report: (status: Availability) => void) {
   workers.addEventListener('controllerchange', verify)
   window.addEventListener('pageshow', verify)
   window.addEventListener('focus', verify)
+  window.addEventListener('online', verify)
   window.addEventListener('offline', verify)
   verify()
   workers.register('/sw.js').catch(() => {
@@ -44,6 +45,7 @@ export function monitorShell(report: (status: Availability) => void) {
     workers.removeEventListener('controllerchange', verify)
     window.removeEventListener('pageshow', verify)
     window.removeEventListener('focus', verify)
+    window.removeEventListener('online', verify)
     window.removeEventListener('offline', verify)
   }
 }

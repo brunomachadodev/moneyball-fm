@@ -78,6 +78,9 @@ export function App() {
       <input hidden type="file" accept=".json" ref={project} onChange={e => {
         c.read(e.target.files?.[0]); e.target.value = ''
       }}/>
+      {availability==='Offline access unavailable' && import.meta.env.PROD && <p className={styles.warning}>
+        Save any changes to a file before closing. Reconnect and reopen this site to restore offline access.
+      </p>}
       <p role="status">{c.reading?'Validating project…':c.saving?'Writing project…':c.message}</p>
       {(c.pending || c.action || c.inspection) && <Prompt key={c.action??(c.inspection?'inspect':'open')} c={c}/>}
       {initial ? <>

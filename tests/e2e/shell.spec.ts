@@ -7,9 +7,12 @@ import AxeBuilder from '@axe-core/playwright'
 async function host() {
   const files = new Map(['index.html', 'sw.js', ...readdirSync('dist/assets').map(f => 'assets/' + f)]
     .map(f => ['/' + f, readFileSync('dist/' + f)] as const))
-  const server = createServer(({ url }, response) => {
+  const original=files.get('/sw.js')!
+  const unexpected:string[]=[]
+  const server = createServer(({ url,method,headers }, response) => {
+    if(method!=='GET'||headers['content-length']||headers['transfer-encoding']||!url||url!=='/'&&!files.has(url))unexpected.push(String(url))
     const path = url === '/' ? '/index.html' : url ?? ''
-    const file = files.get(path)
+    const file = path==='/assets/broken.css'?files.get('/index.html'):files.get(path)
     const type = file === files.get('/index.html') ? 'text/html' : path.endsWith('.js') ? 'text/javascript' : path.endsWith('.css') ? 'text/css' : 'text/html'
     response.writeHead(file ? 200 : 404, { 'Content-Type': type, 'Cache-Control': 'no-store' })
     response.end(file)
@@ -18,6 +21,16 @@ async function host() {
   const address = server.address()
   if (!address || typeof address === 'string') throw new Error('Missing port')
   return {
+    unexpected,paths:new Set(['/',...files.keys()]),
+    update(fail:boolean){
+      if(fail){
+        files.set('/sw.js',Buffer.from(original.toString().replace(/assets\/[^"'\s]+\.css/,'assets/broken.css')))
+        return
+      }
+      const extra=
+        "self.addEventListener('message', e=>{if(e.data==='revision')e.ports[0].postMessage(2)})"
+      files.set('/sw.js',Buffer.concat([original,Buffer.from('\n;'+extra)]))
+    },
     replaceCssWithHtml() {
       for (const path of files.keys()) {
         if (path.endsWith('.css')) files.set(path, files.get('/index.html')!)
@@ -114,12 +127,18 @@ test('losing the cached stylesheet invalidates readiness', async ({ page, contex
   })).toBe(true)
   await context.setOffline(true)
   await expect(page.getByText('Offline access unavailable')).toBeVisible()
+  await context.setOffline(false)
+  await expect(page.getByText('Ready offline')).toBeVisible()
+  await context.setOffline(true)
+  await page.reload()
+  await expect(page.getByText('Ready offline')).toBeVisible()
 })
 
 test('HTML fallback for a missing stylesheet cannot qualify the shell', async ({ page }) => {
   site.replaceCssWithHtml()
   await page.goto(site.url)
-  await expect(page.getByText('Offline access unavailable')).toBeVisible()
+  await expect(page.getByText('Offline access unavailable')).toBeVisible({timeout:12000})
+  expect(await page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(false)
 })
 
 test('superseded worker completion cannot overwrite the newer error', async ({ page }) => {
@@ -1094,4 +1113,240 @@ test('comparison evidence restores the initiating action on either tab and label
   await click(page,'← Back to Comparison')
   await expect(evidence).toBeFocused()
   await expect(page.getByText(/€2,600,000 per year · €600,000 over annual cap/)).toBeVisible()
+})
+
+test('failed worker install keeps the active release and a successful update waits for the draft tab',async({context,page})=>{
+  await investigation(page)
+  await expect(page.getByText('Ready offline')).toBeVisible()
+  await notes(page).fill('Pending across update')
+  const other=await context.newPage()
+  await other.goto(site.url)
+  const install=()=>other.evaluate(async()=>{
+    const reg=await navigator.serviceWorker.ready
+    const result=new Promise<string>(resolve=>reg.addEventListener('updatefound',()=>{
+      const worker=reg.installing!
+      worker.addEventListener('statechange',()=>{
+        if(['installed','redundant'].includes(worker.state))resolve(worker.state)
+      })
+    },{once:true}))
+    await reg.update()
+    return result
+  })
+  site.update(true)
+  expect(await install()).toBe('redundant')
+  await context.setOffline(true)
+  await other.reload()
+  await expect(other.getByText('Ready offline')).toBeVisible()
+  await context.setOffline(false)
+  site.update(false)
+  expect(await install()).toBe('installed')
+  await other.close()
+  expect(await page.evaluate(async()=>!!(await navigator.serviceWorker.ready).waiting)).toBe(true)
+  await expect(notes(page)).toHaveValue('Pending across update')
+  await click(page,'Apply review')
+  const download=page.waitForEvent('download')
+  await click(page,'Download')
+  await page.locator('input[accept=".moneyball.json"]').setInputFiles((await (await download).path())!)
+  await expect(page.getByText('Downloaded copy verified.')).toBeVisible()
+  await page.close()
+  const next=await context.newPage()
+  await next.goto(site.url)
+  await expect(next.getByText('Ready offline')).toBeVisible()
+  expect(await next.evaluate(async()=>{
+    const channel=new MessageChannel()
+    const version=new Promise<number>(resolve=>{
+      channel.port1.onmessage=e=>resolve(e.data)
+      setTimeout(()=>resolve(0),2000)
+    })
+    navigator.serviceWorker.controller!.postMessage('revision',[channel.port2])
+    return version
+  })).toBe(2)
+})
+
+test('oversized attempts and cancellation preserve the current review',async({page})=>{
+  await investigation(page)
+  async function oversized(type:'csv'|'json',mb:number){
+    await page.locator('input[accept=".'+type+'"]').evaluate((el,{mb,type})=>{
+      const dt=new DataTransfer()
+      dt.items.add(new File([new Uint8Array(mb*1024*1024+1)],'large.'+type))
+      ;(el as HTMLInputElement).files=dt.files
+      el.dispatchEvent(new Event('change',{bubbles:true}))
+    },{mb,type})
+  }
+  await oversized('csv',16)
+  await expect(page.getByRole('alert')).toContainText('16 MiB')
+  await click(page,'Cancel')
+  await oversized('json',64)
+  await expect(page.getByText(/64 MiB/)).toBeVisible()
+  await page.locator('input[accept=".csv"]').setInputFiles({name:'large.csv',mimeType:'text/csv',
+    buffer:Buffer.from('Player,Club,Position,Division,Minutes,NP-xG\n'+'A,B,ST (C),League,900,5\n'.repeat(10001))})
+  await expect(page.getByRole('alert')).toContainText('10,000 rows')
+  await click(page,'Cancel')
+  await oversized('csv',16)
+  await click(page,'Cancel')
+  await expect(notes(page)).toHaveValue('An applied note')
+})
+
+for(const serviceWorkers of ['block','allow'] as const){
+  test('local data audit with service workers '+serviceWorkers,async({browser},info)=>{
+    const context=await browser.newContext({serviceWorkers})
+    const unexpected:string[]=[]
+    context.on('request',req=>{
+      const url=new URL(req.url())
+      if(url.origin!==new URL(site.url).origin||!site.paths.has(url.pathname)||url.search||url.hash||
+        req.method()!=='GET'||req.postDataBuffer())unexpected.push(req.url())
+    })
+    const page=await context.newPage()
+    const sentinel='M8-private-note-729'
+    await compareMarket(page)
+    await click(page,'Compare both')
+    await click(page,'Compare with my squad')
+    await click(page,'Import squad stats')
+    await page.getByLabel('Squad CSV').setInputFiles('tests/fixtures/incomplete-squad.csv')
+    await expect(page.getByLabel(/Squad player · 1/)).toBeVisible()
+    await click(page,'Cancel')
+    await click(page,'Costs')
+    await click(page,'Record terms for South')
+    await notes(page).fill(sentinel)
+    await priceDraft(page,'26262999')
+    await click(page,'Apply review')
+    await restartComparison(page,info.outputPath('audit.json'))
+    await expect(notes(page)).toHaveValue(sentinel)
+    const state=await page.evaluate(async()=>{
+      const urls:string[]=[]
+      for(const name of await caches.keys()){
+        const cache=await caches.open(name)
+        for(const req of await cache.keys()){
+          const url=new URL(req.url)
+          const bytes=await (await cache.match(req))!.arrayBuffer()
+          const hash=await crypto.subtle.digest('SHA-256',bytes)
+          urls.push(url.pathname+' '+Array.from(new Uint8Array(hash),v=>v.toString(16).padStart(2,'0')).join(''))
+        }
+      }
+      const storage=await navigator.storage.getDirectory()
+      const entries:string[]=[]
+      for await(const key of (storage as unknown as {keys():AsyncIterable<string>}).keys())entries.push(key)
+      return {urls,entries,db:await indexedDB.databases(),local:localStorage.length,session:sessionStorage.length,cookies:document.cookie}
+    })
+    const {createHash}=await import('node:crypto')
+    const assets=[...site.paths].filter(k=>k!=='/'&&k!=='/sw.js')
+    expect(state.urls.sort()).toEqual(serviceWorkers==='block'?[]:assets.map(k=>k+' '+createHash('sha256').update(readFileSync('dist'+k)).digest('hex')).sort())
+    expect({...state,urls:[]}).toEqual({urls:[],entries:[],db:[],local:0,session:0,cookies:''})
+    expect(await context.cookies()).toEqual([])
+    await context.close()
+    expect(unexpected).toEqual([])
+    expect(site.unexpected).toEqual([])
+  })
+}
+
+test('cold offline investigation transfers between separately provisioned profiles',async({},info)=>{
+  const profiles=['first','second'].map(name=>info.outputPath(name))
+  const file=info.outputPath('transfer.json')
+  for(const profile of profiles){
+    const ctx=await chromium.launchPersistentContext(profile)
+    try{
+      const page=ctx.pages()[0]!
+      await page.goto(site.url)
+      await expect(page.getByText('Ready offline')).toBeVisible()
+    }finally{await ctx.close()}
+  }
+  await site.stop()
+  for(const [i,profile] of profiles.entries()){
+    const ctx=await chromium.launchPersistentContext(profile,{offline:true})
+    try{
+      const page=ctx.pages()[0]!
+      if(i===0){
+        await compareMarket(page)
+        await click(page,'Explore 2 players →')
+        await click(page,'Select North')
+        await click(page,'Select South')
+        await click(page,'Compare players')
+        await click(page,'Compare with my squad')
+        await click(page,'Import squad stats')
+        await page.getByLabel('Squad CSV').setInputFiles('tests/fixtures/incomplete-squad.csv')
+        await expect(page.getByLabel(/Squad player · 1/)).toBeVisible()
+        await click(page,'Cancel')
+        await click(page,'Bookmark South')
+        await click(page,'Costs')
+        await click(page,'Record terms for South')
+        await notes(page).fill('Follow up')
+        await click(page,'Apply review')
+        await restartComparison(page,file)
+      }else{
+        await page.goto(site.url)
+        await page.locator('input[accept=".json"]').setInputFiles(file)
+      }
+      await expect(notes(page)).toHaveValue('Follow up')
+      await click(page,'Shortlist (1)')
+      await expect(page.getByText('Ready offline')).toBeVisible()
+    }finally{await ctx.close()}
+  }
+})
+
+test('reprovision after origin eviction and reopen the external copy offline',async({page,context},info)=>{
+  await investigation(page)
+  const path=info.outputPath('retained.json')
+  await restartComparison(page,path)
+  const session=await context.newCDPSession(page)
+  await page.goto('about:blank')
+  await session.send('Storage.clearDataForOrigin',{origin:new URL(site.url).origin,storageTypes:'cache_storage,service_workers'})
+  await page.goto(site.url)
+  await expect(page.getByText('Ready offline')).toBeVisible()
+  await site.stop()
+  await context.setOffline(true)
+  await page.reload()
+  await page.locator('input[accept=".json"]').setInputFiles(path)
+  await expect(notes(page)).toHaveValue('An applied note')
+})
+
+test('keyboard changes the second decision alone at half desktop width',async({page})=>{
+  await page.setViewportSize({width:640,height:450})
+  await compareMarket(page)
+  async function audit(){
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(640)
+    expect((await new AxeBuilder({page}).analyze()).violations.map(v=>[v.id,v.nodes[0]?.target])).toEqual([])
+  }
+  async function press(name:string,key='Enter'){
+    const target=name==='Decision for South'?page.getByLabel(name):page.getByRole('button',{name,exact:true})
+    await expect(target).toBeVisible()
+    for(let i=0;i<80;i++){
+      if(await target.evaluate(el=>document.activeElement===el)){
+        await expect(target).toHaveCSS('outline-style','solid')
+        await page.keyboard.press(key)
+        return
+      }
+      await page.keyboard.press('Tab')
+    }
+    throw Error('Unreachable '+name)
+  }
+  await audit()
+  await press('Filters')
+  await audit()
+  await press('Cancel preview')
+  await press('Explore 2 players →')
+  await audit()
+  await press('Select North')
+  await press('Select South')
+  await press('Compare players')
+  await audit()
+  await press('Bookmark South')
+  await press('Costs')
+  await audit()
+  await press('Record terms for South')
+  await press('Decision for South','ArrowDown')
+  await audit()
+  await press('Download')
+  await audit()
+  await press('Cancel')
+  await press('Apply review')
+  await expect(page.getByLabel('Decision for South')).not.toHaveValue('')
+  await press('← Back to Comparison')
+  await expect(page.getByRole('button',{name:'Record terms for South'})).toBeFocused()
+  await press('Record terms for North')
+  await expect(page.getByLabel('Decision for North')).toHaveValue('')
+  await press('Shortlist (1)')
+  await audit()
+  await page.locator('input[accept=".csv"]').setInputFiles('tests/fixtures/duplicate-heading.csv')
+  await expect(page.getByRole('alert')).toBeVisible()
+  await audit()
 })
