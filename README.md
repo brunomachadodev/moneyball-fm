@@ -2,7 +2,7 @@
 
 A personal recruitment companion for Football Manager 27. Discover players whose performances merit a closer look at their price. Optionally compare them with someone already in your squad.
 
-**M7 preview** — Import an English Player Search CSV, confirm your club setting and use Discover to inspect a striker. Choose Review to apply a note or decision. Save and reopen offline without the CSV. Use Explorer to filter the market, inspect financials and select two players. Compare their performance and costs, or attach one same-save player manually or from a squad CSV. Filter Shortlist by decision and record dated asking prices and wage requests in Costs. See [recruitment evidence](docs/delivery/m7-evidence.md).
+**M8 preview · [release on hold](docs/delivery/release.md)** — Import an English Player Search CSV, confirm your club setting and use Discover to inspect a striker. Choose Review to apply a note or decision. Save and reopen offline without the CSV. Use Explorer to filter the market, inspect financials and select two players. Compare their performance and costs, or attach one same-save player manually or from a squad CSV. Filter Shortlist by decision and record dated asking prices and wage requests in Costs. See [recruitment evidence](docs/delivery/m7-evidence.md).
 
 - [Product definition](docs/product/definition.md) covers the manager's goals and proposed first release.
 - [Spec library](docs/README.md) maps decisions, workflows, data, analysis and tests.
@@ -24,6 +24,10 @@ npm run preview -- --host 127.0.0.1 --port 4173 --strictPort
 The browser setup may need system package privileges. Open http://127.0.0.1:4173/ in a regular browser profile. Wait for **Ready offline**, then close the tabs, stop the preview and reopen the exact URL in the same profile. Clearing site data requires provisioning again. Use a dedicated origin for this app. Development mode (`npm run dev`) skips offline provisioning.
 
 `npm run check` type-checks and builds before running Vitest and Playwright against the build. Rebuild before running either suite individually. Keep private files outside the checkout. See [M0 evidence and fixture rules](docs/delivery/m0-evidence.md).
+
+## Tested limits
+
+CSV preview accepts up to 10,000 rows, 256 columns and 16 MiB. Saved projects have a separate 64 MiB limit. Save and verify an early copy for large markets. See [measured workloads and pending checks](docs/delivery/m8-evidence.md).
 
 ## Keep an investigation
 

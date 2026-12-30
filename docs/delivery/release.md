@@ -1,6 +1,6 @@
 # Release record | Striker MVP
 
-**Current decision — hold.** The [M0 shell](m0-evidence.md), [M1 import](m1-evidence.md), [M2 analysis](m2-evidence.md), [M3 projects](m3-evidence.md), [M4 Discover](m4-evidence.md), [M5 Explorer](m5-evidence.md), [M6 comparison](m6-evidence.md) and [M7 recruitment](m7-evidence.md) passed milestone checks. Release qualification remains pending. The [backlog](backlog.md) defines where to correct failures. [MVP acceptance](../validation/mvp-acceptance.md) owns expected behavior and [engineering QA](../validation/engineering-qa.md) owns the test method. The source audit is a reference for expected values.
+**Current decision — hold.** The [M0 shell](m0-evidence.md), [M1 import](m1-evidence.md), [M2 analysis](m2-evidence.md), [M3 projects](m3-evidence.md), [M4 Discover](m4-evidence.md), [M5 Explorer](m5-evidence.md), [M6 comparison](m6-evidence.md) and [M7 recruitment](m7-evidence.md) passed milestone checks. The [2026-12-30 qualification record](m8-evidence.md) covers candidate 6cc5963. M8.1 and M8.2 have pending physical and manual checks. M8.3 passed for the measured workloads. M8.4 awaits paired trials. M8.5 blocks release until all gates pass. The [backlog](backlog.md) defines where to correct failures. [MVP acceptance](../validation/mvp-acceptance.md) owns expected behavior and [engineering QA](../validation/engineering-qa.md) owns the test method. The source audit is a reference for expected values.
 
 ## Recording progress
 
@@ -14,18 +14,22 @@ The item references below identify primary proof points. A failed check can requ
 
 | Gate | Primary items | Evidence to attach | Current result |
 |---|---|---|---|
-| A1 | M1.2, M1.4, M1.5 | Positional mapping and recovery from wrong or partial input | Pending |
-| A2 | M2.5, M4.3, M4.5 | Population reconciliation and one-player investigation without dependencies | Pending |
-| A3 | M2.4, M4.2, M5.2 | Unchanged visible counts with changed classifications, tie and undo | Pending |
-| A4 | M2.2, M5.2, M5.4 | Both threshold modes before and after reopen, unknown wages and small group | Pending |
-| A5 | M5.3, M6.1, M7.3 | Ordered slots across filtering and paging, independent bookmark and caller | Pending |
-| A6 | M6.2, M6.3, M6.4 | Incomplete and compatible own-player evidence, restored opponent | Pending |
+| A1 | M1.2, M1.4, M1.5 | Positional mapping and recovery from wrong or partial input | Passed |
+| A2 | M2.5, M4.3, M4.5 | Population reconciliation and one-player investigation without dependencies | Passed |
+| A3 | M2.4, M4.2, M5.2 | Unchanged visible counts with changed classifications, tie and undo | Passed |
+| A4 | M2.2, M5.2, M5.4 | Both threshold modes before and after reopen, unknown wages and small group | Passed |
+| A5 | M5.3, M6.1, M7.3 | Ordered slots across filtering and paging, independent bookmark and caller | Passed |
+| A6 | M6.2, M6.3, M6.4 | Incomplete and compatible own-player evidence, restored opponent | Passed |
 | A7 | M7.1, M7.2, M7.3 | Named C-only edit, dated observations, unchanged B and explicit decision | Pending |
-| A8 | M3.1, M3.3, M7.4 | All draft outcomes, invalid edits, notes and prompts | Pending |
+| A8 | M3.1, M3.3, M7.4 | All draft outcomes, invalid edits, notes and prompts | Passed |
 | A9 | M3.5, M5.4, M6.4, M7.4, M8.1 | Offline reopen with and without a pair, plus second-device restoration | Pending |
 | A10 | M3.2, M3.4, M7.4, M8.2 | Late operation, denied save, bad file and two-copy recovery | Pending |
 | A11 | M0.3, M8.1, M8.2, M8.3 | Independent network and storage audit, accessibility and offline operation | Pending |
 | A12 | M0.4, M8.4 | Both paired trials, manager explanation and observed errors | Pending |
+
+## Remaining qualification for 6cc5963
+
+All results above refer to the [same engineering run](m8-evidence.md). For A7, confirm unaided interpretation of valuation versus asking price and current versus requested pay during M8.4. For A9 repeat M8.1 on the second device. For A10 and A11 complete M8.2 with native Windows dialogs, real offline operation, 200% zoom and NVDA. For A12 independently establish expectations on the fresh market and complete both paired trials including preparation and return. Repeat affected gates and the production suite after any correction. Keep M8.5 on hold until all evidence is recorded.
 
 ## Paired trial worksheet
 

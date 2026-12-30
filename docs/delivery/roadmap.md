@@ -2,7 +2,7 @@
 
 **Engineering plan. M0 through M7 complete.** The [MVP](../product/mvp.md) owns scope, the [technical design](../architecture/technical-design.md) owns technology and [A1-A12](../validation/mvp-acceptance.md) own release acceptance. This plan sequences that work. It does not authorize implementation. No start dates or effort estimates are assumed.
 
-**Next pending item:** M8.1 in the [implementation backlog](backlog.md). Each backlog ID is a unit of work. The milestone numbers identify outcomes. They do not require all work to run serially.
+**Release held.** Complete the physical M8.1, manual M8.2 and paired M8.4 checks in the [implementation backlog](backlog.md). Each backlog ID is a unit of work. The milestone numbers identify outcomes. They do not require all work to run serially.
 
 ## Delivery map
 
@@ -18,7 +18,7 @@ The prerequisite column names the milestones whose outputs must be complete to c
 | [M5](backlog.md#m5-explorer) Explorer | M4 | Reconcile dashboard and table results, change the rule, select across pages and reopen with the correct sort and slots. | [Done · 17b11a8](m5-evidence.md) |
 | [M6](backlog.md#m6-comparison) Comparison | M5 | Compare B and C, temporarily substitute an incumbent, recover from missing data and return to the same pair and calling view. | [Done · 73c613b](m6-evidence.md) |
 | [M7](backlog.md#m7-recruitment) Recruitment | M6 | Return to the shortlist, update C alone, preserve B and verify both project copies. Repeat the shorter one-player path. | [Done · 34efc61](m7-evidence.md) |
-| [M8](backlog.md#m8-release-qualification) Release qualification | M7 | Produce the [release record](release.md) for one candidate build with every acceptance check passed and separate offline, privacy and capacity evidence. | Pending |
+| [M8](backlog.md#m8-release-qualification) Release qualification | M7 | Produce the [release record](release.md) for one candidate build with every acceptance check passed and separate offline, privacy and capacity evidence. | [Hold · 6cc5963](m8-evidence.md) |
 
 ## How to schedule the work
 

@@ -1,6 +1,6 @@
 # Spec library
 
-Start with [decisions](decisions.md), then read the document that owns the question. M0 through M7 are complete. M8 release qualification is pending. The first striker methodology has been explored on one market snapshot.
+Start with [decisions](decisions.md), then read the document that owns the question. M0 through M7 are complete. M8 qualification is underway. Release is on hold. The first striker methodology has been explored on one market snapshot.
 
 | Question | Source of truth | Status |
 |---|---|---|
@@ -16,12 +16,13 @@ Start with [decisions](decisions.md), then read the document that owns the quest
 | Can I resume a filtered shortlist and compare dated terms? | [Recruitment evidence](delivery/m7-evidence.md) | Two-file checks and independent review passed |
 | In what order should the MVP be delivered? | [Delivery roadmap](delivery/roadmap.md) | M0-M8 dependencies and completion conditions |
 | What can an engineer pick up next? | [Implementation backlog](delivery/backlog.md) | Proposed items with dependencies and acceptance checks |
-| What evidence is needed for release? | [Release record](delivery/release.md) | A1-A12 pending, paired trial worksheet |
+| What evidence is needed for release? | [Release record](delivery/release.md) | Gate status and paired trial worksheet |
+| What passed on the candidate? | [M8 qualification](delivery/m8-evidence.md) | Browser, offline, privacy, keyboard and capacity evidence |
 | Which technologies and boundaries support the MVP? | [Technical architecture](architecture/technical-design.md) | Recommended after three independent reviews |
 | How will imports, calculations and file operations run? | [Device data pipeline](architecture/data-pipeline.md) | Proposed execution and recovery rules |
-| How will the implementation be checked? | [Engineering QA](validation/engineering-qa.md) | A1-A12 mapped, execution pending |
+| How will the implementation be checked? | [Engineering QA](validation/engineering-qa.md) | A1-A12 mapped, manual checks pending |
 | What is essential for the first release and what can wait? | [MVP scope and priorities](product/mvp.md) | Proposed release boundary |
-| How will we know the MVP is ready? | [MVP acceptance](validation/mvp-acceptance.md) | A1-A12, live checks pending |
+| How will we know the MVP is ready? | [MVP acceptance](validation/mvp-acceptance.md) | A1-A12, see release record for results |
 | How are people, observations and decisions related? | [Domain model](data/domain-model.md) | Proposed entity boundaries and invariants |
 | What does each exported column mean? | [Market input contract](data/market-contract.md) | 42 positions checked, semantics partly provisional |
 | What must a portable file contain? | [Project JSON v1](architecture/project-format.md) | Proposed document structure |

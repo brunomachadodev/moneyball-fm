@@ -110,3 +110,7 @@ The manager authorized [M6 comparison](delivery/m6-evidence.md) and independent 
 ## 2026-12-30 | M7 implementation
 
 [Recruitment](delivery/m7-evidence.md) uses the existing format 1 review and active quote references. The decision filter controls the list and next action. All bookmarks remain available for comparison. Undo restores prior active references and keeps committed observations available in history.
+
+## 2026-12-30 | M8 qualification
+
+The manager authorized [candidate qualification](delivery/m8-evidence.md) and independent review. The manager asked to leave second-device evidence, a fresh market and manager timings pending. Engineering narrowed the provisional CSV ceiling to the largest measured workload and added recovery for missing immutable resources. The [release decision](delivery/release.md) remains on hold.

@@ -2,7 +2,7 @@
 
 Use the [release record](../delivery/release.md) to link evidence to work items. The [roadmap](../delivery/roadmap.md) stages the minimal offline proof at M3 and full qualification at M8.
 
-**Proposed strategy. No tests executed.** The [MVP checks](mvp-acceptance.md) own product acceptance. This document assigns technical evidence for each check under the [architecture proposal](../architecture/technical-design.md). The [data pipeline](../architecture/data-pipeline.md) defines operation ordering.
+**Qualification protocol.** See [M8 results](../delivery/m8-evidence.md). The [MVP checks](mvp-acceptance.md) own product acceptance. This document assigns technical evidence for each check under the [architecture proposal](../architecture/technical-design.md). The [data pipeline](../architecture/data-pipeline.md) defines operation ordering.
 
 ## Proof order after implementation approval
 
@@ -53,6 +53,6 @@ Measure the 125-row baseline, then synthetic 1,000 and 10,000-row markets with 4
 
 Record machine, browser, dataset bytes, serialized bytes and build. Separate cold launch from warm operation. Measure import to preview, accepted import to first results, save preparation, reopen to interactive state, peak memory including the old workspace, and filter or sort to visible update. Exclude time waiting for a human file choice. Repeat at least 30 representative edits for interactive measurements and report the 95th percentile, raw samples and any stalled input. Check cancellation and result consistency at each size.
 
-Use 200 ms at the 95th percentile for warm filter and sort updates as a provisional investigation trigger, not a measured guarantee. Profile calculation, copying and rendering separately. If computation dominates, move that work to a revision-aware worker. If rendering dominates, reduce rendered rows and measure again before considering virtualization. If file operations exceed memory headroom, reduce copies and establish a tested input limit before release. A smaller capability claim is preferable to silent truncation. No supported maximum is established yet.
+Use 200 ms at the 95th percentile for warm filter and sort updates as a provisional investigation trigger, not a measured guarantee. Profile calculation, copying and rendering separately. If computation dominates, move that work to a revision-aware worker. If rendering dominates, reduce rendered rows and measure again before considering virtualization. If file operations exceed memory headroom, reduce copies and establish a tested input limit before release. A smaller capability claim is preferable to silent truncation. See [measured workloads and guards](../delivery/m8-evidence.md#m83--capacity).
 
-All browser, performance, file and accessibility findings remain pending. A passing source audit does not substitute for A1-A12.
+Track remaining checks in the [release record](../delivery/release.md). A passing source audit does not substitute for A1-A12.

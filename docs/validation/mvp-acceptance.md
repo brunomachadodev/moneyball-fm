@@ -4,7 +4,7 @@ See [engineering QA](engineering-qa.md) for proposed automated and manual eviden
 
 See the [contract review](contract-checks.md) for source observations and file expectations mapped to A1-A12.
 
-**Proposed criteria. All live checks pending.** The [MVP boundary](../product/mvp.md) defines the release. The [v3 CSV walkthrough](v3-interactions.md) establishes reference values only. The [independent reviews](journey-review.md) and the two reviewers in the last v3 round identified risks. A screenshot or a correct calculation alone cannot pass these tests.
+**Release criteria.** See [current gate status](../delivery/release.md). The [MVP boundary](../product/mvp.md) defines the release. The [v3 CSV walkthrough](v3-interactions.md) establishes reference values only. The [independent reviews](journey-review.md) and the two reviewers in the last v3 round identified risks. A screenshot or a correct calculation alone cannot pass these tests.
 
 Use the original 125-row, 42-column [LaLiga market](st01-experiment.md), the 29-row incomplete First Team sample, and B and C from [v3](../product/journey-v3.md). Start each independent branch from a clean copy. Unless changed explicitly use 900 minutes, Top quarter, EUR 25m with overlaps and no wage cap. All money below is in EUR millions. Never populate real saves with test quotes.
 
