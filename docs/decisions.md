@@ -94,3 +94,7 @@ The manager authorized ST01 analysis and reconciliation. [M2 evidence](delivery/
 ## 2026-12-29 | M3 implementation
 
 The manager authorized local project files and the private two-session check. [M3 evidence](delivery/m3-evidence.md) records revision-aware saves, download verification, read-only handling and offline restoration. M4 remains pending.
+
+## 2026-12-29 | M4 implementation
+
+The manager authorized Discover and the private single-player rehearsal. The [M4 record](delivery/m4-evidence.md) covers budget states, scope, source inspection and player-bound follow-up. The temporary results list precedes M5 Explorer.

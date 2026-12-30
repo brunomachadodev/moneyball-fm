@@ -2,7 +2,7 @@
 
 A personal recruitment companion for Football Manager 27. Discover players whose performances merit a closer look at their price. Optionally compare them with someone already in your squad.
 
-**M3 preview** — Import an English Player Search CSV, check your club setting, filter strikers and apply a note. Save a portable investigation and reopen it offline without the CSV. See [project evidence](docs/delivery/m3-evidence.md).
+**M4 preview** — Import an English Player Search CSV, confirm your club setting and use Discover to inspect a striker. Choose Review to apply a note or decision. Save and reopen offline without the CSV. See [Discover evidence](docs/delivery/m4-evidence.md).
 
 - [Product definition](docs/product/definition.md) covers the manager's goals and proposed first release.
 - [Spec library](docs/README.md) maps decisions, workflows, data, analysis and tests.
@@ -27,6 +27,6 @@ The browser setup may need system package privileges. Open http://127.0.0.1:4173
 
 ## Keep an investigation
 
-Choose **Inspect player** under **My notes**, enter text and choose **Apply note**. Use **Save** for a direct write where supported, or **Download** and **Verify copy** to confirm receipt. Choose a new filename on the first save or Save as. Use **Open for editing** to retain a file handle for future saves, or **Choose saved project** to read a portable copy. If the file changed elsewhere, save a separate copy.
+Choose **Inspect player** under **My notes**, enter text and choose **Apply review**. Use **Save** for a direct write where supported, or **Download** and **Verify copy** to confirm receipt. Choose a new filename on the first save or Save as. Use **Open for editing** to retain a file handle for future saves, or **Choose saved project** to read a portable copy. If the file changed elsewhere, save a separate copy.
 
 Projects contain readable player evidence and private notes. Keep them outside the checkout in a non-synced folder. The checksum detects changes and offers no encryption or proof of authorship. The app has no autosave.
