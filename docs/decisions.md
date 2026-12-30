@@ -98,3 +98,7 @@ The manager authorized local project files and the private two-session check. [M
 ## 2026-12-29 | M4 implementation
 
 The manager authorized Discover and the private single-player rehearsal. The [M4 record](delivery/m4-evidence.md) covers budget states, scope, source inspection and player-bound follow-up. The temporary results list precedes M5 Explorer.
+
+## 2026-12-29 | M5 implementation
+
+The manager authorized the [Explorer milestone](delivery/m5-evidence.md) and independent review. The local format retains its existing keys. A single occupied right slot is valid outside a comparison. Benchmark and budget are shared. Age, unknown wage visibility and overlap choices belong to Explorer independently of Discover.

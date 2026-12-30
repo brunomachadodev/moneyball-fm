@@ -1,8 +1,8 @@
 # Incremental delivery | M0-M8
 
-**Engineering plan. M0 through M4 complete.** The [MVP](../product/mvp.md) owns scope, the [technical design](../architecture/technical-design.md) owns technology and [A1-A12](../validation/mvp-acceptance.md) own release acceptance. This plan sequences that work. It does not authorize implementation. No start dates or effort estimates are assumed.
+**Engineering plan. M0 through M5 complete.** The [MVP](../product/mvp.md) owns scope, the [technical design](../architecture/technical-design.md) owns technology and [A1-A12](../validation/mvp-acceptance.md) own release acceptance. This plan sequences that work. It does not authorize implementation. No start dates or effort estimates are assumed.
 
-**Next pending item:** M5.1 in the [implementation backlog](backlog.md). Each backlog ID is a unit of work. The milestone numbers identify outcomes. They do not require all work to run serially.
+**Next pending item:** M6.1 in the [implementation backlog](backlog.md). Each backlog ID is a unit of work. The milestone numbers identify outcomes. They do not require all work to run serially.
 
 ## Delivery map
 
@@ -15,7 +15,7 @@ The prerequisite column names the milestones whose outputs must be complete to c
 | [M2](backlog.md#m2-analysis) Analysis | M1 | Reproduce the 31-player reference group, nine leads, six budget results and filter reversals independently of screen layout. | [Done](m2-evidence.md) |
 | [M3](backlog.md#m3-project-files) Project files | M2 | After M2.5, repeat the M3.5 synthetic demonstration on the private reference export. Apply one note, save and close. Reopen offline without the CSV. Prove that a canceled or late operation cannot lose newer work. | [Done](m3-evidence.md) |
 | [M4](backlog.md#m4-discover) Discover | M3 | Starting with no squad or budget, explain a featured lead, inspect evidence, record a decision and resume it from a local file. | [Done](m4-evidence.md) |
-| [M5](backlog.md#m5-explorer) Explorer | M4 | Reconcile dashboard and table results, change the rule, select across pages and reopen with the correct sort and slots. | Pending |
+| [M5](backlog.md#m5-explorer) Explorer | M4 | Reconcile dashboard and table results, change the rule, select across pages and reopen with the correct sort and slots. | [Done · 17b11a8](m5-evidence.md) |
 | [M6](backlog.md#m6-comparison) Comparison | M5 | Compare B and C, temporarily substitute an incumbent, recover from missing data and return to the same pair and calling view. | Pending |
 | [M7](backlog.md#m7-recruitment) Recruitment | M6 | Return to the shortlist, update C alone, preserve B and verify both project copies. Repeat the shorter one-player path. | Pending |
 | [M8](backlog.md#m8-release-qualification) Release qualification | M7 | Produce the [release record](release.md) for one candidate build with every acceptance check passed and separate offline, privacy and capacity evidence. | Pending |

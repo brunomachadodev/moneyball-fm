@@ -68,3 +68,9 @@ Save the active preset, field order and visibility by stable field ID, search, s
 ## What to test next
 
 Can the manager find a lower-cost alternative, explain why two players have equal rates and different shot patterns, and return to the same row after checking the evidence? Run the [Explorer walkthrough](../validation/explorer-ux.md) before accepting these decisions.
+
+## M5 delivered behavior
+
+[V3](journey-v3.md) and the [M5 rehearsal](../delivery/m5-evidence.md) narrow the earlier design study. Compact starts with ascending upper valuation. Search ignores accents and case. The table sorts all matches, breaks ties by source order and pages by 50. Shooting and Financials retain the sort even when its column is hidden. Pay uses annual units. All-unknown incoming wages collapse to one statement.
+
+Explore and Inspect set aside local restrictions until tab resume. Editing search, row scope or applying filters adopts the temporary view. Applying filters switches to matching leads. All eligible and all imported are inspection scopes. Reveal opens evidence without widening results. The numbered pair buttons are independent of bookmarks. Reset restores the default benchmark and budget, with Undo. The separate column editor, weekly pay switch and comparison screen remain deferred.
