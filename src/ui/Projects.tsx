@@ -27,7 +27,7 @@ export function ProjectTools({ c,open }: { c:Controller;open:()=>void }) {
 export function ReviewPage({c}:{c:Controller}) {
   const p=c.p!
   const selected=p.workspace.navigation.reviewPlayerId
-  const rows=p.market.rows.filter(r=>r.resolution==='representative')
+  const rows=c.market!.rows.filter(r=>r.resolution==='representative')
   const row=rows.find(r=>r.playerId===selected)
   const note=p.reviews.find(r=>r.playerId===selected)?.note ?? ''
   const name=String(row?.context.displayName?.raw ?? '')
@@ -57,7 +57,9 @@ export function ReviewPage({c}:{c:Controller}) {
         ← Back to {p.workspace.navigation.returnView==='discover'?'Discover':'Shortlist'}
       </button>
       <h1>{name}</h1>
-      <p>{row.context.club?.raw} · {row.performance.minutes?.raw} minutes · {row.performance.nonPenaltyExpectedGoals?.raw || '—'} expected goals excluding penalties</p>
+      <p>{row.context.club?.raw} · {String(row.performance.minutes?.value ?? 'Unknown')} minutes · {String(row.performance.nonPenaltyExpectedGoals?.value ?? 'Unknown')} expected goals excluding penalties</p>
+      {p.corrections.filter(v=>v.sourceId===p.market.id && v.rowId===row.id).map(v=>
+        <p key={v.id}>Corrected {p.market.columns.find(col=>col.field===v.field)?.label} · {v.reason} · {v.source} · {v.recordedAt}</p>)}
       <button className={s.link} disabled={!!draft} onClick={()=>c.bookmark(selected)}>{review?.shortlisted?'Remove bookmark':'Add bookmark'}</button>
     </>}
     <section className={s.panel} aria-label="Player review">

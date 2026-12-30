@@ -101,3 +101,13 @@ test('reject semantic errors even with recomputed checksums',async()=>{
   expect((await round(p)).rules.methodVersion).toBe('future')
   await expect(decode(new Blob(['{"formatVersion":2}']))).rejects.toThrow('Unsupported')
 })
+
+test('confirmed scope needs a period and competitions after corrections',async()=>{
+  const p=await example()
+  p.market.scope.coverage='confirmed'
+  p.corrections.push({...p.corrections[0]!,id:'scope',rowId:null,field:'competitions',replacement:[]})
+  await expect(round(p)).rejects.toThrow('corrected scope')
+  p.corrections=[]
+  p.market.scope.period=null
+  await expect(round(p)).rejects.toThrow('corrected scope')
+})

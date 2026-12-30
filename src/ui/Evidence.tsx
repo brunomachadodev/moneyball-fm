@@ -10,9 +10,9 @@ type Item = Results['inspected'][number]
 export const name = (r:Item) => String(r.row.context.displayName?.value ?? 'Unknown')
 export const rate = (value:number | null) => value === null ? '—' : (value / 10000).toFixed(4).replace(/0{1,2}$/, '')
 
-export function price(item:Item) {
+export function price(item:Item,compact=false) {
   if(!item.price) return item.fee==='unavailable'?'Not for sale':'Unknown'
-  const money=(n:number)=>new Intl.NumberFormat('en-IE',{style:'currency',currency:'EUR',
+  const money=(n:number)=>compact && n%100000===0 ? '€'+n/1e8+'M' : new Intl.NumberFormat('en-IE',{style:'currency',currency:'EUR',
     minimumFractionDigits:0,maximumFractionDigits:2}).format(n/100)
   const {lowMinor,highMinor}=item.price
   return lowMinor===highMinor?money(lowMinor):money(lowMinor)+' – '+money(highMinor)
@@ -52,7 +52,7 @@ export function Evidence({c,item,results,close}:{c:Controller;item:Item;results:
     <div className={s.line}><span className={s.eyebrow}>Player evidence</span><button onClick={close}>Close ×</button></div>
     <h2 id="player-name">{name(item)}</h2>
     <p>{row.context.club?.raw} · {row.context.positionText?.raw}</p>
-    <p>{item.reason ?? (item.short?'Shorter sample':'Meets the threshold')} · {stats.minutes} minutes</p>
+    <p>{item.reason ?? (item.short?'Shorter sample':'Meets the threshold')} · {String(row.performance.minutes?.value ?? 'Unknown')} minutes</p>
     <div className={s.metric}><strong>{rate(value===null?null:value*100)}</strong>Expected goals per 90<br/>excluding penalties</div>
     <p>{stats.primary.reason} · Median {rate(results.median)} · Threshold {rate(results.threshold)}</p>
     <p>Calculated from total · {rate(stats.primary.calculated===null?null:stats.primary.calculated*100)}</p>

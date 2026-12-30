@@ -40,8 +40,6 @@ function validateSource(source:Source, market:boolean) {
   check(market ? scope.ownClubCheck && scope.sameSaveConfirmed===null :
     scope.ownClubCheck===null && scope.sameSaveConfirmed===true && rows[0]!.resolution==='representative','club confirmation')
   if (scope.gameDate) date(scope.gameDate)
-  check(scope.coverage!=='confirmed' || (scope.period && scope.competitions.length),'match scope')
-  check(!scope.rateVerified || scope.period,'rate period')
   check(scope.payPeriod==='year','pay period')
   const demand = scope.demandEvidence
   if (demand) {
@@ -102,7 +100,8 @@ function validateCorrections(doc:Document,source:Source) {
     } else check(typeof v==='number' && (cell.unit!=='percent'||v<=100),'corrected count')
   }
   const scope=corrected(doc,source).scope
-  check(scope.coverage!=='confirmed'||scope.competitions.length,'corrected scope')
+  check(scope.coverage!=='confirmed'||(scope.period && scope.competitions.length),'corrected scope')
+  check(!scope.rateVerified || scope.period,'rate period')
 }
 
 export function semantics(doc:Document) {

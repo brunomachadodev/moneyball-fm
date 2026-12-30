@@ -90,12 +90,13 @@ function ResultsView({ result:r, c, recover }: { result:Results; c:Controller; r
             <strong>{rate(lead.rate*100)}</strong><span>Expected goals per 90<br/>excluding penalties</span>
             <span className={s.sr}>{card.reason}</span>
           </div>
-          <div className={s.price}>Transfer value <strong>{price(lead)}</strong></div>
+          <div className={s.price}>Transfer value <strong>{price(lead,true)}</strong></div>
           <div className={s.line}>
             <span>{lead.fee==='fit'?'✓ Range fits':lead.fee==='overlap'?'◷ Check price':'Check terms'}</span>
             <button className={s.link} onClick={()=>inspect(lead.row.id)}>View evidence →</button>
           </div>
           {card.tied.length>1 && <details><summary>{card.tied.length} tied · see players</summary>
+            <p>Equal rates share the lead. A lower maximum valuation takes display priority.</p>
             {r.visible.filter(i=>card.tied.includes(i.id)).map(i=><button key={i.id} className={s.link} onClick={()=>inspect(i.row.id)}>{name(i)}</button>)}
           </details>}
         </article>
@@ -115,7 +116,7 @@ function ResultsView({ result:r, c, recover }: { result:Results; c:Controller; r
         const saved=players.get(i.row.playerId??'')
         return <div className={s.result} key={i.row.id}>
           <button className={s.link} onClick={()=>inspect(i.row.id)}>{name(i)}</button>
-          <span>{i.row.context.club?.raw} · {i.stats.minutes} min</span>
+          <span>{i.row.context.club?.raw} · {String(i.row.performance.minutes?.value ?? 'Unknown')} min</span>
           <strong>{i.stats.primary.value===null?'—':rate(i.stats.primary.value*100)}</strong>
           <span>{i.reason??(i.short?'Short sample':'Lead')}{saved?.shortlisted?' · Bookmarked':''}{saved?.note || saved?.decision?' · Reviewed':''}</span>
         </div>
