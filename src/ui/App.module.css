@@ -164,3 +164,10 @@
   .sheet tr[data-selected=true] td:nth-child(2) { background:#f2f7f2 }
   .sheet { scroll-padding-left:18rem }
 }
+.actions button[aria-pressed=true] { background:var(--pine); color:white }
+.comparison { border:1px solid #dfe3dd; background:white; border-radius:.8rem; overflow:hidden }
+.comparison table { table-layout:fixed }
+.comparison :is(th,td) { white-space:normal; overflow-wrap:anywhere; position:static }
+.comparison tbody th { background:white; font-weight:550 }
+.lead h2 { overflow-wrap:anywhere; margin:.4rem 0 }
+.drawer input[type=file] { font-size:.9rem }

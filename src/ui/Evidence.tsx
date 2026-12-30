@@ -104,7 +104,7 @@ export function Scope({c,close}:{c:Controller;close:()=>void}) {
       coverage:(confirmed?'confirmed':'unconfirmed') as 'confirmed'|'unconfirmed',rateVerified:verified}}}
   const before=discover(market,c.controls!.applied,c.controls!.terms)
   const after=discover(toMarket(next),c.controls!.applied,c.controls!.terms)
-  const incompatible=check==='identified' && !!p.squad && p.squad.rows[0]!.context.club?.value!==club
+  const incompatible=check==='identified' && !!p.squad?.rows[0]?.context.club?.value && p.squad.rows[0]!.context.club?.value!==club
   const blocked=incompatible || check==='identified'&&!club || confirmed&&(!period.trim()||!labels.length) || market.scope.rateVerified&&(!period.trim()||!verified)
   return <dialog ref={ref} className={s.drawer} onCancel={close} aria-labelledby="scope-title">
     <h2 id="scope-title">Review scope</h2>

@@ -30,7 +30,7 @@ function checkFraming(text: string) {
   return linebreak
 }
 
-export async function readMarket(file: Blob) {
+export async function readCsv(file: Blob, squad:boolean) {
   if (file.size > 16 * 1024 * 1024) throw Error('Choose a smaller export (16 MiB preview limit).')
   const bytes = await file.arrayBuffer()
   const hash = await crypto.subtle.digest('SHA-256', bytes)
@@ -49,9 +49,14 @@ export async function readMarket(file: Blob) {
     if (values.every(value => !value.trim())) throw Error('Blank record ' + (i + 1) + '. Remove it before importing.')
     if (values.length !== labels.length) throw Error('Record ' + (i + 1) + ' has ' + values.length + ' columns. Expected ' + labels.length + '.')
   })
-  const columns = mapColumns(labels, parsed.data.length)
+  const columns = mapColumns(labels, parsed.data.length, squad)
+  return { columns, sourceDigest, records:parsed.data }
+}
+
+export async function readMarket(file:Blob) {
+  const {columns,sourceDigest,records}=await readCsv(file,false)
   const groups = new Map<string, number[]>()
-  const rows = parsed.data.map((values, index) => {
+  const rows = records.map((values, index) => {
     const data = evidence(columns, values)
     const name = data.context.displayName?.value
     if (typeof name === 'string') {

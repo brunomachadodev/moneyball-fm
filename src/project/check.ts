@@ -118,7 +118,7 @@ export function semantics(doc:Document) {
   for(const p of doc.players) check(!!p.externalId===!!p.externalNamespace,'external ID')
   check((market.scope.ownClubCheck==='identified')===!!project.ownClub,'own club')
   if(project.ownClub) check(market.rows.some(r=>r.context.club?.value===project.ownClub),'own club')
-  if(squad && project.ownClub) check(squad.rows[0]!.context.club?.value===project.ownClub,'squad club')
+  if(squad?.rows[0]?.context.club?.value && project.ownClub) check(squad.rows[0]!.context.club?.value===project.ownClub,'squad club')
   unique(doc.corrections.map(c=>c.id))
   for(const correction of doc.corrections) check(sourceIds.has(correction.sourceId))
   for(const source of sources) validateCorrections(doc,source)

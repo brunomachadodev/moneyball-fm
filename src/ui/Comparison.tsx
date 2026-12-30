@@ -1,0 +1,130 @@
+import { useState } from 'react'
+import { back, compare, incumbent, withSquad } from '../project/comparison'
+import { corrected } from '../project/model'
+import { discover } from '../analysis/discover'
+import { Bookmark, Evidence, name, price, rate } from './Evidence'
+import type { Controller } from './useProject'
+import type { Item } from './ExplorerTable'
+import { Squad } from './Squad'
+import s from './App.module.css'
+
+const metric=(n:number|null)=>rate(n===null?null:n*100)
+const money=(n:number)=>'€'+n/1e8+'m'
+function gap(a:Item,b:Item){
+  if(!a.price||!b.price)return 'Two usable transfer ranges are needed to measure the gap.'
+  const [low,high]=a.price.highMinor<b.price.lowMinor?[a,b]:[b,a]
+  const x=high.price!.lowMinor,y=low.price!.highMinor
+  if(x<=y)return 'The valuations overlap. There is no minimum price advantage.'
+  return name(high)+' is valued at least '+money(x-y)+' higher ('+money(x)+' − '+money(y)+'). Actual fees may differ.'
+}
+const fee=(i:Item)=>({fit:'Range fits',overlap:'Check price',above:'Above cap',unavailable:'Unavailable',unknown:'Unknown',unrestricted:'No cap'})[i.fee]??'Unknown'
+const wage=(i:Item)=>i.wage.range?i.wage.basis+' · '+money(i.wage.range.lowMinor)+' – '+money(i.wage.range.highMinor):'Unknown'
+
+export function SquadButton({c}:{c:Controller}){
+  const [editing,show]=useState(false)
+  const p=c.p!,pair=p.workspace.comparison
+  return <>
+    {p.squad && (pair.opponent!=='squad'||p.workspace.navigation.view!=='comparison') &&
+      <button onClick={()=>c.edit(compare(p,pair.leftPlayerId!,pair.rightPlayerId,'squad'))}>Compare with {p.squad.rows[0]!.context.displayName?.raw}</button>}
+    <button id="squad-caller" onClick={()=>show(true)}>{p.squad?'Replace squad stats':'Compare with my squad'}</button>
+    {editing && <Squad c={c} close={()=>show(false)}/>}
+  </>
+}
+
+export function Comparison({c}:{c:Controller}){
+  const p=c.p!,w=p.workspace,pair=w.comparison,market=c.market!
+  const r=discover(market,c.controls!.applied,c.controls!.terms)
+  const find=(id:string|null)=>r.inspected.find(i=>i.row.playerId===id && i.row.resolution==='representative')!
+  const a=find(pair.leftPlayerId),b=find(pair.rightPlayerId)
+  const [active,inspect]=useState<Item>()
+  const [removing,ask]=useState(false)
+  const source=pair.opponent==='squad'&&p.squad?corrected(p,p.squad):null
+  const own=source?incumbent(source,market.scope):null
+  const right=own??b
+  const title=own?String(own.row.context.displayName?.value):name(b)
+  const x=a.stats.primary.value,y=right.stats.primary.value
+  const issues=own?[...own.issues]:[]
+  if(x===null)issues.push(name(a)+' · '+a.stats.primary.reason)
+  if(!own && y===null)issues.push(title+' · '+right.stats.primary.reason)
+  const delta=issues.length||x===null||y===null?null:x-y
+  const costs=pair.tab==='costs'
+  function leave(doc=p){
+    c.returnFocus.current=pair.origin==='explorer'?(pair.rightPlayerId?'pair-caller':'squad-caller'):'discover-caller'
+    c.edit(back(doc))
+  }
+  function restore(remove:boolean){
+    const doc=remove?withSquad(p,null):p
+    const updated=compare(doc,pair.leftPlayerId!,pair.rightPlayerId,'market')
+    if(pair.rightPlayerId)c.edit(updated)
+    else leave(updated)
+    ask(false)
+  }
+  function line(label:string,left:string,right:string){
+    return <tr><th scope="row">{label}</th><td>{left}</td><td>{right}</td></tr>
+  }
+  return <section aria-label="Player comparison">
+    <div className={s.line}><h1>Player comparison</h1>
+      <button className={s.link} onClick={()=>leave()}>← Back to {pair.origin==='explorer'?'Explorer':pair.origin==='shortlist'?'Shortlist':'Discover'}</button>
+    </div>
+    <div className={s.line}>
+      <div className={s.actions}>{(['performance','costs'] as const).map(tab=>
+        <button key={tab} aria-pressed={pair.tab===tab} onClick={()=>c.edit({...p,workspace:{...w,comparison:{...pair,tab}}})}>
+          {tab==='performance'?'Performance':'Costs'}</button>)}</div>
+      <div className={s.toolbar}>
+        {own && pair.rightPlayerId && <button onClick={()=>restore(false)}>Restore {name(b)}</button>}
+        <SquadButton c={c}/>
+        {own && <button onClick={()=>ask(true)}>Remove squad player</button>}
+      </div>
+    </div>
+    {removing && own && <div className={s.warning}>
+      <p>Remove {title} and their attached evidence from this project?</p>
+      <div className={s.actions}><button onClick={()=>restore(true)}>Confirm removal</button><button onClick={()=>ask(false)}>Cancel</button></div>
+    </div>}
+    <p>Market median {rate(r.median)} · {r.eligible} eligible of {market.rowCount} imported · {r.filters.minimumMinutes}+ minutes</p>
+    {issues.length>0 && <div className={s.warning} role="status">
+      <strong>Difference unavailable</strong>
+      <ul>{issues.map(issue=><li key={issue}>{issue}</li>)}</ul>
+      {own?'Review scope and replace squad stats with minutes and expected goals excluding penalties for the same matches.':'Review imported minutes and expected goals excluding penalties.'}
+    </div>}
+    <div className={s.cards}>
+      {[a,right].map((item,k)=>{
+        const squad=k===1&&own
+        const label=k===0?name(a):title
+        const row=item.row
+        return <article key={row.id} className={s.lead}>
+          <div className={s.line}>
+            <span className={s.eyebrow}>{squad?'My squad':'Market'} · Row {row.recordNumber}</span>
+            {!squad && <Bookmark c={c} id={row.playerId!} label={label}/>}
+          </div>
+          <h2>{label}</h2>
+          <p>{row.context.club?.raw||'Club missing'} · {String(row.performance.minutes?.value??'Unknown')} minutes</p>
+          {costs?<p className={s.price}>Transfer value <strong>{squad?'Incumbent':price(k===0?a:b,true)}</strong></p>:
+            <div className={s.metric}><strong>{metric(item.stats.primary.value)}</strong>Expected goals per 90<br/>excluding penalties</div>}
+          {squad?<p>{source!.kind==='manualSquad'?'Manual entry':'Squad CSV · '+source!.rowCount+' rows'} · {source!.scope.period??'Period unknown'} · {source!.scope.competitions.join(', ')||'Competitions unknown'} · {source!.scope.coverage}</p>:
+            <button className={s.link} onClick={()=>inspect(k===0?a:b)}>View evidence for {label}</button>}
+        </article>
+      })}
+    </div>
+    {delta!==null && <p className={s.meta}>{own?
+      'Candidate minus incumbent · '+(delta>0?'+':'')+(delta/100).toFixed(2):
+      delta===0?'Equal displayed rates':(delta>0?name(a):title)+' recorded '+(Math.abs(delta)/100).toFixed(2)+' more'} expected goals per 90 excluding penalties.</p>}
+    {[a,right].some(i=>i.stats.minutes>0&&i.stats.minutes<900) && <p className={s.warning}>Short sample · under 900 minutes. Treat rates as provisional.</p>}
+    {costs && !own && <p>{gap(a,b)}</p>}
+    {costs && <p>Transfer values are estimates. Current pay does not establish incoming demands.</p>}
+    <div className={s.comparison}><table aria-label={costs?'Costs':'Performance'}>
+      <thead><tr><th>Measure</th><th scope="col">{name(a)}</th><th scope="col">{title}</th></tr></thead>
+      <tbody>{costs?<>
+        {r.filters.transferCap!==null&&line('Transfer cap · '+money(r.filters.transferCap),fee(a),own?'—':fee(b))}
+        {line('Current annual pay',a.row.financials.currentWage?.raw||'Unknown',right.row.financials.currentWage?.raw||'Unknown')}
+        {line('Incoming annual wage',wage(a),own?'—':wage(b))}
+      </>:<>
+        {line('Shots per 90',metric(a.stats.volume.value),metric(right.stats.volume.value))}
+        {line('Expected goals per shot',metric(a.stats.metrics['High-quality chances']),metric(right.stats.metrics['High-quality chances']))}
+        {line('Expected assists per 90',metric(a.stats.creation.value),metric(right.stats.creation.value))}
+        {line('Goals scored',String(a.row.performance.goals?.value??'—'),String(right.row.performance.goals?.value??'—'))}
+      </>}</tbody>
+    </table></div>
+    <p>— means unavailable or inapplicable.</p>
+    {active && <Evidence c={c} item={active} results={r} close={()=>inspect(undefined)}/>}
+  </section>
+}

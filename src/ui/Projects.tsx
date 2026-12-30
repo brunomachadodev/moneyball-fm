@@ -27,6 +27,7 @@ export function ProjectTools({ c,open }: { c:Controller;open:()=>void }) {
 export function ReviewPage({c}:{c:Controller}) {
   const p=c.p!
   const selected=p.workspace.navigation.reviewPlayerId
+  const target=p.workspace.navigation.returnView??'shortlist'
   const rows=c.market!.rows.filter(r=>r.resolution==='representative')
   const row=rows.find(r=>r.playerId===selected)
   const note=p.reviews.find(r=>r.playerId===selected)?.note ?? ''
@@ -53,8 +54,8 @@ export function ReviewPage({c}:{c:Controller}) {
       </div>
     </>}
     {row && selected && <>
-      <button className={s.link} disabled={!!draft} onClick={()=>c.navigate(p.workspace.navigation.returnView==='explorer'?'explorer':p.workspace.navigation.returnView==='discover'?'discover':'shortlist')}>
-        ← Back to {p.workspace.navigation.returnView==='explorer'?'Explorer':p.workspace.navigation.returnView==='discover'?'Discover':'Shortlist'}
+      <button className={s.link} disabled={!!draft} onClick={()=>c.navigate(target)}>
+        ← Back to {target[0]!.toUpperCase()+target.slice(1)}
       </button>
       <h1>{name}</h1>
       <p>{row.context.club?.raw} · {String(row.performance.minutes?.value ?? 'Unknown')} minutes · {String(row.performance.nonPenaltyExpectedGoals?.value ?? 'Unknown')} expected goals excluding penalties</p>

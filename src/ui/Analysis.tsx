@@ -1,3 +1,4 @@
+import { compare } from '../project/comparison'
 import type { Terms } from '../analysis/costs'
 import { useState } from 'react'
 import { defaults, discover, type Filters } from '../analysis/discover'
@@ -61,11 +62,18 @@ export function Editor({ count, initial, divisions, preview, cancel, apply }: {
 function ResultsView({ result:r, c, recover }: { result:Results; c:Controller; recover?:()=>void }) {
   const [selected,inspect]=useState<string>()
   const [list,setList]=useState<'all'|'watch'>()
+  const [confirmPair,setConfirm]=useState(false)
   const active=r.inspected.find(i=>i.row.id===selected)
   const capped=r.filters.transferCap!==null
   const rows=list==='all'?r.leads:list==='watch'?r.watch:r.visible
   const players=new Map(c.p!.reviews.map(v=>[v.playerId,v]))
   const h=r.counts
+  const pair=c.p!.workspace.comparison
+  const [first,second]=r.cards
+  const replaces=(pair.leftPlayerId&&pair.leftPlayerId!==first?.id)||(pair.rightPlayerId&&pair.rightPlayerId!==second?.id)
+  function openPair(){
+    if(first && second)c.edit(compare(c.p!,first.id,second.id,'market'))
+  }
   const open=(kind:typeof list)=>setList(kind===list?undefined:kind)
   return <>
     <div className={s.summary} aria-live="polite">
@@ -104,7 +112,13 @@ function ResultsView({ result:r, c, recover }: { result:Results; c:Controller; r
       })}
     </div>
     {r.visible.length>0 && <p>{r.visible.every(i=>!i.wage.range)?'Incoming wages are unknown for all shown players. ':''}Transfer values are estimates.</p>}
+    {confirmPair && first && second && !c.preview && <div className={s.actions}>
+      <p>Replace the Explorer selection with these two featured players?</p>
+      <button onClick={openPair}>Replace pair</button><button onClick={()=>setConfirm(false)}>Cancel</button>
+    </div>}
     <div className={s.routes}>
+      {second && <button id="discover-caller" disabled={c.preview} className={s.link}
+        onClick={()=>replaces?setConfirm(true):openPair()}>Compare both</button>}
       <button disabled={c.preview} className={s.link} onClick={()=>c.navigate('explorer',null,'imported')}>Inspect {r.inspected.length} imported</button>
       {r.watch.length>0 && <button className={s.link} onClick={()=>open('watch')}>Shorter samples ({r.watch.length})</button>}
       {r.leads.length!==r.visible.length && <button className={s.link} onClick={()=>open('all')}>All {r.leads.length} leads</button>}

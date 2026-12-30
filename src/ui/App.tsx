@@ -1,4 +1,5 @@
 import { useProject } from './useProject'
+import { Comparison } from './Comparison'
 import { Explorer } from './Explorer'
 import { Scope } from './Evidence'
 import { ProjectTools, ReviewPage, Prompt } from './Projects'
@@ -14,6 +15,7 @@ export function App() {
   const {market:active} = c
   const [scope,setScope]=useState(false)
   const nav=c.p?.workspace.navigation
+  const comparing=nav?.view==='comparison'
   const exploring=nav?.view==='explorer'
   const reviewing=!!nav?.reviewPlayerId || nav?.view==='shortlist'
 
@@ -27,10 +29,15 @@ export function App() {
   const live=!!active && !stage
   const initial = !active && !stage
   useEffect(() => {
+    if(c.returnFocus.current && !stage){
+      const target=document.getElementById(c.returnFocus.current)
+      c.returnFocus.current=null
+      if(target){target.focus();return}
+    }
     if (exploring && !stage && nav?.rowAnchorId) return
     if (stage || active) { main.current?.focus({preventScroll:true}); window.scrollTo(0,0) }
     else if (market.current?.dataset.used) choose.current?.focus()
-  }, [stage, c.session?.key, reviewing, exploring])
+  }, [stage, c.session?.key, reviewing, exploring, comparing])
 
   return <>
     <header className={styles.header}>
@@ -42,7 +49,7 @@ export function App() {
         Moneyball
       </div>
       <nav aria-label="Workspace">
-        {live ? <button aria-current={!reviewing&&!exploring?'page':undefined} disabled={!!c.draft||c.preview} onClick={()=>c.navigate('discover')}>Discover</button> : <span aria-current="page">Discover</span>}
+        {live ? <button aria-current={!reviewing&&!exploring&&!comparing?'page':undefined} disabled={!!c.draft||c.preview} onClick={()=>c.navigate('discover')}>Discover</button> : <span aria-current="page">Discover</span>}
         <button aria-current={exploring?'page':undefined} disabled={!live||!!c.draft||c.preview} onClick={()=>c.navigate('explorer')}>Explorer</button>
         <button aria-current={reviewing?'page':undefined} disabled={!live||!!c.draft||c.preview}
           onClick={()=>c.navigate('shortlist')}>Shortlist{live?' ('+c.p!.reviews.filter(r=>r.shortlisted).length+')':''}</button>
@@ -107,7 +114,7 @@ export function App() {
           </div>
           {active.partialAccepted && <p className={styles.warning}>Partial export · {active.rowCount} of {active.expectedCount} expected</p>}
           {scope && <Scope c={c} close={()=>setScope(false)}/>}
-          {exploring ? <Explorer c={c}/> : <>
+          {comparing ? <Comparison c={c}/> : exploring ? <Explorer c={c}/> : <>
             {!reviewing && <Workspace c={c}/>}
             {(reviewing || active.rowCount<=500) && <ReviewPage c={c}/>}
           </>}

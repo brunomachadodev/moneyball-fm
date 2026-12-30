@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { defaults, discover, type Filters } from '../analysis/discover'
+import { compare } from '../project/comparison'
+import { SquadButton } from './Comparison'
 import { terms, toggleSlot, workspace } from '../project/model'
 import { summarize } from '../import/market'
 import { decimal, Editor, mode } from './Analysis'
@@ -149,6 +151,10 @@ export function Explorer({c}:{c:Controller}){
             <button className={s.link} aria-label={'Remove '+identity(i)} onClick={()=>pick(i,k)}>Remove</button>
           </>}
         </div>)}
+        {pair[0] && <div className={s.actions}>
+          {pair[1] && <button id="pair-caller" onClick={()=>c.edit(compare(p,pair[0]!,pair[1]!,'market'))}>Compare players</button>}
+          {!pair[1] && <SquadButton c={c}/>}
+        </div>}
       </section>}
       <div className={s.line}>
         <strong role="status">{rows.length?start+1+'–'+Math.min(start+size,rows.length)+' of '+rows.length:'No matching rows'} · {sortLabel(e)} {e.sortField==='transferValue'?(e.sortEndpoint??'upper'):''} {e.sortDirection}</strong>
