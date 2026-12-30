@@ -1,10 +1,10 @@
 # M7 | Recruitment and return visits
 
-2026-12-30 · 6750fad · app 0.1.0 · format 1 · ST01 0.2 · English mapping 1 · Ubuntu WSL2 · Playwright Chromium headless. Codex engineering rehearsal of the [backlog](backlog.md#m7-recruitment) using the [production checks](../../README.md#run-locally).
+2026-12-30 · 34efc61 · app 0.1.0 · format 1 · ST01 0.2 · English mapping 1 · Ubuntu WSL2 · Playwright Chromium headless. Codex engineering rehearsal of the [backlog](backlog.md#m7-recruitment) using the [production checks](../../README.md#run-locally).
 
 ## Verification
 
-A clean local clone passed npm ci, type checking, the production build, 46 unit tests and 29 browser scenarios. Repeated the private offline replay on that build. The build plugin still reports its inlineDynamicImports deprecation. Independent M7 review remains pending.
+A clean local clone passed npm ci, type checking, the production build, 46 unit tests and 32 browser scenarios. Repeated the private offline replay on that build. The build plugin still reports its inlineDynamicImports deprecation. Independent review cleared M7 for M8.
 
 | Item | Status | Outcome |
 |---|---|---|
@@ -24,3 +24,16 @@ Used the [fingerprinted 125-row LaLiga market](../validation/st01-experiment.md#
 5. Reopened C’s review entered via the filtered Shortlist and Costs. Back restored the pair, then the same filter. Separate [browser tests](../../tests/e2e/shell.spec.ts) exercise focus fallback, the one-bookmark path without a pair, corrupt input, superseded writes, and a second wage observation.
 
 The [release decision](release.md) remains on hold. This exercise used browser automation on one machine. Native file dialogs, another physical device, the manager’s timed sessions and a second comparable market remain outside these results.
+
+## Independent engineering review
+
+On 2026-12-30 the independent engineer reviewed build 6750fad and held M8. The review covered source, tests and recorded evidence. The engineer did not open personal exports. Build 34efc61 addressed four findings.
+
+| Item | Failure | Regression check |
+|---|---|---|
+| M7.4 | Switching the player inside a review lost the return through Costs. | From filtered Shortlist, opened Costs and the second player, switched to the first and reopened the file. Back restored Costs with the original ordered pair, then the first row under the original filter. |
+| M7.3 | An unbookmarked Explorer selection looked empty and could be overwritten silently. | Verified the selected name and Outside Shortlist status. Cancel retained the original. Confirm replaced only the chosen slot and preserved membership. |
+| M7.4 | Evidence and terms used the same focus target. | Verified evidence focus on Performance and after restarting in a Costs review. Tested the separate named terms target. |
+| M7.3 | A weekly wage appeared beside an unlabeled annual excess. | Verified EUR 50,000 per week, EUR 2.6m per year and EUR 600,000 over the annual cap together. |
+
+The engineer rechecked all four fixes and the regression tests in 34efc61 and cleared M8. Codex ran the full suite on a clean clone and repeated the entire offline two-file rehearsal for both Top quarter and Fixed minimum 0.45. Both runs preserved the EUR 25m budget, overlap settings, B’s decision and note, C’s independently dated price, filtered return and original bytes after cancellation and retry. The [release gates](release.md) remain pending.

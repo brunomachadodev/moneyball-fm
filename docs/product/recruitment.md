@@ -60,3 +60,11 @@ Filter Shortlist by decision. The next action follows the visible rows in market
 Expand either quote section independently. Enter full EUR amounts with up to two decimals, an in-game date, a source and a period for each wage. Applying a new observation makes it current. An untouched section keeps its current value. Explicit clearing or Undo can retire an observation while preserving its history. Apply review commits the note, decision and supplied terms together. Saving the project persists them.
 
 The quote panel distinguishes the imported estimate and current salary from dated requests. Both players need a price and wage before showing the two monetary gaps. Compare each quote against its own cap. Annualize weekly requests at 52 weeks. See [M7 verification](../delivery/m7-evidence.md).
+
+### Selection and return behavior
+
+Shortlist and Explorer share the same ordered slots. A selected player without a bookmark stays named as Outside Shortlist. With at least two bookmarks, choose a replacement in the intended slot and confirm the names, cancel to keep the pair or explicitly clear that slot. Comparing from Shortlist requires two selected bookmarks. Explorer remains available for an unbookmarked pair.
+
+Switching the player in a review preserves the caller. Returning from evidence focuses the evidence action. Returning from Record terms focuses the matching quote action when available. When Shortlist was the starting point, the next Back follows the last reviewed row or explains why it is outside the filter.
+
+Costs shows a weekly request with its source period and yearly equivalent. Wage cap differences are annual. For example, EUR 50,000 per week totals EUR 2,600,000 per year and exceeds a EUR 2m annual limit by EUR 600,000 per year.

@@ -17,7 +17,7 @@ The prerequisite column names the milestones whose outputs must be complete to c
 | [M4](backlog.md#m4-discover) Discover | M3 | Starting with no squad or budget, explain a featured lead, inspect evidence, record a decision and resume it from a local file. | [Done](m4-evidence.md) |
 | [M5](backlog.md#m5-explorer) Explorer | M4 | Reconcile dashboard and table results, change the rule, select across pages and reopen with the correct sort and slots. | [Done · 17b11a8](m5-evidence.md) |
 | [M6](backlog.md#m6-comparison) Comparison | M5 | Compare B and C, temporarily substitute an incumbent, recover from missing data and return to the same pair and calling view. | [Done · 73c613b](m6-evidence.md) |
-| [M7](backlog.md#m7-recruitment) Recruitment | M6 | Return to the shortlist, update C alone, preserve B and verify both project copies. Repeat the shorter one-player path. | [Done · 6750fad](m7-evidence.md) |
+| [M7](backlog.md#m7-recruitment) Recruitment | M6 | Return to the shortlist, update C alone, preserve B and verify both project copies. Repeat the shorter one-player path. | [Done · 34efc61](m7-evidence.md) |
 | [M8](backlog.md#m8-release-qualification) Release qualification | M7 | Produce the [release record](release.md) for one candidate build with every acceptance check passed and separate offline, privacy and capacity evidence. | Pending |
 
 ## How to schedule the work
