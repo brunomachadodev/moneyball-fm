@@ -52,3 +52,11 @@ Apply review changes only the named player with Undo. Changing a budget or refre
 5. Repeat with keyboard only. Ask the manager to distinguish the imported value, club request and wage request, then explain their next action in FM.
 
 Static studies only. Usability and persistence remain untested.
+
+## M7 delivered behavior
+
+Filter Shortlist by decision. The next action follows the visible rows in market source order. Pair selectors draw from all bookmarks so a filtered list can still compare a visible candidate with another bookmark. Costs opens a named editor. Back follows the comparison to its caller. A row that leaves the active filter returns focus to the filter and explains why.
+
+Expand either quote section independently. Enter full EUR amounts with up to two decimals, an in-game date, a source and a period for each wage. Applying a new observation makes it current. An untouched section keeps its current value. Explicit clearing or Undo can retire an observation while preserving its history. Apply review commits the note, decision and supplied terms together. Saving the project persists them.
+
+The quote panel distinguishes the imported estimate and current salary from dated requests. Both players need a price and wage before showing the two monetary gaps. Compare each quote against its own cap. Annualize weekly requests at 52 weeks. See [M7 verification](../delivery/m7-evidence.md).

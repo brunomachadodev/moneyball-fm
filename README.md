@@ -2,7 +2,7 @@
 
 A personal recruitment companion for Football Manager 27. Discover players whose performances merit a closer look at their price. Optionally compare them with someone already in your squad.
 
-**M6 preview** — Import an English Player Search CSV, confirm your club setting and use Discover to inspect a striker. Choose Review to apply a note or decision. Save and reopen offline without the CSV. Use Explorer to filter the market, inspect financials and select two players. Compare their performance and costs, or attach one same-save player manually or from a squad CSV. See [comparison evidence](docs/delivery/m6-evidence.md).
+**M7 preview** — Import an English Player Search CSV, confirm your club setting and use Discover to inspect a striker. Choose Review to apply a note or decision. Save and reopen offline without the CSV. Use Explorer to filter the market, inspect financials and select two players. Compare their performance and costs, or attach one same-save player manually or from a squad CSV. Filter Shortlist by decision and record dated asking prices and wage requests in Costs. See [recruitment evidence](docs/delivery/m7-evidence.md).
 
 - [Product definition](docs/product/definition.md) covers the manager's goals and proposed first release.
 - [Spec library](docs/README.md) maps decisions, workflows, data, analysis and tests.

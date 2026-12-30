@@ -106,3 +106,7 @@ The manager authorized the [Explorer milestone](delivery/m5-evidence.md) and ind
 ## 2026-12-29 | M6 implementation
 
 The manager authorized [M6 comparison](delivery/m6-evidence.md) and independent engineering review. Performance and Costs share an ordered market pair. One optional same-save observation has independent scope. The private First Team export supports context only. A compatible test incumbent is synthetic.
+
+## 2026-12-30 | M7 implementation
+
+[Recruitment](delivery/m7-evidence.md) uses the existing format 1 review and active quote references. The decision filter controls the list and next action. All bookmarks remain available for comparison. Undo restores prior active references and keeps committed observations available in history.

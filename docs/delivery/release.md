@@ -1,6 +1,6 @@
 # Release record | Striker MVP
 
-**Current decision — hold.** The [M0 shell](m0-evidence.md), [M1 import](m1-evidence.md), [M2 analysis](m2-evidence.md), [M3 projects](m3-evidence.md), [M4 Discover](m4-evidence.md), [M5 Explorer](m5-evidence.md) and [M6 comparison](m6-evidence.md) passed milestone checks. Release qualification remains pending. The [backlog](backlog.md) defines where to correct failures. [MVP acceptance](../validation/mvp-acceptance.md) owns expected behavior and [engineering QA](../validation/engineering-qa.md) owns the test method. The source audit is a reference for expected values.
+**Current decision — hold.** The [M0 shell](m0-evidence.md), [M1 import](m1-evidence.md), [M2 analysis](m2-evidence.md), [M3 projects](m3-evidence.md), [M4 Discover](m4-evidence.md), [M5 Explorer](m5-evidence.md), [M6 comparison](m6-evidence.md) and [M7 recruitment](m7-evidence.md) passed milestone checks. Release qualification remains pending. The [backlog](backlog.md) defines where to correct failures. [MVP acceptance](../validation/mvp-acceptance.md) owns expected behavior and [engineering QA](../validation/engineering-qa.md) owns the test method. The source audit is a reference for expected values.
 
 ## Recording progress
 

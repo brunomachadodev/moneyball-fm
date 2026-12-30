@@ -1,6 +1,6 @@
 # Spec library
 
-Start with [decisions](decisions.md), then read the document that owns the question. M0 through M6 are complete. M7 Recruitment is pending. The first striker methodology has been explored on one market snapshot.
+Start with [decisions](decisions.md), then read the document that owns the question. M0 through M7 are complete. M8 release qualification is pending. The first striker methodology has been explored on one market snapshot.
 
 | Question | Source of truth | Status |
 |---|---|---|
@@ -13,6 +13,7 @@ Start with [decisions](decisions.md), then read the document that owns the quest
 | Can I make and resume a decision from Discover? | [Discover evidence](delivery/m4-evidence.md) | Synthetic and private checks passed |
 | Can I filter, select and reopen the same market? | [Explorer evidence](delivery/m5-evidence.md) | Private replay, capacity probe and independent review passed |
 | Can I compare two leads or attach one incumbent? | [Comparison evidence](delivery/m6-evidence.md) | Private and constructed cases |
+| Can I resume a filtered shortlist and compare dated terms? | [Recruitment evidence](delivery/m7-evidence.md) | Private two-file and synthetic checks passed |
 | In what order should the MVP be delivered? | [Delivery roadmap](delivery/roadmap.md) | M0-M8 dependencies and completion conditions |
 | What can an engineer pick up next? | [Implementation backlog](delivery/backlog.md) | Proposed items with dependencies and acceptance checks |
 | What evidence is needed for release? | [Release record](delivery/release.md) | A1-A12 pending, paired trial worksheet |
