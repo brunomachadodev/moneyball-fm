@@ -17,7 +17,7 @@ Start with [decisions](decisions.md), then read the document that owns the quest
 | In what order should the MVP be delivered? | [Delivery roadmap](delivery/roadmap.md) | M0-M8 dependencies and completion conditions |
 | What can an engineer pick up next? | [Implementation backlog](delivery/backlog.md) | Proposed items with dependencies and acceptance checks |
 | What evidence is needed for release? | [Release record](delivery/release.md) | Gate status and paired trial worksheet |
-| How did the interface change after M8? | [UX review and refinements](delivery/ux-refinement.md) | Three independent perspectives, design decisions and verification |
+| How did the interface change after M8? | [UX review and refinements](delivery/ux-refinement.md) | Initial specialist reviews, 13-screen design recheck and verification |
 | What passed on the candidate? | [M8 qualification](delivery/m8-evidence.md) | Browser, offline, privacy, keyboard and capacity evidence |
 | Which technologies and boundaries support the MVP? | [Technical architecture](architecture/technical-design.md) | Recommended after three independent reviews |
 | How will imports, calculations and file operations run? | [Device data pipeline](architecture/data-pipeline.md) | Proposed execution and recovery rules |

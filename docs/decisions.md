@@ -118,3 +118,7 @@ The manager authorized [candidate qualification](delivery/m8-evidence.md) and in
 ## 2026-12-31 | M9 and M10 UX focus
 
 The manager prioritized UX and visual refinement while live testing is unavailable. The [UX record](delivery/ux-refinement.md) covers the independent reviews and implemented changes. The previous release hold stands. The ranking method and file format remain unchanged.
+
+## 2026-12-31 | Independent design recheck
+
+A senior UX designer reviewed all 13 states before and after the [follow-up changes](delivery/ux-refinement.md#independent-design-recheck). Keep the two featured players, the warm canvas and green actions. Make the active file, cohort behind each count and next recruitment action explicit. Preserve the M8 release hold and keep the player captures private.

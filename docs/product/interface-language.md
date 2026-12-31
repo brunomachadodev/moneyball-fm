@@ -40,6 +40,13 @@ Use the full phrase "Expected goals per 90, excluding penalties" in filters and 
 | Watch for more minutes | Promising, fewer than 900 minutes. Show a review trigger such as "5 more minutes". Reserve Watch for a manager's saved decision. |
 | Inspect source row | View imported stats. Show original label, value, unit, calculation and corrections. |
 
+## Labels across the journey
+
+- Use **Matching leads** when all leads are visible and **Shown from 9 leads** when only some are visible. Pair **Live preview** with the result count until Apply or Cancel. Show how many valuations cross the budget even when those players are hidden.
+- Use **Highest estimate · low to high** for an ascending sort on the upper end of transfer values. **Status** describes the row. **View imported stats** opens its evidence.
+- Identify comparison slots by player number and source. Keep source rows in evidence and use them to disambiguate namesakes. Use **Switch player** beside the review identity. Keep the next task separate from the player name.
+- **Working on a copy of** identifies a source file. **Editing file** identifies a retained destination. After a conflict, show **File changed · Use Save as**. A verified download does not resolve a conflict with that destination.
+
 ## Visual and accessibility rules
 
 Use a direction arrow and a single emphasized numeric column for sorting. Remove the extra tinted chance-quality column from the earlier Shooting study. Selection uses a row rule and an explicit state. Fee status includes text and a symbol. Headers wrap instead of removing essential units at narrow widths. Keep ambiguity visible when an FM label has multiple plausible meanings. The [interaction spec](explorer-interactions.md) applies these choices to the real selection.
