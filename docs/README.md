@@ -9,6 +9,7 @@ Start with [decisions](decisions.md), then read the document that owns the quest
 | What passed in M0? | [Foundation evidence](delivery/m0-evidence.md) | Build, privacy, offline shell and timing rehearsal |
 | How was the LaLiga import checked? | [Market import evidence](delivery/m1-evidence.md) | Synthetic and private checks passed |
 | How was ST01 verified? | [Analysis evidence](delivery/m2-evidence.md) | Synthetic cases and private reconciliation passed |
+| How does the app scale? | [M12 performance study](delivery/m12-performance.md) | Real export, synthetic workloads and independent engineering review |
 | Can an investigation resume offline? | [Project evidence](delivery/m3-evidence.md) | Synthetic and private round trips passed |
 | Can I make and resume a decision from Discover? | [Discover evidence](delivery/m4-evidence.md) | Synthetic and private checks passed |
 | Can I filter, select and reopen the same market? | [Explorer evidence](delivery/m5-evidence.md) | Private replay, capacity probe and independent review passed |

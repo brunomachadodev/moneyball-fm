@@ -8,6 +8,8 @@ The [M9 review and M10 refinement](ux-refinement.md) form a separate UX pass whi
 
 The [M11 analytical audit](../analysis/m11-audit.md) is complete as a desk study. [Sensitivity results](../validation/m11-sensitivity.md) support retaining ST01 provisionally. Follow-up performance and actual deal terms remain untested. No changes to the scoring rules were authorized.
 
+The [M12 performance study](m12-performance.md) covers market import, browsing, notes and file operations. Keep the measured production limits. A larger market needs its own evidence of safe persistence and recovery before increasing the ceiling.
+
 ## Delivery map
 
 The prerequisite column names the milestones whose outputs must be complete to close that milestone. An independent item can start earlier when its own listed dependencies are complete. A milestone closes only when all its items and its demonstration below pass.

@@ -126,3 +126,7 @@ A senior UX designer reviewed all 13 states before and after the [follow-up chan
 ## 2026-12-31 | M11 analytical methodology audit
 
 The manager authorized four independent reviews, external research and analysis of the original LaLiga export. The [audit](analysis/m11-audit.md) recommends retaining ST01 v0.2 provisionally for scouting enquiries. The [sensitivity study](validation/m11-sensitivity.md) documents the effects of alternative rules. No code, new defaults or model changes were requested. Later output, comparable terms and the M8 release checks remain open.
+
+## 2026-12-31 | M12 performance and capacity
+
+The manager authorized benchmarking, optimization and independent review. The [M12 study](delivery/m12-performance.md) records the measured workloads and implementation trade-offs. Preserve the CSV and saved-project limits, ST01 v0.2 and project format 1. Continue to qualify real recruitment sessions and physical devices separately under M8.
