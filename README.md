@@ -2,6 +2,12 @@
 
 A personal recruitment companion for Football Manager 27. Discover players whose performances merit a closer look at their price. Optionally compare them with someone already in your squad.
 
+## Windows desktop preview
+
+Open **Moneyball-Setup.exe** to install for your Windows account, or extract **Moneyball-portable.zip** and launch **Moneyball.exe**. The unsigned x64 preview uses the installed WebView2 Runtime. Start with **Try a practice market**. No browser tab, local server or WSL is needed to use the package.
+
+See the [Windows quick start](docs/product/windows-quick-start.md) for projects, shortcuts, updates and removal. See [M13](docs/delivery/m13-desktop.md) to build the package from source.
+
 **UX preview · [release on hold](docs/delivery/release.md)** — Import an English Player Search CSV, confirm your club setting and use Discover to inspect a striker. Choose Review to apply a note or decision. Save and reopen offline without the CSV. Use Explorer to filter the market, inspect financials and select two players. Compare their performance and costs, or attach one same-save player manually or from a squad CSV. Filter Shortlist by decision and record dated asking prices and wage requests in Costs. See [recruitment evidence](docs/delivery/m7-evidence.md).
 
 - [UX review and refinements](docs/delivery/ux-refinement.md) documents the current interface.
@@ -32,6 +38,6 @@ CSV preview accepts up to 10,000 rows, 256 columns and 16 MiB. Saved projects ha
 
 ## Keep an investigation
 
-Open player evidence and choose **Review**. Enter a note or decision and choose **Apply review**. Use **Save** in the header for a direct write where supported. The arrow beside Save opens **Project files** for **Download**, **Verify copy**, opening another project or importing a new market. Choose a new filename on the first save or Save as. Use **Open for editing** to retain a file handle for future saves, or **Choose saved project** to read a portable copy. Check the filename above the workspace. **Working on a copy of** leaves the source untouched. **Editing file** identifies the destination for Save. If the file changed elsewhere, use **Save as** to choose a separate file.
+Open player evidence and choose **Review**. Enter a note or decision and choose **Apply review**. Use **Save** in the header for a direct write where supported. The arrow beside Save opens **Project files** for **Download**, **Verify copy**, opening another project or importing a new market. Choose a new filename on the first save or Save as. Use **Open for editing** to retain a file handle for future saves, or **Open a project copy** to read a portable copy. Check the filename above the workspace. **Working on a copy of** leaves the source untouched. **Editing file** identifies the destination for Save. If the file changed elsewhere, use **Save as** to choose a separate file.
 
 Projects contain readable player evidence and private notes. Keep them outside the checkout in a non-synced folder. The checksum detects changes and offers no encryption or proof of authorship. The app has no autosave.

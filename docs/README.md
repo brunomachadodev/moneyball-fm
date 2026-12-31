@@ -4,6 +4,8 @@ Start with [decisions](decisions.md), then read the document that owns the quest
 
 | Question | Source of truth | Status |
 |---|---|---|
+| How do I install and resume my work? | [Windows quick start](product/windows-quick-start.md) | Desktop preview, shortcuts, offline files and updates |
+| What changed for desktop delivery? | [M13 desktop evidence](delivery/m13-desktop.md) | Packaging, independent reviews and remaining manual checks |
 | What has the manager chosen? | [Decision history](decisions.md) | Confirmed |
 | Are we ready for implementation? | [Readiness review](delivery/checkpoint.md) | Historical checkpoint |
 | What passed in M0? | [Foundation evidence](delivery/m0-evidence.md) | Build, privacy, offline shell and timing rehearsal |

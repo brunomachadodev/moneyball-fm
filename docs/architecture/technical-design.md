@@ -1,5 +1,7 @@
 # Technical architecture | Desktop browser MVP
 
+**M13 update.** The original browser baseline below remains supported. The [Windows desktop preview](../delivery/m13-desktop.md) supersedes the earlier deferral of packaging for Windows x64. The native host supplies local assets on first launch and shares the same interface, workers and portable files. Browser service-worker requirements apply to web delivery only.
+
 **Recommended stack for design review.** The [confirmed product decisions](../decisions.md) and [MVP boundary](../product/mvp.md) govern this choice. This is a documentation decision only. No packages, application structure or delivery infrastructure have been installed or tested.
 
 ## Decision

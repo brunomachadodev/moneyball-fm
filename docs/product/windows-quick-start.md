@@ -1,0 +1,42 @@
+# Moneyball FM · Windows quick start
+
+## Choose how to launch
+
+Use Windows x64 with .NET Framework 4.8 and Microsoft Edge WebView2 Runtime. The preview is unsigned. Check the package source and fingerprint before opening it. If Windows blocks execution, follow your device's software policy.
+
+- **Setup.** Open Moneyball-Setup.exe and review the destination. OK installs for your account, adds Moneyball FM to Start and launches it. Cancel leaves the current installation alone.
+- **Portable.** Extract the entire Moneyball-portable.zip into its own folder. Open Moneyball.exe from that folder. Keep its DLLs and www together.
+
+Both use the same interface. After the runtime is present, you can launch offline without WSL, Node, a browser tab, Football Manager or a local server.
+
+## First investigation
+
+1. Select **Try a practice market** and **Import market**. All 24 players are fictional. Six meet the scoring threshold.
+2. Select **Transfer budget**, enter 15 in millions and apply. Three estimates fit, two cross the cap and five players remain visible with crossings included.
+3. Open a player, bookmark them, choose **Review** and apply a note. Applying a note keeps it in the running session.
+4. Press **Ctrl+S**. Choose a new filename in a private project folder outside the application directory. Wait for the write confirmation. If the app requests a download, finish the copy and use **Project files → Verify copy**.
+5. Reopen the saved JSON with **Ctrl+O** and check the shortlist. **Use my CSV** starts a separate market. The sample is never merged into your export.
+
+## Your FM27 save
+
+In Recruitment → Player Database use an English striker view with Player, Club, Position, Division, Minutes and Non Penalty Expected Goals. Add Transfer Value in EUR and Shots. With FM27 Exporter installed, clear any partial selection, hover over the list and press F8. Choose the CSV or drop it on the start screen. Check the count against FM. Exclude your club, then confirm match coverage before interpreting the results. A squad file is optional.
+
+CSV preview is limited to 10,000 rows, 256 columns and 16 MiB. Projects are limited to 64 MiB. Save a trial copy early if you have a large market.
+
+## Everyday use
+
+| Action | Effect |
+|---|---|
+| Ctrl+O, Open a project copy or dropping a JSON at Start | Opens a copy. Save chooses a new destination. |
+| Open for editing, where available | Keeps the selected file as the Save destination for this session. Check the filename above the workspace. |
+| Ctrl+S | Saves the project. A pending review draft asks what to include. |
+| Ctrl+Shift+S | Saves to a separate new file or requests a download if direct saving is unavailable. |
+| Arrow beside Save → Download | Requests a portable copy. Use a fresh name and Verify copy before closing. |
+
+Project files contain readable notes and player data. Keep them private. A synced folder may upload files through its own sync service. Moneyball does not keep a recovery copy or recent-project list. Unsaved work can be lost on a crash. Keep an earlier verified copy before replacing important changes. If a file changed elsewhere, use Save as. If opening fails, keep the current workspace and try an earlier intact copy.
+
+## Updates and removal
+
+Save your projects and close Moneyball. Run a newer setup to add a separate version and redirect the Start shortcut. Previous builds remain under `%LOCALAPPDATA%\Moneyball FM\Versions`. To return to an earlier one, open that version's Moneyball.exe. For portable updates extract to a new folder.
+
+To remove the installed preview, first check that your projects are stored separately. Close the app, remove its Moneyball FM Start shortcut and remove only the application version folders you no longer need. Portable builds have no Start shortcut. The embedded runtime may keep a local profile under `%LOCALAPPDATA%\Moneyball FM\WebView`. That profile is separate from your project files. Keep the shared WebView2 runtime for other programs.

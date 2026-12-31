@@ -10,6 +10,8 @@ The [M11 analytical audit](../analysis/m11-audit.md) is complete as a desk study
 
 The [M12 performance study](m12-performance.md) covers market import, browsing, notes and file operations. Keep the measured production limits. A larger market needs its own evidence of safe persistence and recovery before increasing the ceiling.
 
+[M13](m13-desktop.md) adds Windows delivery and guided onboarding. The [quick start](../product/windows-quick-start.md) covers installation and daily use. The preview needs desktop-specific qualification alongside the existing M8 checks.
+
 ## Delivery map
 
 The prerequisite column names the milestones whose outputs must be complete to close that milestone. An independent item can start earlier when its own listed dependencies are complete. A milestone closes only when all its items and its demonstration below pass.

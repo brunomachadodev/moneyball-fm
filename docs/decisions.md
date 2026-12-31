@@ -130,3 +130,7 @@ The manager authorized four independent reviews, external research and analysis 
 ## 2026-12-31 | M12 performance and capacity
 
 The manager authorized benchmarking, optimization and independent review. The [M12 study](delivery/m12-performance.md) records the measured workloads and implementation trade-offs. Preserve the CSV and saved-project limits, ST01 v0.2 and project format 1. Continue to qualify real recruitment sessions and physical devices separately under M8.
+
+## 2026-12-31 | M13 installation and daily use
+
+The manager authorized desktop alternatives and independent UX and engineering reviews. The [M13 implementation](delivery/m13-desktop.md) adds a Windows x64 host, per-user setup, a portable ZIP and an offline practice market. It preserves D06, the shared React interface, ST01 v0.2 and local JSON format 1. See the [daily workflow](product/windows-quick-start.md). The preview is unsigned and manual qualification remains open.
