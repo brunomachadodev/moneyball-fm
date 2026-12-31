@@ -14,6 +14,8 @@ The [M12 performance study](m12-performance.md) covers market import, browsing, 
 
 [M14](m14-imports.md) checks export completeness and own-squad views before attachment. Corrected live squad evidence is still pending.
 
+[M15 research](m15-exporter.md) recommends toolkit-managed views, a controlled First Team trial with F8 and a conditional dedicated collector. No new plugin or schema change has been implemented.
+
 ## Delivery map
 
 The prerequisite column names the milestones whose outputs must be complete to close that milestone. An independent item can start earlier when its own listed dependencies are complete. A milestone closes only when all its items and its demonstration below pass.

@@ -2,7 +2,9 @@
 
 **2026-12-29 | Joint startup verified. Selected table exported.** Installed [FM27 Exporter 1.1.0](https://github.com/v1adicke/FM27-Exporter/releases/tag/v1.1.0) from the plugin-only release. The ZIP matched the GitHub SHA-256 digest. The extracted DLL matched the archive. Heffem and BepInEx core and configuration hashes were unchanged at installation.
 
-The fresh Steam launch log confirms FM 27.2.1.2536568, Heffem Skin 2.1.6 with version check OK, FM27 Exporter 1.1.0 loaded and chainloader startup complete. The exporter reported F8 and a redirected user documents folder. Generated defaults include MaxRows = 25000, SelectedRowsMinimum = 2 and DropEmptyColumns = true. Check for omitted all-blank fields before inferring that a column is unsupported. No save was opened for this test. See the subsequent [file comparison](../validation/first-export.md).
+The fresh Steam launch log confirms FM 27.2.1.2536568, Heffem Skin 2.1.6 with version check OK, FM27 Exporter 1.1.0 loaded and chainloader startup complete. The exporter reported F8 and a redirected user documents folder. Generated defaults include MaxRows = 25000, SelectedRowsMinimum = 2 and DropEmptyColumns = true. The [1.1.0 column filter](https://github.com/v1adicke/FM27-Exporter/blob/v1.1.0/src/FM27Exporter.Core/ExportTable.cs) drops a column only when its heading and values are empty. Check the actual view and hidden columns first. No save was opened for this test. See the subsequent [file comparison](../validation/first-export.md).
+
+[M15](../delivery/m15-exporter.md) distinguishes this historical capture from the newer Heffem 2.2.3 startup log and the installed PDB Builder 0.4.0. See the [profile trial](m15-profiles.md) before changing the workflow.
 
 ## Evidence
 

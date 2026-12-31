@@ -138,3 +138,7 @@ The manager authorized desktop alternatives and independent UX and engineering r
 ## 2026-12-31 | M14 import resilience
 
 The manager requested better handling of incomplete exports and incorrect squad views with independent engineering review. [M14](delivery/m14-imports.md) adds local checks and recovery instructions, preserves optional squad comparison and keeps ST01 and project format 1 unchanged. An accepted count mismatch stays visible. A player with missing scoring evidence requires explicit consent for a context-only attachment.
+
+## 2026-12-31 | M15 exporter research
+
+The manager requested a dedicated capture feasibility study, review of FM27 Toolkit and independent engineering review. [M15](delivery/m15-exporter.md) proposes reusing Toolkit for screen-specific views and qualifying First Team with the installed F8 collector before deciding whether to adapt it. Keep the local CSV fallback and optional squad. Implementation, installation and changes to project format remain separate decisions.
