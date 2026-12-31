@@ -12,6 +12,8 @@ The [M12 performance study](m12-performance.md) covers market import, browsing, 
 
 [M13](m13-desktop.md) adds Windows delivery and guided onboarding. The [quick start](../product/windows-quick-start.md) covers installation and daily use. The preview needs desktop-specific qualification alongside the existing M8 checks.
 
+[M14](m14-imports.md) checks export completeness and own-squad views before attachment. Corrected live squad evidence is still pending.
+
 ## Delivery map
 
 The prerequisite column names the milestones whose outputs must be complete to close that milestone. An independent item can start earlier when its own listed dependencies are complete. A milestone closes only when all its items and its demonstration below pass.

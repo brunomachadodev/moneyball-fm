@@ -4,6 +4,7 @@ Start with [decisions](decisions.md), then read the document that owns the quest
 
 | Question | Source of truth | Status |
 |---|---|---|
+| Is this export usable? | [M14 import quality](delivery/m14-imports.md) | Count mismatches, squad repair, offline reference checks and review |
 | How do I install and resume my work? | [Windows quick start](product/windows-quick-start.md) | Desktop preview, shortcuts, offline files and updates |
 | What changed for desktop delivery? | [M13 desktop evidence](delivery/m13-desktop.md) | Packaging, independent reviews and remaining manual checks |
 | What has the manager chosen? | [Decision history](decisions.md) | Confirmed |

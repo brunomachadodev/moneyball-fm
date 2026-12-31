@@ -468,3 +468,11 @@
 .scroll + .actions { margin-top:1rem }
 .review .scrollHint { display:none }
 @media(max-width:35rem){ .review .scrollHint { display:block; color:var(--muted); font-size:.9rem } }
+
+.checks { margin:.8rem 0; padding:.75rem 1rem; background:var(--mint); border-radius:.65rem }
+.review .checks p,.countCheck,.importNotes { font-size:.92rem; line-height:1.45 }
+.review .checks p { margin:.15rem 0 }
+.importNotes summary { cursor:pointer; color:var(--pine); font-weight:600 }
+.countCheck { color:var(--muted) }
+.drawer .fixView { margin:.7rem 0; overflow-wrap:anywhere }
+.drawer .fixView ol { padding-left:1.3rem }

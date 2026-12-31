@@ -37,12 +37,17 @@ function per90(total: Observation, rate: Observation, minutes: number, verified 
   return { value:supplied, calculated, reason:difference > denominator ? 'Consistent with rounded total' : 'Reported' }
 }
 
+export function scoringRate(p:Row['performance'],verified:boolean) {
+  const minutes=Number(p.minutes?.value??0)
+  return per90(p.nonPenaltyExpectedGoals,p.nonPenaltyExpectedGoalsPer90,minutes,verified)
+}
+
 export function measures(row: Row, verified: boolean) {
   const p = row.performance
   const minutes = Number(p.minutes?.value ?? 0)
   const shots = p.shots?.value
   const attempts = typeof shots === 'number' && shots > 0
-  const primary = per90(p.nonPenaltyExpectedGoals, p.nonPenaltyExpectedGoalsPer90, minutes, verified)
+  const primary = scoringRate(p,verified)
   const volume = per90(p.shots, p.shotsPer90, minutes)
   const creation = per90(p.expectedAssists, p.expectedAssistsPer90, minutes)
   let quality = attempts ? hundredths(p.expectedGoalsPerShot) : null

@@ -90,3 +90,9 @@ test('a missing total in an otherwise complete market still requires rate verifi
   expect(() => publish(data,settings)).toThrow('period')
   expect(publish(data,{ ...settings, period:'Autumn', rateVerified:true }).scope.rateVerified).toBe(true)
 })
+
+test('zero minutes and invalid totals cannot trigger verification for other rows',async()=>{
+  const data=await read(header+',NP-xG/90\n'+row+',0.52\nOther,Ford,ST (C),League,0,,0\nThird,Vale,ST (C),League,900,bad,0.23')
+  expect(summarize(data).rateOnly).toBe(false)
+  expect(publish(data,settings).scope.rateVerified).toBe(false)
+})

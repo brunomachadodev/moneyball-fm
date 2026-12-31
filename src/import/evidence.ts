@@ -33,7 +33,12 @@ export function mapColumns(labels: string[], count: number, squad = false): Colu
   })
   const missing = ['Player', 'Club', 'Position', 'Minutes', 'Division'].filter(k => !labels.some(l => l.trim() === k))
   if (!seen.has('nonPenaltyExpectedGoals') && !seen.has('nonPenaltyExpectedGoalsPer90')) missing.push('expected goals excluding penalties (NP-xG or NP-xG/90)')
-  if (!squad && missing.length) throw Error(count + ' rows · ' + labels.length + ' columns. Missing ' + missing.join(', ') + '. Export the striker view from Player Search and try again.')
+  if (!squad && missing.length) {
+    const squadHint=labels.some(label=>label.trim()==='Picked'||label.trim()==='Gls')
+      ? ' This may be a First Team view. For an own player, open Compare with my squad from a market comparison.' : ''
+    throw Error(count + ' rows · ' + labels.length + ' columns. Missing ' + missing.join(', ') +
+      '. Export the striker view from Player Search and try again.'+squadHint)
+  }
   return columns
 }
 

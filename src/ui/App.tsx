@@ -128,7 +128,7 @@ export function App() {
               {String(active.scope.coverage)==='confirmed'?'Match coverage confirmed':'◷ Match coverage unconfirmed'} · Review scope
             </button>
           </div>
-          {active.partialAccepted && <p className={styles.warning}>Partial export · {active.rowCount} of {active.expectedCount} expected</p>}
+          {active.partialAccepted && <p className={styles.warning}>Partial export · {active.rowCount} of {active.expectedCount} expected · Rankings reflect the imported sample.</p>}
           {scope && <Scope c={c} close={()=>setScope(false)}/>}
           {comparing ? <Comparison c={c}/> : exploring ? <Explorer c={c}/> : <>
             {!reviewing && <Workspace c={c}/>}

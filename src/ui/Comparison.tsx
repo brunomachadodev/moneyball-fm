@@ -117,6 +117,7 @@ export function Comparison({c}:{c:Controller}){
           <p>{row.context.club?.raw||'Club missing'} · {minutes(row)} minutes</p>
           {costs?<p className={s.price}>Transfer value <strong>{squad?'Incumbent':price(k===0?a:b,true)}</strong></p>:
             <div className={s.metric}><strong>{metric(item.stats.primary.value)}</strong>Expected goals per 90<br/>excluding penalties</div>}
+          {squad && source?.partialAccepted && <p className={s.warning}>Squad count differs · {source.rowCount} rows, {source.expectedCount} expected</p>}
           {squad?<p>{source!.kind==='manualSquad'?'Manual entry':'Squad CSV · '+source!.rowCount+' rows'} · {source!.scope.period??'Period unknown'} · {source!.scope.competitions.join(', ')||'Competitions unknown'} · {source!.scope.coverage}</p>:
             <div className={s.line}>
             <button id={'evidence-'+row.playerId} className={s.link} onClick={()=>inspect(k===0?a:b)}>View evidence<span className={s.sr}> for {label}</span></button>

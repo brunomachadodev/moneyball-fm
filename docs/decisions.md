@@ -134,3 +134,7 @@ The manager authorized benchmarking, optimization and independent review. The [M
 ## 2026-12-31 | M13 installation and daily use
 
 The manager authorized desktop alternatives and independent UX and engineering reviews. The [M13 implementation](delivery/m13-desktop.md) adds a Windows x64 host, per-user setup, a portable ZIP and an offline practice market. It preserves D06, the shared React interface, ST01 v0.2 and local JSON format 1. See the [daily workflow](product/windows-quick-start.md). The preview is unsigned and manual qualification remains open.
+
+## 2026-12-31 | M14 import resilience
+
+The manager requested better handling of incomplete exports and incorrect squad views with independent engineering review. [M14](delivery/m14-imports.md) adds local checks and recovery instructions, preserves optional squad comparison and keeps ST01 and project format 1 unchanged. An accepted count mismatch stays visible. A player with missing scoring evidence requires explicit consent for a context-only attachment.

@@ -1,3 +1,4 @@
+import { checkCount, CountCheck, ScoringChecks } from './ImportChecks'
 import type { Controller } from './useProject'
 import { ReviewPage } from './Projects'
 import { Analysis } from './Analysis'
@@ -6,12 +7,17 @@ import { cells, ownership, summarize, type Market, type Settings, type Summary }
 import type { Row } from '../import/reader'
 import s from './App.module.css'
 
-function Stats({ meta }: { meta: Summary }) {
+function Stats({ meta,verified=false }: { meta: Summary;verified?:boolean }) {
   return <>
     <p className={s.meta}>{meta.divisions.join(' · ') || 'Unknown division'} · {meta.rowCount} rows · {meta.clubs.length} clubs · {meta.columns.length} columns</p>
-    <p>{meta.validMinutes} with positive minutes · {meta.unresolved} unresolved identities · {meta.invalid} rows with invalid values</p>
+    <ScoringChecks checks={meta.checks} rows={meta.rowCount} verified={verified}/>
+    {meta.clubs.length===1 && <p className={s.warning}>Only one club appears. Check whether you exported First Team instead of Player Search.</p>}
+    <details className={s.importNotes}>
+    <summary>Column and identity checks · {meta.unresolved} unresolved identities · {meta.invalid} rows with invalid values</summary>
+    <p>{meta.validMinutes} with positive minutes. Invalid values stay unavailable. Review the source columns for details.</p>
     <p>English view · EUR valuations · annual EUR pay only. Other units stay unusable.</p>
     {meta.optionalMissing.length > 0 && <p>Optional fields missing — {meta.optionalMissing.join(', ')}</p>}
+    </details>
   </>
 }
 
@@ -54,7 +60,7 @@ export function Review({ meta, active, accept }: { meta: Summary & {practice?:bo
   const [period, setPeriod] = useState('')
   const [competitions, setCompetitions] = useState('')
   const [verified, setVerified] = useState(false)
-  const mismatch = expected !== '' && Number(expected) !== meta.rowCount
+  const {count,badCount,mismatch}=checkCount(expected,meta.rowCount)
   const same = active?.sourceDigest === meta.sourceDigest
   if(meta.practice)return <>
     <p className={s.eyebrow}>Practice · 24 fictional strikers</p>
@@ -69,18 +75,19 @@ export function Review({ meta, active, accept }: { meta: Summary & {practice?:bo
   </>
   return <>
     <h1>Review market import</h1>
-    <Stats meta={meta}/>
+    <Stats meta={meta} verified={verified}/>
     {meta.conflicts.length > 0 && <p className={s.warning}>Review same-name records after import. They remain unresolved until you choose a representative or separate players.</p>}
     <div className={s.importGrid}>
     <section className={s.panel}>
       <h2>Player Search · first records</h2>
       <Records rows={meta.samples}/>
-      <Inspect meta={meta} rows={meta.samples}/>
+      <Inspect meta={meta} rows={[...meta.samples,...meta.flagged]}/>
     </section>
     <form onSubmit={event => {
       event.preventDefault()
+      if(badCount || mismatch && !partial)return
       accept({ ownClubCheck: check, ownClub: club, period, competitions, rateVerified: verified,
-        expectedCount: expected === '' ? null : Number(expected), partialAccepted: mismatch && partial })
+        expectedCount: count, partialAccepted: mismatch && partial })
     }}>
       <h2>Review scope</h2>
       <p>Exclude your club to rank players. Confirm match coverage after import.</p>
@@ -96,16 +103,17 @@ export function Review({ meta, active, accept }: { meta: Summary & {practice?:bo
           <option value="">Select club</option>{meta.clubs.map(c => <option key={c}>{c}</option>)}
         </select></label>}
         <label className={s.fullField}>Expected rows in FM (optional)
-          <input type="number" min="0" max={Number.MAX_SAFE_INTEGER} value={expected} onChange={e => { setExpected(e.target.value); setPartial(false) }}/>
+          <input type="text" inputMode="numeric" value={expected} onChange={e => { setExpected(e.target.value); setPartial(false) }}/>
         </label>
+        <div className={s.fullField}><CountCheck actual={meta.rowCount} expected={expected}/></div>
         <label>Period {meta.rateOnly ? '(required)' : '(optional)'}<input placeholder="Unconfirmed" value={period} required={meta.rateOnly} onChange={e => { setPeriod(e.target.value); setVerified(false) }}/></label>
         <label>Competitions (optional)<input placeholder="Unconfirmed" value={competitions} onChange={e => setCompetitions(e.target.value)}/></label>
       </div>
       {check==='unconfirmed' && <p className={s.warning}>Inspect only · Select an exclusion option above to enable rankings.</p>}
       {meta.rateOnly && <label><input type="checkbox" required checked={verified} onChange={e => setVerified(e.target.checked)}/> I verified expected goals exclude penalties and are per 90 minutes for this period.</label>}
-      {mismatch && <label className={s.warning}><input type="checkbox" required checked={partial} onChange={e => setPartial(e.target.checked)}/> FM count differs. Accept {meta.rowCount} rows with partial coverage.</label>}
+      {mismatch && !badCount && <label className={s.warning}><input type="checkbox" required checked={partial} onChange={e => setPartial(e.target.checked)}/> FM count differs. Use only these {meta.rowCount} rows. Rankings will reflect this sample.</label>}
       {active && <p className={s.warning}>{same ? 'This is the same file. Cancel to resume or start separately.' : 'Replacing the market discards the current session.'}</p>}
-      <button className={s.primary} disabled={mismatch && !partial || meta.rateOnly && (!verified || !period.trim())}>
+      <button className={s.primary} disabled={badCount || mismatch && !partial || meta.rateOnly && (!verified || !period.trim())}>
         {same ? 'Start separately' : active ? 'Replace market' : 'Import market'}
       </button>
     </form>

@@ -2,6 +2,8 @@
 
 Research from 2026-12-29. Local setup checked. First selection verified. ST01 partially tested. The first experiment asks whether the [minimum fields](fields.md) survive capture with their meaning intact.
 
+See [import checks](../delivery/m14-imports.md) for interpreting the preview and [repairing a squad view](../product/windows-quick-start.md#check-an-export).
+
 ## Locating files on a new machine
 
 - The documentation can be reviewed from any checkout without installing FM or having a personal save. The Windows and Steam observations below describe a tested configuration only.

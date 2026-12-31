@@ -1,3 +1,4 @@
+import { quality } from './quality'
 import type { Candidate, Row } from './reader'
 
 export type Settings = {
@@ -10,21 +11,21 @@ export type Settings = {
   rateVerified: boolean
 }
 
-export function summarize(source: Candidate) {
+export function summarize(source: Candidate & {scope?:{rateVerified:boolean;period:string|null}}) {
   const { rows, ...meta } = source
   const unique = (key: 'club' | 'division') =>
     [...new Set(rows.flatMap(row => {
       const value = row.context[key]?.value
       return typeof value === 'string' ? [value] : []
     }))].sort()
-  return { ...meta, samples: rows.slice(0, 3), clubs: unique('club'), divisions: unique('division'),
+  const checks=quality(rows,!!source.scope?.rateVerified && !!source.scope.period)
+  const flagged=checks.examples.filter(n=>n>3).map(n=>rows[n-1]!)
+  return { ...meta, checks, flagged, samples: rows.slice(0, 3), clubs: unique('club'), divisions: unique('division'),
     validMinutes: rows.filter(row => Number(row.performance.minutes?.value) > 0).length,
     invalid: rows.filter(row => [row.context,row.performance,row.financials].some(group =>
       Object.values(group).some(c => c.state === 'invalid'))).length,
     unresolved: rows.filter(row => !row.playerId).length,
-    rateOnly: !source.columns.some(c => c.field === 'nonPenaltyExpectedGoals') ||
-      rows.some(({ performance: p }) => p.nonPenaltyExpectedGoals?.state !== 'known' &&
-        p.nonPenaltyExpectedGoalsPer90?.state === 'known'),
+    rateOnly: checks.rateOnly>0,
     optionalMissing: ['Transfer Value','Shots','Salary','Min WD','Max WD'].filter(label =>
       !source.columns.some(c => c.label.trim() === label)) }
 }
@@ -42,7 +43,7 @@ export function publish(source: Candidate, settings: Settings) {
   const ownClub = ownClubCheck === 'identified' ? settings.ownClub.trim() : null
   const period = settings.period.trim() || null
   const competitions = settings.competitions.split(',').map(c => c.trim()).filter(Boolean)
-  if (expectedCount !== null && (!Number.isSafeInteger(expectedCount) || expectedCount < 0 ||
+  if (expectedCount !== null && (!Number.isSafeInteger(expectedCount) || expectedCount < 1 ||
     expectedCount !== source.rowCount && !partialAccepted)) throw Error('Review the expected count.')
   if (ownClubCheck === 'identified' && !meta.clubs.includes(ownClub!)) throw Error('Select your club from the export.')
   if (meta.rateOnly && (!period || !settings.rateVerified)) throw Error('Verify the non-penalty rate and period.')

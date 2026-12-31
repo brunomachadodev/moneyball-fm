@@ -38,6 +38,10 @@ export async function readCsv(file: Blob, squad:boolean) {
   let text: string
   try { text = new TextDecoder('utf-8', { fatal: true }).decode(bytes) }
   catch { throw Error('Choose a UTF-8 CSV. This file could not be decoded.') }
+  if(text.includes('\0'))throw Error('Unexpected null character. Export a UTF-8 CSV, not a UTF-16 or binary file.')
+  if(/^\s*<(?:!doctype|html|table)\b/i.test(text))throw Error('This looks like HTML. Choose the CSV from the same export.')
+  const header=text.split(/\r?\n|\r/,1)[0]!
+  if(!/[",]/.test(header) && /[;\t|]/.test(header))throw Error('Choose the original comma-separated CSV. This header uses another separator.')
   const newline = checkFraming(text)
   const parsed = Papa.parse<string[]>(text, { delimiter: ',', newline, header: false, dynamicTyping: false, skipEmptyLines: false })
   const fault = parsed.errors[0]

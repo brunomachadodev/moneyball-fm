@@ -23,6 +23,19 @@ In Recruitment → Player Database use an English striker view with Player, Club
 
 CSV preview is limited to 10,000 rows, 256 columns and 16 MiB. Projects are limited to 64 MiB. Save a trial copy early if you have a large market.
 
+## Check an export
+
+Enter the number of players you meant to export in **Expected rows in FM**. If FM found 60 and Moneyball reads 29, check the filters, selection and visible list. Export again or explicitly accept the smaller sample. Leaving the count blank skips that check. A match alone cannot confirm the players or competition scope.
+
+The scoring summary counts rows with usable non-penalty expected goals per 90 before the minutes threshold, positions or club exclusions. Expand **Inspect source columns and values** to check flagged market records against FM. Verify period and units when only a per-90 value is available.
+
+### Repair a First Team view
+
+1. In **Compare with my squad → Import squad stats**, choose the First Team CSV from the same save. The file check runs before you select a player.
+2. If Minutes or Non Penalty Expected Goals is missing, right-click a First Team heading in FM and use **Insert Column → Stats → General**. Add both fields and keep Player, Club and Position where available. Use the same period and competitions as your market. Clear unintended selections, hover over the table and press F8.
+3. Choose the new CSV, check its count, select one player and verify the save, club and coverage. Use **Manual entry** if you can verify the values directly in FM.
+4. If only goals are available, you can attach the row for context. The scoring difference stays unavailable. Replacing a player also replaces previous squad corrections. Cancel to keep the existing player. Save the project to keep your choice.
+
 ## Everyday use
 
 | Action | Effect |
