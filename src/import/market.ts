@@ -19,7 +19,8 @@ export function summarize(source: Candidate) {
     }))].sort()
   return { ...meta, samples: rows.slice(0, 3), clubs: unique('club'), divisions: unique('division'),
     validMinutes: rows.filter(row => Number(row.performance.minutes?.value) > 0).length,
-    invalid: rows.filter(row => cells(row).some(c => c.state === 'invalid')).length,
+    invalid: rows.filter(row => [row.context,row.performance,row.financials].some(group =>
+      Object.values(group).some(c => c.state === 'invalid'))).length,
     unresolved: rows.filter(row => !row.playerId).length,
     rateOnly: !source.columns.some(c => c.field === 'nonPenaltyExpectedGoals') ||
       rows.some(({ performance: p }) => p.nonPenaltyExpectedGoals?.state !== 'known' &&

@@ -1,7 +1,7 @@
 import type { Controller } from './useProject'
 import { ReviewPage } from './Projects'
 import { Analysis } from './Analysis'
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { cells, ownership, summarize, type Market, type Settings, type Summary } from '../import/market'
 import type { Row } from '../import/reader'
 import s from './App.module.css'
@@ -102,11 +102,30 @@ export function Review({ meta, active, accept }: { meta: Summary; active?: Marke
   </>
 }
 
+// Keep the table and the source selector on the same bounded slice.
+const pageSize=100
+function SourceRecords({market,meta}:{market:Market;meta:Summary}) {
+  const [page,setPage]=useState(0)
+  const start=page*pageSize
+  const rows=market.rows.slice(start,start+pageSize)
+  return <>
+    {market.rowCount>pageSize && <div className={s.actions}>
+      <label>Source page <select value={page} onChange={e=>setPage(Number(e.target.value))}>
+        {Array.from({length:Math.ceil(market.rowCount/pageSize)},(_,i)=>
+          <option key={i} value={i}>{i+1}</option>)}
+      </select></label>
+      <span role="status">Records {start+1}–{start+rows.length} of {market.rowCount}</span>
+    </div>}
+    <Inspect key={"inspect-"+start} meta={meta} rows={rows}/>
+    <Records key={start} rows={rows} market={market}/>
+  </>
+}
+
 export function Workspace({c}:{c:Controller}) {
   const market=c.market!
   const [sources,show]=useState(false)
   const resolve=c.resolve
-  const meta=summarize(market)
+  const meta=useMemo(()=>summarize(market),[market])
   return <>
     <Analysis c={c} {...c.controls!} market={market} divisions={meta.divisions}/>
     {market.conflicts.map(group => <section key={group[0]} className={s.panel}>
@@ -120,8 +139,7 @@ export function Workspace({c}:{c:Controller}) {
       <summary>Source records</summary>
       {sources && market.rowCount<=500 && <ReviewPage c={c}/>}
       <Stats meta={meta}/>
-      {sources && <Inspect meta={meta} rows={market.rows}/>}
-      {sources && <Records rows={market.rows} market={market}/>}
+      {sources && <SourceRecords market={market} meta={meta}/>}
     </details>
   </>
 }

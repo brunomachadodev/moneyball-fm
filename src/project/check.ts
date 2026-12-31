@@ -1,4 +1,3 @@
-import canonicalize from 'canonicalize'
 import { mapColumns, evidence, fields, type Column, type Field } from '../import/evidence'
 import { corrected } from './model'
 import type { Document, Source } from './schema'
@@ -6,7 +5,18 @@ import type { Document, Source } from './schema'
 function check(valid:unknown, what='references'): asserts valid {
   if (!valid) throw Error('Invalid project ' + what + '. Open another copy.')
 }
-const same = (a:unknown,b:unknown) => canonicalize(a) === canonicalize(b)
+// Both inputs are schema-checked JSON or rebuilt evidence. Compare every own
+// field, including nested money values, without serializing each cell twice.
+function same(a:unknown,b:unknown):boolean {
+  if (a===b) return true
+  if (!a || !b || typeof a!=='object' || typeof b!=='object' || Array.isArray(a)!==Array.isArray(b)) return false
+  const keys=Object.keys(a)
+  if (keys.length!==Object.keys(b).length) return false
+  for (const key of keys) {
+    if (!Object.hasOwn(b,key) || !same(Reflect.get(a,key),Reflect.get(b,key))) return false
+  }
+  return true
+}
 function unique(ids:string[]) {
   const result = new Set(ids)
   check(result.size === ids.length,'IDs')

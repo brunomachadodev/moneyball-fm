@@ -51,9 +51,19 @@ export async function encode(project:Project) {
     algorithm:'SHA-256',canonicalization:'RFC 8785',digest:'0'.repeat(64)}}
   structure(doc)
   semantics(doc)
-  doc.integrity.digest=await checksum(doc)
-  const bytes=encoder.encode(canonicalize(doc))
-  if(bytes.byteLength>maxBytes) throw Error('Project exceeds the 64 MiB file limit.')
+  // Only the integrity member changes after hashing. Reuse the canonical
+  // encodings of every other top-level value, especially the market.
+  const {digest:omit,...settings}=doc.integrity
+  const keys=Object.keys(doc).sort() as (keyof Document)[]
+  const members=keys.map(key=>canonicalize(key)+':'+canonicalize(key==='integrity'?settings:doc[key]))
+  const serialize=()=>encoder.encode('{'+members.join(',')+'}')
+  const unsigned=serialize()
+  const integrity=keys.indexOf('integrity')
+  const extra=canonicalize(doc.integrity)!.length-canonicalize(settings)!.length
+  if(unsigned.byteLength+extra>maxBytes) throw Error('Project exceeds the 64 MiB file limit.')
+  doc.integrity.digest=await digest(unsigned.buffer)
+  members[integrity]=canonicalize('integrity')+':'+canonicalize(doc.integrity)
+  const bytes=serialize()
   return {bytes,checksum:doc.integrity.digest}
 }
 

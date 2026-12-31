@@ -26,6 +26,8 @@ export function useProject() {
   const sequence=useRef(0)
   const p=session?.project
   const market=useMemo(()=>p && toMarket(p),[p?.market,p?.corrections,p?.project.ownClub])
+  const applied=useMemo(()=>p && filters(p),[p?.workspace])
+  const quotes=useMemo(()=>p && terms(p),[p?.quotes,p?.reviews,p?.market.scope.demandEvidence])
   const dirty=!!session && session.revision!==session.files.confirmed
   const busy=saving||reading
   useEffect(()=>{
@@ -133,7 +135,8 @@ export function useProject() {
     if(!p||!market) return
     const result=resolveGroup({...market,rows:p.market.rows as Market['rows']},group,choice)
     const {players}=fromMarket(result)
-    edit({...p,market:{...p.market,rows:result.rows},players:[...p.players,...players.filter(a=>!p.players.some(b=>a.id===b.id))]})
+    const existing=new Set(p.players.map(player=>player.id))
+    edit({...p,market:{...p.market,rows:result.rows},players:[...p.players,...players.filter(a=>!existing.has(a.id))]})
   }
   async function save(kind:Action,decision?:'apply'|'discard') {
     if(!session||busy||preview) return
@@ -152,7 +155,7 @@ export function useProject() {
     pending,setPending,inspection,setInspection,migrate,replace,read,openDirect,save,action,setAction,
     publish:(market:Market)=>offer({project:fromMarket(market),saved:false}),
     busy,saving,reading,status,message,report,resolve,preview,dirty,
-    controls:p && {applied:filters(p),terms:terms(p),onEdit:setPreview,
+    controls:p && {applied:applied!,terms:quotes!,onEdit:setPreview,
       setApplied:(f:Filters)=>edit({...p,workspace:{...workspace(f,p.workspace),explorer:p.workspace.explorer}})}}
 }
 function problem(error:unknown) {

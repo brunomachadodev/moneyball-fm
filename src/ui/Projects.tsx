@@ -2,7 +2,7 @@ import { Shortlist, TermsEditor } from './Recruitment'
 import { outstanding } from '../project/recruitment'
 import { useModal, rate, minutes, rowSuffixes } from './Evidence'
 import { measures } from '../analysis/rates'
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useMemo } from 'react'
 import type { Controller } from './useProject'
 import s from './App.module.css'
 
@@ -61,12 +61,18 @@ export function ReviewPage({c}:{c:Controller}) {
   const p=c.p!
   const selected=p.workspace.navigation.reviewPlayerId
   const target=p.workspace.navigation.returnView??'shortlist'
-  const rows=c.market!.rows.filter(r=>r.resolution==='representative')
-  const suffix=rowSuffixes(rows)
-  const row=rows.find(r=>r.playerId===selected)
+  const shortlist=p.workspace.navigation.view==='shortlist' && !selected
+  const source=c.market!.rows
+  const rows=useMemo(()=>shortlist?[]:source.filter(r=>r.resolution==='representative'),[source,shortlist])
+  const options=useMemo(()=>{
+    const suffix=rowSuffixes(rows)
+    return rows.map(r=><option key={r.id} value={r.playerId!}>{r.context.displayName?.raw} · {r.context.club?.raw}{suffix(r)}</option>)
+  },[rows])
+  const row=useMemo(()=>rows.find(r=>r.playerId===selected),[rows,selected])
   const note=p.reviews.find(r=>r.playerId===selected)?.note ?? ''
   const raw=String(row?.context.displayName?.raw ?? '')
-  const name=row&&rows.some(r=>r.id!==row.id&&r.context.displayName?.raw===raw)?raw+' · '+row.context.club?.raw+' · Row '+row.recordNumber:raw
+  const name=useMemo(()=>row&&rows.some(r=>r.id!==row.id&&r.context.displayName?.raw===raw)
+    ?raw+' · '+row.context.club?.raw+' · Row '+row.recordNumber:raw,[row,rows,raw])
   const decisionControl=useRef<HTMLSelectElement>(null)
   const primary=row ? measures(row,c.market!.scope.rateVerified && !!c.market!.scope.period).primary.value : null
   const draft=c.draft
@@ -76,10 +82,10 @@ export function ReviewPage({c}:{c:Controller}) {
   const update=(text:string,choice:typeof decision)=>{
     if(selected)c.setDraft({...base,text,decision:choice})
   }
-  if(p.workspace.navigation.view==='shortlist' && !selected)return <Shortlist c={c}/>
+  if(shortlist)return <Shortlist c={c}/>
   const picker=<label>{selected?'Switch player':'Inspect player'}<select disabled={!!draft||c.preview} value={selected??''} onChange={e=>c.select(e.target.value)}>
         <option value="">Choose a player</option>
-        {rows.map(r=><option key={r.id} value={r.playerId!}>{r.context.displayName?.raw} · {r.context.club?.raw}{suffix(r)}</option>)}
+        {options}
       </select></label>
   function back(){
     if(target==='shortlist')c.returnFocus.current='review-'+row!.id

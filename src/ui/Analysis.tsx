@@ -1,6 +1,6 @@
 import { compare } from '../project/comparison'
 import type { Terms } from '../analysis/costs'
-import { useState, useRef, useEffect } from 'react'
+import { useState, useRef, useEffect, useMemo } from 'react'
 import { defaults, discover, type Filters } from '../analysis/discover'
 import type { Market } from '../import/market'
 import s from './App.module.css'
@@ -84,6 +84,18 @@ export function Editor({ focusRate, focusBudget, count, initial, divisions, prev
   </form>
 }
 
+function TiedPlayers({card,rows,inspect}:{
+  card:Results['cards'][number]; rows:Results['visible']; inspect:(id:string)=>void
+}){
+  const [open,setOpen]=useState(false)
+  const tied=useMemo(()=>open?new Set(card.tied):null,[open,card.tied])
+  return <details onToggle={e=>setOpen(e.currentTarget.open)}>
+    <summary>{card.tied.length} tied · see players</summary>
+    <p>{card.reason==='Lowest upper estimate'?'These players share the lowest upper estimate.':'Equal rates share the lead. A lower maximum valuation takes display priority.'}</p>
+    {tied && rows.filter(i=>tied.has(i.id)).map(i=><button key={i.id} className={s.link} onClick={()=>inspect(i.row.id)}>{name(i)}</button>)}
+  </details>
+}
+
 function ResultsView({ result:r, c, recover, editRate }: { result:Results; editRate:()=>void; c:Controller; recover?:()=>void }) {
   const [selected,inspect]=useState<string>()
   const [list,setList]=useState<'all'|'watch'>()
@@ -150,10 +162,7 @@ function ResultsView({ result:r, c, recover, editRate }: { result:Results; editR
             <span className={s.badge}>{lead.fee==='fit'?'✓ Range fits':lead.fee==='overlap'?'◷ Check price':'Check terms'}</span>
             <button className={s.link} aria-description={name(lead)} onClick={()=>inspect(lead.row.id)}>View evidence →</button>
           </div>
-          {card.tied.length>1 && <details><summary>{card.tied.length} tied · see players</summary>
-            <p>{card.reason==='Lowest upper estimate'?'These players share the lowest upper estimate.':'Equal rates share the lead. A lower maximum valuation takes display priority.'}</p>
-            {r.visible.filter(i=>card.tied.includes(i.id)).map(i=><button key={i.id} className={s.link} onClick={()=>inspect(i.row.id)}>{name(i)}</button>)}
-          </details>}
+          {card.tied.length>1 && <TiedPlayers card={card} rows={r.visible} inspect={inspect}/>}
         </article>
       })}
     </div>
@@ -210,6 +219,7 @@ export function Analysis({ c, market, divisions, applied, setApplied, terms, onE
   const [draft,setDraft] = useState<Filters | null>(null)
   function commit(next:Filters) { setPrevious(applied); setApplied(next); close() }
   const filters = editing ? draft : applied
+  const result=useMemo(()=>filters && discover(market,filters,terms),[market,filters,terms])
   return <section aria-label="Striker analysis">
     <div className={s.heading}>
       <h1>Market discovery</h1>
@@ -225,7 +235,7 @@ export function Analysis({ c, market, divisions, applied, setApplied, terms, onE
         {hasFilters(market,applied) && <button onClick={() => commit(defaults(market))}>Reset filters</button>}
       </div>}
     </div>
-    {filters ? <ResultsView c={c} editRate={()=>open('rate')} result={discover(market, filters, terms)} recover={editing ? undefined : () => commit({...applied, keepUnknownWages:true})}/> :
+    {result ? <ResultsView c={c} editRate={()=>open('rate')} result={result} recover={editing ? undefined : () => commit({...applied, keepUnknownWages:true})}/> :
       <p role="alert">Enter nonnegative values. Use whole minutes and ages, up to ten whole digits and four decimals for rates and eight for millions.</p>}
   </section>
 }
