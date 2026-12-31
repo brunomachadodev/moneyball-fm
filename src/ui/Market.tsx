@@ -1,4 +1,5 @@
 import type { Controller } from './useProject'
+import { ReviewPage } from './Projects'
 import { Analysis } from './Analysis'
 import { useState } from 'react'
 import { cells, ownership, summarize, type Market, type Settings, type Summary } from '../import/market'
@@ -59,6 +60,7 @@ export function Review({ meta, active, accept }: { meta: Summary; active?: Marke
     <h1>Review market import</h1>
     <Stats meta={meta}/>
     {meta.conflicts.length > 0 && <p className={s.warning}>Review same-name records after import. They remain unresolved until you choose a representative or separate players.</p>}
+    <div className={s.importGrid}>
     <section className={s.panel}>
       <h2>Player Search · first records</h2>
       <Records rows={meta.samples}/>
@@ -70,7 +72,7 @@ export function Review({ meta, active, accept }: { meta: Summary; active?: Marke
         expectedCount: expected === '' ? null : Number(expected), partialAccepted: mismatch && partial })
     }}>
       <h2>Review scope</h2>
-      <p>Match coverage is unconfirmed. Division alone cannot tell us which matches are included.</p>
+      <p>Exclude your club to rank players. Confirm match coverage after import.</p>
       <div className={s.grid}>
         <label>Expected rows in FM (optional)
           <input type="number" min="0" max={Number.MAX_SAFE_INTEGER} value={expected} onChange={e => { setExpected(e.target.value); setPartial(false) }}/>
@@ -88,6 +90,7 @@ export function Review({ meta, active, accept }: { meta: Summary; active?: Marke
         <label>Period {meta.rateOnly ? '(required)' : '(optional)'}<input placeholder="Unconfirmed" value={period} required={meta.rateOnly} onChange={e => { setPeriod(e.target.value); setVerified(false) }}/></label>
         <label>Competitions (optional)<input placeholder="Unconfirmed" value={competitions} onChange={e => setCompetitions(e.target.value)}/></label>
       </div>
+      {check==='unconfirmed' && <p className={s.warning}>Inspect only · Select an exclusion option above to enable rankings.</p>}
       {meta.rateOnly && <label><input type="checkbox" required checked={verified} onChange={e => setVerified(e.target.checked)}/> I verified expected goals exclude penalties and are per 90 minutes for this period.</label>}
       {mismatch && <label className={s.warning}><input type="checkbox" required checked={partial} onChange={e => setPartial(e.target.checked)}/> FM count differs. Accept {meta.rowCount} rows with partial coverage.</label>}
       {active && <p className={s.warning}>{same ? 'This is the same file. Cancel to resume or start separately.' : 'Replacing the market discards the current session.'}</p>}
@@ -95,6 +98,7 @@ export function Review({ meta, active, accept }: { meta: Summary; active?: Marke
         {same ? 'Start separately' : active ? 'Replace market' : 'Import market'}
       </button>
     </form>
+    </div>
   </>
 }
 
@@ -114,6 +118,7 @@ export function Workspace({c}:{c:Controller}) {
     </section>)}
     <details className={s.sources} onToggle={e=>show(e.currentTarget.open)}>
       <summary>Source records</summary>
+      {sources && market.rowCount<=500 && <ReviewPage c={c}/>}
       <Stats meta={meta}/>
       {sources && <Inspect meta={meta} rows={market.rows}/>}
       {sources && <Records rows={market.rows} market={market}/>}

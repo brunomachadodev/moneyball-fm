@@ -4,7 +4,7 @@ import { compare } from '../project/comparison'
 import { SquadButton } from './Comparison'
 import { terms, toggleSlot, workspace } from '../project/model'
 import { summarize } from '../import/market'
-import { decimal, Editor, mode } from './Analysis'
+import { decimal, Editor, mode, PreviewStatus, FilterLabel } from './Analysis'
 import { Evidence, name, rate, useModal } from './Evidence'
 import { ExplorerTable, matching, sorted, sortLabel, type Item, type Settings } from './ExplorerTable'
 import type { Controller } from './useProject'
@@ -15,8 +15,8 @@ function Replace({candidate,pair,choose}:{candidate:string;pair:string[];choose:
   const ref=useModal()
   return <dialog ref={ref} aria-labelledby="replace" onCancel={()=>choose()}>
     <h2 id="replace">Make room for {candidate}</h2>
-    <div className={s.actions}>{pair.map((i,k)=><button key={k} onClick={()=>choose(k)}>Replace {k+1} · {i}</button>)}
-      <button onClick={()=>choose()}>Cancel</button></div>
+    <div className={s.actions}><button onClick={()=>choose()}>Cancel</button>{pair.map((i,k)=><button key={k} onClick={()=>choose(k)}>Replace {k+1} · {i}</button>)}
+    </div>
   </dialog>
 }
 
@@ -93,14 +93,13 @@ export function Explorer({c}:{c:Controller}){
   const label=count+' '+(count===1?'player':'players')
   const direction=e.sortDirection==='ascending'?'descending':'ascending'
   return <>
-    <div className={s.line}>
+    <div className={s.heading}>
       <h1 ref={heading} tabIndex={-1}>Market explorer</h1>
       {!editing && <button className={s.link} onClick={()=>c.navigate('discover')}>← Back to Discover</button>}
-    </div>
     {editing ? <Editor initial={filters} divisions={divisions} preview={preview} count={draft?count:null}
       apply={()=>draft && commit(draft)} cancel={finish}/> :
       <div className={s.toolbar}>
-        <button ref={filterButton} onClick={()=>{preview(filters);onEdit(true)}}>Filters</button>
+        <button ref={filterButton} onClick={()=>{preview(filters);onEdit(true)}}><FilterLabel/></button>
         {previous && <button onClick={()=>{
           update({benchmark:previous.benchmark,budget:previous.budget,explorer:{...saved,
             search:previous.explorer.entryScope?previous.explorer.search:saved.search,
@@ -110,10 +109,12 @@ export function Explorer({c}:{c:Controller}){
         }}>Undo filters</button>}
         {(f.transferCap!==null||f.annualWageCap!==null) && <button onClick={()=>commit({...filters,transferCap:null,annualWageCap:null})}>Clear budget</button>}
         <button onClick={()=>commit(defaults(market))}>Reset filters</button>
-        {saved.entryScope && <button onClick={()=>c.navigate('explorer')}>Resume previous Explorer</button>}
+
       </div>}
+    </div>
     {draft===null?<p role="alert">Check filter values. Use nonnegative numbers and whole minutes and ages.</p>:
-    <div aria-live="polite">
+    <div className={s.context}>
+      {editing && <PreviewStatus text={r.empty??(r.eligible+' eligible, '+label+' matching. '+mode(f)+' '+rate(r.threshold)+'.')}/>}
       <strong>{editing?'Preview · ':''}{f.minimumMinutes}+ minutes · {r.eligible} eligible · {r.leads.length} leads · {label} matching</strong>
       <p>{mode(f)} {rate(r.threshold)} · Median {rate(r.median)}
         {f.transferCap!==null && ' · €'+decimal(f.transferCap,8)+'m · '+r.counts.fits+' fit · '+r.counts.overlaps+' overlap · Overlaps '+(f.includeOverlaps?'included':'excluded')}
@@ -126,9 +127,9 @@ export function Explorer({c}:{c:Controller}){
     </div>}
     {editing && e.search && <p>Search active · {e.search}</p>}
     {!editing && <>
-      {saved.entryScope && <p>Temporary view from Discover. Editing search, rows or filters adopts this view.</p>}
+      {saved.entryScope && <p className={s.caption}>From Discover · Changing search, rows or filters replaces your previous view. <button className={s.link} onClick={()=>c.navigate('explorer')}>Resume previous Explorer</button></p>}
       <div className={s.controls}>
-        <label>Search players or clubs<input type="search" value={e.search} onChange={event=>local({search:event.target.value})}/></label>
+        <label>Search players or clubs<input type="search" placeholder="Find a player or club" value={e.search} onChange={event=>local({search:event.target.value})}/></label>
         <label>Rows<select value={e.rowScope} onChange={event=>local({rowScope:event.target.value as Settings['rowScope']})}>
           <option value="results">Matching leads</option><option value="eligible">All eligible</option><option value="imported">All imported</option>
         </select></label>
@@ -163,12 +164,12 @@ export function Explorer({c}:{c:Controller}){
           <button disabled={start+size>=rows.length} onClick={()=>update({},rows[start+size]!.row.id)}>Next page</button>
         </div>}
       </div>
-      <p id="units">xG / 90 = expected goals per 90 minutes excluding penalties. {e.preset==='shooting'?'Shots and expected assists per 90 minutes. xG / shot includes penalties.':'Transfer values are estimates.'} — means missing or unusable.</p>
-      {e.preset==='financials' && !!rows.length && !hasWages && <p>Incoming wages unknown for all shown players. Current pay is annual.</p>}
       {!!rows.length && <ExplorerTable identity={identity} hasWages={hasWages} key={start} rows={rows.slice(start,start+size)} e={e} slots={pair} toggle={toggle}
         bookmarks={new Set(p.reviews.filter(v=>v.shortlisted).map(v=>v.playerId))}
         inspect={i=>{update({},i.row.id);inspect(i)}}
         sort={field=>update({explorer:{...saved,sortField:field,sortDirection:field===e.sortField?direction:'ascending'}})}/>}
+      <p id="units" className={s.caption}>Expected goals per 90 exclude penalties. {e.preset==='shooting'?'Expected goals per shot may include penalties.':'Transfer values are estimates.'} — means missing or unusable.</p>
+      {e.preset==='financials' && !!rows.length && !hasWages && <p className={s.caption}>Incoming wages unknown for all shown players. Current pay is annual.</p>}
       {active && <Evidence c={c} item={active} results={r} close={()=>inspect(undefined)}/>}
       {candidate && <Replace candidate={identity(candidate)} pair={selected.map(i=>identity(i!))} choose={slot=>slot===undefined?replace(undefined):pick(candidate,slot)}/>}
     </>}

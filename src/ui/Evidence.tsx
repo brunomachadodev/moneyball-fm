@@ -59,10 +59,17 @@ export function Evidence({c,item,results,close}:{c:Controller;item:Item;results:
     {stats.warnings.map(w=><p key={w} className={s.warning}>{w}</p>)}
     {String(c.market!.scope.coverage)==='unconfirmed' && <p className={s.warning}>Match coverage unconfirmed. Close to review scope.</p>}
     <h3>Playing profile</h3>
-    {results.benchmarks.map(b=>{
+    <table className={s.profile}><thead><tr><th>Measure</th><th>Player</th><th>Top quarter</th></tr></thead>
+    <tbody>{results.benchmarks.map(b=>{
       const score=stats.metrics[b.name]
-      return <p key={b.name}>{item.tags.includes(b.name)?'✓ ':''}{b.name} · {rate(score===null?null:score*100)} · Top quarter {rate(b.minimum)} ({b.count} players)</p>
-    })}
+      const unit={'Frequent shooter':'Shots per 90','High-quality chances':'Expected goals per shot','Creates for others':'Expected assists per 90'}[b.name]
+      return <tr key={b.name}>
+        <th scope="row">{unit}</th>
+        <td>{rate(score===null?null:score*100)}{item.tags.includes(b.name) && <small>{b.name}</small>}</td>
+        <td>{rate(b.minimum)}<small>{b.count} players</small></td>
+      </tr>
+    })}</tbody></table>
+    <p className={s.caption}>Expected goals per shot may include penalties.</p>
     <h3>Costs to verify</h3>
     <p>Transfer valuation · {price(item)}</p>
     <p>Imported current pay · {original.financials.currentWage?.raw || 'Unknown'}</p>

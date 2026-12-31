@@ -13,9 +13,9 @@ const fields:Record<string,Field>={
   player:{label:'Player',value:name},
   age:{label:'Age',value:i=>Number(i.row.context.ageYears?.value??NaN)||null},
   minutes:{label:'Minutes',value:i=>i.row.performance.minutes?.value==null?null:i.stats.minutes},
-  rate:metric('xG / 90',i=>i.stats.primary.value),
+  rate:metric('Expected goals / 90 excluding penalties',i=>i.stats.primary.value),
   shots:metric('Shots / 90',i=>i.stats.volume.value),
-  quality:metric('xG / shot',i=>i.stats.metrics['High-quality chances']),
+  quality:metric('Expected goals / shot',i=>i.stats.metrics['High-quality chances']),
   assists:metric('Expected assists / 90',i=>i.stats.creation.value),
   transferValue:{label:'Transfer value',value:(i,e)=>i.price?.[e.sortEndpoint==='lower'?'lowMinor':'highMinor']??null,display:i=>price(i,true)},
   wage:{label:'Incoming / year',value:i=>i.wage.range?.highMinor??null,display:i=>{
@@ -58,10 +58,11 @@ export function ExplorerTable({rows,e,identity,hasWages,slots,sort,inspect,toggl
     <table aria-label="Market explorer"><thead><tr>
       <th>Pair</th>
       {columns.map(k=><th key={k} aria-sort={e.sortField===k?e.sortDirection:undefined}>
-        <button aria-describedby={['rate','quality','shots','assists','transferValue'].includes(k)?'units':undefined} onClick={()=>sort(k)}>{fields[k]!.label}
+        <button aria-describedby={['rate','quality','shots','assists','transferValue'].includes(k)?'units':undefined} onClick={()=>sort(k)}>{k==='rate'?<>Expected goals / 90<small>excluding penalties</small></>:fields[k]!.label}
           <span aria-hidden="true">{e.sortField!==k?' ↕':e.sortDirection==='ascending'?' ↑':' ↓'}</span>
         </button>
       </th>)}
+      {e.preset==='financials' && <th>Current annual pay</th>}
       <th>Evidence</th>
     </tr></thead>
     <tbody>{rows.map(i=>{
@@ -76,11 +77,11 @@ export function ExplorerTable({rows,e,identity,hasWages,slots,sort,inspect,toggl
         </td>
         {columns.slice(1).map(k=>{
           const field=fields[k]!
-          return <td key={k}>{field.display?.(i)??field.value(i,e)??'—'}</td>
+          return <td key={k} data-sorted={e.sortField===k}>{field.display?.(i)??field.value(i,e)??'—'}</td>
         })}
-        <td>{i.reason??(i.short?'Short sample':i.fee==='fit'?'Range fits':i.fee==='overlap'?'Check price':'Lead')}
-          {e.preset==='financials' && <small>Current annual pay · {currentAnnualPay(i.row.financials.currentWage)}</small>}
-        </td>
+        {e.preset==='financials' && <td>{currentAnnualPay(i.row.financials.currentWage)}</td>}
+        <td><span className={s.badge} data-fee={i.reason?'other':i.fee}>{i.reason??(i.short?'Short sample':i.fee==='fit'?'Range fits':i.fee==='overlap'?'Check price':'Lead')}
+        </span></td>
       </tr>
     })}</tbody></table>
   </div>

@@ -54,7 +54,7 @@ export function Shortlist({c}:{c:Controller}){
       <button onClick={()=>c.navigate('explorer')}>Open Explorer</button>
     </div></div>
     <p>{rows.length} bookmarked · {result.eligible} eligible in market · Median {rate(result.median)} expected goals per 90 excluding penalties</p>
-    <div className={s.actions}>{actions.map((key,i)=><button id={'filter-'+key} key={key} aria-pressed={filter===key}
+    <div className={s.segments}>{actions.map((key,i)=><button id={'filter-'+key} key={key} aria-pressed={filter===key}
       onClick={()=>c.edit({...p,workspace:{...w,navigation:{...n,shortlistFilter:key}}})}>
       {labels[i]} ({key==='all'?rows.length:rows.filter(r=>(reviews.get(r.playerId!)!.decision??'pending')===key).length})
     </button>)}</div>
@@ -70,7 +70,7 @@ export function Shortlist({c}:{c:Controller}){
         if(apply)choose(replacement.slot,replacement.id)
         replace(undefined)
       }}/>}
-    {rows.length>=2 && <div className={s.grid}>
+    {rows.length>=2 && <div className={s.pair}>
       {chosen.map((row,k)=><label key={k}>Player {k+1}<select value={row?.playerId??''} onChange={event=>{
         const value=event.target.value
         if(value && row)replace({slot:k,id:value})
@@ -93,7 +93,7 @@ export function Shortlist({c}:{c:Controller}){
             <small>{row.context.club?.raw||'Unknown club'} · {String(row.performance.minutes?.value??'Unknown')} min · Row {row.recordNumber}</small></td>
           <td>{value===null?'—':rate(value*100)}</td>
           <td>{price(item,true)}</td>
-          <td>{labels[actions.indexOf(v.decision??'pending')]}{v.note?' · Has notes':''}
+          <td><span className={s.badge} data-fee={v.decision==='scout'?'fit':'other'}>{labels[actions.indexOf(v.decision??'pending')]}</span>{v.note?' · Has notes':''}
             <small>{outstanding(v)?'Check '+outstanding(v):'Terms recorded'}</small></td>
         </tr>
       })}</tbody></table>
@@ -151,7 +151,7 @@ export function QuoteComparison({c,left,right}:{c:Controller;left:string;right:s
       return <div key={id}><h3>{label}</h3>
         <p>Asking price · {v.price?quoteText(v.price):'Unknown'}{limit(v.fee,transferCap)}</p>
         <p>Requested wage · {v.wage?quoteText(v.wage):'Unknown'}{v.wage?.amount.period==='week'?' · '+euros(v.annual!)+' per year':''}{limit(v.annual,annualWageCap,'annual cap')}</p>
-        <button id={'terms-'+id} className={s.link} onClick={()=>c.select(id,true)}>Record terms for {label}</button>
+
       </div>
     })}</div>
     {a.fee!==undefined&&a.annual!==undefined&&b.fee!==undefined&&b.annual!==undefined?

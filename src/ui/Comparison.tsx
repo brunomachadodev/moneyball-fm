@@ -91,12 +91,13 @@ export function Comparison({c}:{c:Controller}){
       <p>Remove {title} and their attached evidence from this project?</p>
       <div className={s.actions}><button onClick={()=>restore(true)}>Confirm removal</button><button onClick={()=>ask(undefined)}>Cancel</button></div>
     </div>}
-    <p>Market median {rate(r.median)} · {r.eligible} eligible of {market.rowCount} imported · {r.filters.minimumMinutes}+ minutes</p>
+    <p className={s.caption}>Market median {rate(r.median)} · {r.eligible} eligible of {market.rowCount} imported · {r.filters.minimumMinutes}+ minutes</p>
     {issues.length>0 && <div className={s.warning} role="status">
       <strong>Difference unavailable</strong>
       <ul>{issues.map(issue=><li key={issue}>{issue}</li>)}</ul>
       {own?'Review scope and replace squad stats with minutes and expected goals excluding penalties for the same matches.':'Review imported minutes and expected goals excluding penalties.'}
     </div>}
+    {costs && !own && <p className={s.insight}>{gap(a,b,left,title)}</p>}
     <div className={s.cards}>
       {[a,right].map((item,k)=>{
         const squad=k===1&&own
@@ -112,17 +113,20 @@ export function Comparison({c}:{c:Controller}){
           {costs?<p className={s.price}>Transfer value <strong>{squad?'Incumbent':price(k===0?a:b,true)}</strong></p>:
             <div className={s.metric}><strong>{metric(item.stats.primary.value)}</strong>Expected goals per 90<br/>excluding penalties</div>}
           {squad?<p>{source!.kind==='manualSquad'?'Manual entry':'Squad CSV · '+source!.rowCount+' rows'} · {source!.scope.period??'Period unknown'} · {source!.scope.competitions.join(', ')||'Competitions unknown'} · {source!.scope.coverage}</p>:
-            <button id={'evidence-'+row.playerId} className={s.link} onClick={()=>inspect(k===0?a:b)}>View evidence for {label}</button>}
+            <div className={s.line}>
+            <button id={'evidence-'+row.playerId} className={s.link} onClick={()=>inspect(k===0?a:b)}>View evidence<span className={s.sr}> for {label}</span></button>
+            {costs&&!own && <button id={'terms-'+row.playerId} className={s.outline} onClick={()=>c.select(row.playerId!,true)}>Record terms<span className={s.sr}> for {label}</span></button>}
+            </div>}
         </article>
       })}
     </div>
-    {delta!==null && <p className={s.meta}>{own?
+    {delta!==null && <p className={costs?s.caption:s.insight}>{own?
       'Candidate minus incumbent · '+(delta>0?'+':'')+(delta/100).toFixed(2):
       delta===0?'Equal displayed rates':(delta>0?left:title)+' recorded '+(Math.abs(delta)/100).toFixed(2)+' more'} expected goals per 90 excluding penalties.</p>}
     {[a,right].some(i=>i.stats.minutes>0&&i.stats.minutes<900) && <p className={s.warning}>Short sample · under 900 minutes. Treat rates as provisional.</p>}
-    {costs && !own && <p>{gap(a,b,left,title)}</p>}
+
     {costs && <p>Transfer values are estimates. Current pay does not establish incoming demands.</p>}
-    <div className={s.comparison}><table aria-label={costs?'Costs':'Performance'}>
+    <div className={s.comparison} role="region" aria-label="Player measures" tabIndex={0}><table aria-label={costs?'Costs':'Performance'}>
       <thead><tr><th>Measure</th><th scope="col">{left}</th><th scope="col">{title}</th></tr></thead>
       <tbody>{costs?<>
         {r.filters.transferCap!==null&&line('Transfer cap · '+money(r.filters.transferCap),fee(a),own?'—':fee(b))}
@@ -138,7 +142,7 @@ export function Comparison({c}:{c:Controller}){
     {costs && source && <details><summary>Squad pay evidence</summary>
       <p>Original imported pay · {p.squad!.rows[0]!.financials.currentWage?.raw||'Unknown'}</p>
     </details>}
-    <p>— means unavailable or inapplicable.</p>
+    <p className={s.caption}>{!costs && 'Expected goals per shot may include penalties. '}— means unavailable or inapplicable.</p>
     {costs && !own && <QuoteComparison c={c} left={left} right={title}/>}
     {active && <Evidence c={c} item={active} results={r} close={()=>inspect(undefined)}/>}
   </section>

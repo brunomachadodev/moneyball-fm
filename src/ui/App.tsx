@@ -19,6 +19,8 @@ export function App() {
   const exploring=nav?.view==='explorer'
   const reviewing=!!nav?.reviewPlayerId || nav?.view==='shortlist'
 
+  const current=nav?.returnView && nav.reviewPlayerId ? nav.returnView : nav?.view
+  const section=current==='comparison'?c.p?.workspace.comparison.origin:current
   const market = useRef<HTMLInputElement>(null)
   const project = useRef<HTMLInputElement>(null)
   useEffect(() => monitorShell(setAvailability), [])
@@ -54,14 +56,13 @@ export function App() {
         Moneyball
       </div>
       <nav aria-label="Workspace">
-        {live ? <button aria-current={!reviewing&&!exploring&&!comparing?'page':undefined} disabled={!!c.draft||c.preview} onClick={()=>c.navigate('discover')}>Discover</button> : <span aria-current="page">Discover</span>}
-        <button aria-current={exploring?'page':undefined} disabled={!live||!!c.draft||c.preview} onClick={()=>c.navigate('explorer')}>Explorer</button>
-        <button aria-current={reviewing?'page':undefined} disabled={!live||!!c.draft||c.preview}
+        {live ? <button aria-current={section==='discover'?'page':undefined} disabled={!!c.draft||c.preview} onClick={()=>c.navigate('discover')}>Discover</button> : <span aria-current="page">Discover</span>}
+        <button aria-current={section==='explorer'?'page':undefined} disabled={!live||!!c.draft||c.preview} onClick={()=>c.navigate('explorer')}>Explorer</button>
+        <button aria-current={section==='shortlist'?'page':undefined} disabled={!live||!!c.draft||c.preview}
           onClick={()=>c.navigate('shortlist')}>Shortlist{live?' ('+c.p!.reviews.filter(r=>r.shortlisted).length+')':''}</button>
       </nav>
       {live ? <div className={styles.status}>
-        <span>{c.draft?'Draft':c.status}</span>
-        <button className={styles.outline} disabled={c.busy||c.preview} onClick={()=>c.save('Save')}>Save project ›</button>
+        <ProjectTools c={c} open={()=>project.current?.click()} csv={()=>market.current?.click()}/>
       </div> : <span role="status" className={styles.status}>
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
           <rect x="4" y="4" width="16" height="13" rx="1"/><path d="M4 17l-2 3h20l-2-3"/>
@@ -81,7 +82,7 @@ export function App() {
       {availability==='Offline access unavailable' && import.meta.env.PROD && <p className={styles.warning}>
         Save any changes to a file before closing. Reconnect and reopen this site to restore offline access.
       </p>}
-      <p role="status">{c.reading?'Validating project…':c.saving?'Writing project…':c.message}</p>
+      <p className={styles.feedback} role="status">{c.reading?'Validating project…':c.saving?'Writing project…':c.message}</p>
       {(c.pending || c.action || c.inspection) && <Prompt key={c.action??(c.inspection?'inspect':'open')} c={c}/>}
       {initial ? <>
       <p className={styles.eyebrow}>Market discovery</p>
@@ -97,14 +98,19 @@ export function App() {
         <button disabled={c.busy} ref={choose} className={styles.primary} onClick={() => market.current?.click()}>Choose CSV</button>
         <p>Using FM27 Exporter? Hover over the player list and press F8.</p>
       </section>
-      <button disabled={c.busy} className={styles.secondary} onClick={() => project.current?.click()}>
+      <div className={styles.resume}>
+      <button disabled={c.busy} aria-description="Work on a copy" className={styles.secondary} onClick={() => project.current?.click()}>
         <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round">
           <path d="M2 19V5q0-2 2-2h5l3 3h8q2 0 2 2v11q0 2-2 2H4q-2 0-2-2ZM2 10h20"/>
         </svg>
-        Choose saved project
+        Choose saved project <small aria-hidden="true">Work on a copy</small>
       </button>
-      {'showOpenFilePicker' in window && <button disabled={c.busy} className={styles.secondary} onClick={c.openDirect}>Open for editing</button>}
+      {'showOpenFilePicker' in window && <button disabled={c.busy} aria-description="Save to the original" className={styles.secondary} onClick={c.openDirect}>
+        <svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" stroke="currentColor" fill="none" strokeWidth="2"><path d="M13 5H4v15h15v-9M10 14l1-4 8-8 3 3-8 8z"/></svg>
+        Open for editing <small aria-hidden="true">Save to the original</small></button>}
+      </div>
       <p role="status" className={styles.notice}>Files stay on this device.</p>
+      <details className={styles.help}><summary>Which FM view?</summary>In Player Search include Player, Club, Position, Division, Minutes and Non Penalty Expected Goals. Check the selection and row count before exporting.</details>
       </> : <>
         {stage && <p className={styles.eyebrow}>Market discovery</p>}
         {stage && active && <p>Current market · {active.rowCount} rows · unchanged until confirmed</p>}
@@ -124,17 +130,16 @@ export function App() {
           {scope && <Scope c={c} close={()=>setScope(false)}/>}
           {comparing ? <Comparison c={c}/> : exploring ? <Explorer c={c}/> : <>
             {!reviewing && <Workspace c={c}/>}
-            {(reviewing || active.rowCount<=500) && <ReviewPage c={c}/>}
+            {reviewing && <ReviewPage c={c}/>}
           </>}
-          <ProjectTools c={c} open={()=>project.current?.click()}/>
           <p className={styles.sr}>Market imported</p>
-          <p className={styles.notice}>{availability}</p>
+          <footer className={styles.foot}><span>{availability}</span><span>Files stay on this device · Save before closing</span></footer>
         </div>}
-        <div className={styles.actions}>
-          {stage && <button onClick={cancel}>Cancel</button>}
+        {stage && <div className={styles.actions}>
+          <button onClick={cancel}>Cancel</button>
           <button onClick={() => market.current?.click()} disabled={c.busy||c.preview}>Choose another file</button>
-        </div>
-        <details><summary>Which FM view?</summary>Open Player Search and include Player, Club, Position, Division, Minutes and Non Penalty Expected Goals. Check the selection and row count, then export with F8.</details>
+        </div>}
+        {stage && <details><summary>Which FM view?</summary>Open Player Search and include Player, Club, Position, Division, Minutes and Non Penalty Expected Goals. Check the selection and row count, then export with F8.</details>}
       </>}
     </main>
   </>
