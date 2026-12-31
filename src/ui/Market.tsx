@@ -74,19 +74,19 @@ export function Review({ meta, active, accept }: { meta: Summary; active?: Marke
       <h2>Review scope</h2>
       <p>Exclude your club to rank players. Confirm match coverage after import.</p>
       <div className={s.grid}>
-        <label>Expected rows in FM (optional)
-          <input type="number" min="0" max={Number.MAX_SAFE_INTEGER} value={expected} onChange={e => { setExpected(e.target.value); setPartial(false) }}/>
-        </label>
-        <label>Your club
+        <label className={s.fullField}>Your club
           <select value={check} onChange={e => setCheck(e.target.value as Settings['ownClubCheck'])}>
             <option value="unconfirmed">Unconfirmed · inspect only</option>
             <option value="identified">Exclude a club in this file</option>
             <option value="preExcluded">I excluded my club in FM</option>
           </select>
         </label>
-        {check === 'identified' && <label>Club to exclude<select required value={club} onChange={e => setClub(e.target.value)}>
+        {check === 'identified' && <label className={s.fullField}>Club to exclude<select required value={club} onChange={e => setClub(e.target.value)}>
           <option value="">Select club</option>{meta.clubs.map(c => <option key={c}>{c}</option>)}
         </select></label>}
+        <label className={s.fullField}>Expected rows in FM (optional)
+          <input type="number" min="0" max={Number.MAX_SAFE_INTEGER} value={expected} onChange={e => { setExpected(e.target.value); setPartial(false) }}/>
+        </label>
         <label>Period {meta.rateOnly ? '(required)' : '(optional)'}<input placeholder="Unconfirmed" value={period} required={meta.rateOnly} onChange={e => { setPeriod(e.target.value); setVerified(false) }}/></label>
         <label>Competitions (optional)<input placeholder="Unconfirmed" value={competitions} onChange={e => setCompetitions(e.target.value)}/></label>
       </div>

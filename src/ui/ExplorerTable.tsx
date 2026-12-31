@@ -36,7 +36,11 @@ export function matching(r:Results,e:Settings){
   return rows.filter(i=>!query || fold(name(i)+' '+(i.row.context.club?.raw??'')).includes(query))
 }
 export function sortLabel(e:Settings){
-  return Object.hasOwn(fields,e.sortField)?fields[e.sortField]!.label:'Source order'
+  if(!Object.hasOwn(fields,e.sortField))return 'Source order'
+  const up=e.sortDirection==='ascending'
+  if(e.sortField==='player')return up?'Name · A to Z':'Name · Z to A'
+  const label=e.sortField==='transferValue'?(e.sortEndpoint==='lower'?'Lowest estimate':'Highest estimate'):fields[e.sortField]!.label
+  return label+(up?' · low to high':' · high to low')
 }
 export function sorted(rows:Item[],e:Settings){
   if(!Object.hasOwn(fields,e.sortField)) return [...rows].sort((a,b)=>a.row.recordNumber-b.row.recordNumber)
@@ -63,7 +67,7 @@ export function ExplorerTable({rows,e,identity,hasWages,slots,sort,inspect,toggl
         </button>
       </th>)}
       {e.preset==='financials' && <th>Current annual pay</th>}
-      <th>Evidence</th>
+      <th>Status</th>
     </tr></thead>
     <tbody>{rows.map(i=>{
       const id=i.row.resolution==='representative'?i.row.playerId:null

@@ -10,7 +10,28 @@ type Item = Results['inspected'][number]
 export const name = (r:Item) => String(r.row.context.displayName?.value ?? 'Unknown')
 export const rate = (value:number | null) => value === null ? '—' : (value / 10000).toFixed(4).replace(/0{1,2}$/, '')
 
+type PlayerRow=Pick<Item['row'],'context'|'recordNumber'>
+export function rowSuffixes(rows:PlayerRow[]){
+  const seen=new Set<string>(),duplicates=new Set<string>()
+  const key=(row:PlayerRow)=>String(row.context.displayName?.raw??'').normalize().toLowerCase()
+  for(const row of rows){
+    const value=key(row)
+    if(seen.has(value))duplicates.add(value)
+    seen.add(value)
+  }
+  return (row:PlayerRow)=>duplicates.has(key(row))?' · Row '+row.recordNumber:''
+}
+
+export function minutes(row:Pick<Item['row'],'performance'>){
+  const value=row.performance.minutes?.value
+  return typeof value==='number'?value.toLocaleString('en-US'):'Unknown'
+}
+
 export function price(item:Item,compact=false) {
+  return valuation(item,compact)
+}
+
+export function valuation(item:Pick<Item,'price'|'fee'>,compact=true){
   if(!item.price) return item.fee==='unavailable'?'Not for sale':'Unknown'
   const money=(n:number)=>compact && n%100000===0 ? '€'+n/1e8+'M' : new Intl.NumberFormat('en-IE',{style:'currency',currency:'EUR',
     minimumFractionDigits:0,maximumFractionDigits:2}).format(n/100)
@@ -52,12 +73,27 @@ export function Evidence({c,item,results,close}:{c:Controller;item:Item;results:
     <div className={s.line}><span className={s.eyebrow}>Player evidence</span><button onClick={close}>Close ×</button></div>
     <h2 id="player-name">{name(item)}</h2>
     <p>{row.context.club?.raw} · {row.context.positionText?.raw}</p>
-    <p>{item.reason ?? (item.short?'Shorter sample':'Meets the threshold')} · {String(row.performance.minutes?.value ?? 'Unknown')} minutes</p>
+    <p>{item.reason ?? (item.short?'Shorter sample':'Meets the threshold')} · {minutes(row)} minutes</p>
+    {id && <div className={s.line}>
+      <button className={s.primary} disabled={c.preview} onClick={()=>{close(); c.select(id)}}>Review {name(item)}</button>
+      <Bookmark c={c} id={id} label={name(item)}/>
+    </div>}
+    {review && <p>{review.decision ?? 'To review'}{review.note && ' · Has notes'}{p.quotes.some(q=>q.playerId===id) && ' · Has quotes'}</p>}
     <div className={s.metric}><strong>{rate(value===null?null:value*100)}</strong>Expected goals per 90<br/>excluding penalties</div>
     <p>{stats.primary.reason} · Median {rate(results.median)} · Threshold {rate(results.threshold)}</p>
     <p>Calculated from total · {rate(stats.primary.calculated===null?null:stats.primary.calculated*100)}</p>
     {stats.warnings.map(w=><p key={w} className={s.warning}>{w}</p>)}
     {String(c.market!.scope.coverage)==='unconfirmed' && <p className={s.warning}>Match coverage unconfirmed. Close to review scope.</p>}
+    <details><summary>View imported stats · row {row.recordNumber}</summary>
+      <ol>{p.market.columns.map(col=>{
+        const cell=source.find(v=>v.columnPosition===col.position)
+        const change=p.corrections.find(v=>v.sourceId===p.market.id && v.rowId===row.id && v.field===col.field)
+        return <li key={col.position}><strong>{col.label}</strong> · {cell ? (cell.raw||'(blank)') : 'Ignored'} {cell?.unit}
+          {cell?.reason && ' · '+cell.reason}
+          {change && <p>Correction · {JSON.stringify(change.replacement)} · {change.reason} · {change.source} · {change.recordedAt}</p>}
+        </li>
+      })}</ol>
+    </details>
     <h3>Playing profile</h3>
     <table className={s.profile}><thead><tr><th>Measure</th><th>Player</th><th>Top quarter</th></tr></thead>
     <tbody>{results.benchmarks.map(b=>{
@@ -74,21 +110,6 @@ export function Evidence({c,item,results,close}:{c:Controller;item:Item;results:
     <p>Transfer valuation · {price(item)}</p>
     <p>Imported current pay · {original.financials.currentWage?.raw || 'Unknown'}</p>
     <p>Incoming wage · {item.wage.basis}</p>
-    {id && <div className={s.line}>
-      <button className={s.primary} disabled={c.preview} onClick={()=>{close(); c.select(id)}}>Review {name(item)}</button>
-      <Bookmark c={c} id={id} label={name(item)}/>
-    </div>}
-    {review && <p>{review.decision ?? 'To review'}{review.note && ' · Has notes'}{p.quotes.some(q=>q.playerId===id) && ' · Has quotes'}</p>}
-    <details><summary>View imported stats · row {row.recordNumber}</summary>
-      <ol>{p.market.columns.map(col=>{
-        const cell=source.find(v=>v.columnPosition===col.position)
-        const change=p.corrections.find(v=>v.sourceId===p.market.id && v.rowId===row.id && v.field===col.field)
-        return <li key={col.position}><strong>{col.label}</strong> · {cell ? (cell.raw||'(blank)') : 'Ignored'} {cell?.unit}
-          {cell?.reason && ' · '+cell.reason}
-          {change && <p>Correction · {JSON.stringify(change.replacement)} · {change.reason} · {change.source} · {change.recordedAt}</p>}
-        </li>
-      })}</ol>
-    </details>
   </dialog>
 }
 

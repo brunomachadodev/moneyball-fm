@@ -4,7 +4,7 @@ import { compare } from '../project/comparison'
 import { SquadButton } from './Comparison'
 import { terms, toggleSlot, workspace } from '../project/model'
 import { summarize } from '../import/market'
-import { decimal, Editor, mode, PreviewStatus, FilterLabel } from './Analysis'
+import { decimal, Editor, mode, PreviewStatus, FilterLabel, hasFilters } from './Analysis'
 import { Evidence, name, rate, useModal } from './Evidence'
 import { ExplorerTable, matching, sorted, sortLabel, type Item, type Settings } from './ExplorerTable'
 import type { Controller } from './useProject'
@@ -108,7 +108,7 @@ export function Explorer({c}:{c:Controller}){
           undo(undefined)
         }}>Undo filters</button>}
         {(f.transferCap!==null||f.annualWageCap!==null) && <button onClick={()=>commit({...filters,transferCap:null,annualWageCap:null})}>Clear budget</button>}
-        <button onClick={()=>commit(defaults(market))}>Reset filters</button>
+        {hasFilters(market,filters) && <button onClick={()=>commit(defaults(market))}>Reset filters</button>}
 
       </div>}
     </div>
@@ -117,7 +117,7 @@ export function Explorer({c}:{c:Controller}){
       {editing && <PreviewStatus text={r.empty??(r.eligible+' eligible, '+label+' matching. '+mode(f)+' '+rate(r.threshold)+'.')}/>}
       <strong>{editing?'Preview · ':''}{f.minimumMinutes}+ minutes · {r.eligible} eligible · {r.leads.length} leads · {label} matching</strong>
       <p>{mode(f)} {rate(r.threshold)} · Median {rate(r.median)}
-        {f.transferCap!==null && ' · €'+decimal(f.transferCap,8)+'m · '+r.counts.fits+' fit · '+r.counts.overlaps+' overlap · Overlaps '+(f.includeOverlaps?'included':'excluded')}
+        {f.transferCap!==null && ' · €'+decimal(f.transferCap,8)+'m · '+r.counts.fits+' fit · '+r.counts.overlaps+' cross the budget'+(f.maximumAge!==null||f.annualWageCap!==null?' before age and wage filters':'')+' · Overlaps '+(f.includeOverlaps?'included':'excluded')}
         {f.maximumAge!==null && ' · Age up to '+f.maximumAge}
         {f.annualWageCap!==null && ' · €'+decimal(f.annualWageCap,8)+'m/year · '+r.counts.pending+' pending wage checks'}
         {!f.keepUnknownWages && ' · Unknown wages excluded'}
@@ -137,7 +137,7 @@ export function Explorer({c}:{c:Controller}){
           <option value="compact">Compact</option><option value="shooting">Shooting</option><option value="financials">Financials</option>
         </select></label>
         <label>Sort valuation by<select value={e.sortEndpoint??'upper'} onChange={event=>update({explorer:{...saved,sortField:'transferValue',sortEndpoint:event.target.value as Settings['sortEndpoint']}})}>
-          <option value="upper">Upper estimate</option><option value="lower">Lower estimate</option>
+          <option value="upper">Highest estimate</option><option value="lower">Lowest estimate</option>
         </select></label>
       </div>
       {e.rowScope!=='results' && <p>Inspecting {e.rowScope==='eligible'?'all eligible players':'all imported rows'} regardless of result filters. Applying filters returns to matching leads.</p>}
@@ -158,7 +158,7 @@ export function Explorer({c}:{c:Controller}){
         </div>}
       </section>}
       <div className={s.line}>
-        <strong role="status">{rows.length?start+1+'–'+Math.min(start+size,rows.length)+' of '+rows.length:'No matching rows'} · {sortLabel(e)} {e.sortField==='transferValue'?(e.sortEndpoint??'upper'):''} {e.sortDirection}</strong>
+        <strong role="status">{rows.length?start+1+'–'+Math.min(start+size,rows.length)+' of '+rows.length:'No matching rows'} · {sortLabel(e)}</strong>
         {rows.length>size && <div className={s.actions}>
           <button disabled={!start} onClick={()=>update({},rows[start-size]!.row.id)}>Previous page</button>
           <button disabled={start+size>=rows.length} onClick={()=>update({},rows[start+size]!.row.id)}>Next page</button>

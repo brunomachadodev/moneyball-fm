@@ -1,12 +1,26 @@
 import { Shortlist, TermsEditor } from './Recruitment'
 import { outstanding } from '../project/recruitment'
-import { useModal, rate } from './Evidence'
+import { useModal, rate, minutes, rowSuffixes } from './Evidence'
 import { measures } from '../analysis/rates'
 import { useEffect, useRef } from 'react'
 import type { Controller } from './useProject'
 import s from './App.module.css'
 
+export function FileContext({c}:{c:Controller}){
+  const {opened,files}=c.session!
+  const direct=!!files.destination && typeof window.showSaveFilePicker==='function'
+  const filename=direct?files.destination!.handle.name:opened
+  if(!filename)return null
+  const hint=direct?(files.conflict?'File changed · Use Save as':'Save updates this file'):typeof window.showSaveFilePicker==='function'?'Save to a new file':'Save downloads a new copy'
+  return <div className={s.fileContext}>
+    <strong>{direct?'Editing file':'Working on a copy of'}</strong>
+    <bdi>{filename}</bdi>
+    <span>{hint}</span>
+  </div>
+}
+
 export function ProjectTools({c,open,csv}:{c:Controller;open:()=>void;csv:()=>void}) {
+  const portable=c.session?.opened && !c.session.files.destination
   const verify=useRef<HTMLInputElement>(null)
   const panel=useRef<HTMLDivElement>(null)
   const trigger=useRef<HTMLButtonElement>(null)
@@ -17,7 +31,7 @@ export function ProjectTools({c,open,csv}:{c:Controller;open:()=>void;csv:()=>vo
   }
   return <>
     <span role="status" className={s.saveState} data-dirty={c.dirty||!!c.draft}>
-      <span className={s.sr}>Local project · </span>{c.draft?'Unsaved review draft':c.status}
+      <span className={s.sr}>Local project · </span>{c.draft?'Unsaved review draft':portable && !c.dirty?'No unsaved changes':c.status}
     </span>
     <div className={s.fileButtons}>
       <button className={s.save} disabled={c.busy||c.preview} onClick={()=>c.save('Save')}>
@@ -27,11 +41,11 @@ export function ProjectTools({c,open,csv}:{c:Controller;open:()=>void;csv:()=>vo
     </div>
     <div id="project-tools" className={s.files} popover="auto" ref={panel}>
       <h2>Project files</h2>
-      <p>Save before closing. Anyone with the file can read your notes. Use a private, non-synced folder.</p>
+      <p>Save before closing. Use a private folder because project files include your notes.</p>
       {c.preview && <p>Apply or cancel the preview to save or switch files.</p>}
-      {'showSaveFilePicker' in window && <button aria-description="Write to a new file" disabled={c.busy||c.preview} onClick={()=>run(()=>c.save('Save as'))}>Save as <small aria-hidden="true">Write to a new file</small></button>}
-      <button disabled={c.busy||c.preview} onClick={()=>run(()=>c.save('Download'))}>Download</button>
-      <button disabled={c.busy} onClick={()=>run(()=>verify.current?.click())}>Verify copy</button>
+      {typeof window.showSaveFilePicker==='function' && <button aria-description="Write to a new file" disabled={c.busy||c.preview} onClick={()=>run(()=>c.save('Save as'))}>Save as <small aria-hidden="true">Write to a new file</small></button>}
+      <button aria-description="Get a separate copy" disabled={c.busy||c.preview} onClick={()=>run(()=>c.save('Download'))}>Download <small aria-hidden="true">Get a separate copy</small></button>
+      <button aria-description="Check a downloaded file" disabled={c.busy} onClick={()=>run(()=>verify.current?.click())}>Verify copy <small aria-hidden="true">Check a downloaded file</small></button>
       <hr/>
       <button aria-description="Work on a copy" disabled={c.busy||c.preview} onClick={()=>run(open)}>Open project <small aria-hidden="true">Work on a copy</small></button>
       {'showOpenFilePicker' in window && <button aria-description="Save to the original" disabled={c.busy||c.preview} onClick={()=>run(c.openDirect)}>Open for editing <small aria-hidden="true">Save to the original</small></button>}
@@ -48,6 +62,7 @@ export function ReviewPage({c}:{c:Controller}) {
   const selected=p.workspace.navigation.reviewPlayerId
   const target=p.workspace.navigation.returnView??'shortlist'
   const rows=c.market!.rows.filter(r=>r.resolution==='representative')
+  const suffix=rowSuffixes(rows)
   const row=rows.find(r=>r.playerId===selected)
   const note=p.reviews.find(r=>r.playerId===selected)?.note ?? ''
   const raw=String(row?.context.displayName?.raw ?? '')
@@ -62,6 +77,10 @@ export function ReviewPage({c}:{c:Controller}) {
     if(selected)c.setDraft({...base,text,decision:choice})
   }
   if(p.workspace.navigation.view==='shortlist' && !selected)return <Shortlist c={c}/>
+  const picker=<label>{selected?'Switch player':'Inspect player'}<select disabled={!!draft||c.preview} value={selected??''} onChange={e=>c.select(e.target.value)}>
+        <option value="">Choose a player</option>
+        {rows.map(r=><option key={r.id} value={r.playerId!}>{r.context.displayName?.raw} · {r.context.club?.raw}{suffix(r)}</option>)}
+      </select></label>
   function back(){
     if(target==='shortlist')c.returnFocus.current='review-'+row!.id
     if(target==='comparison'){
@@ -79,9 +98,13 @@ export function ReviewPage({c}:{c:Controller}) {
       <button className={s.link} disabled={!!draft} onClick={back}>
         ← Back to {target[0]!.toUpperCase()+target.slice(1)}
       </button>
-      <h1>{name}</h1>
-      {c.session?.opened && <p>Opened from {c.session.opened}</p>}
-      <p>{row.context.club?.raw} · {String(row.performance.minutes?.value ?? 'Unknown')} minutes · {rate(primary===null?null:primary*100)} expected goals per 90 excluding penalties</p>
+      <div className={s.reviewHeader}>
+        <div>
+          <h1>{name}</h1>
+          <p>{row.context.club?.raw} · {minutes(row)} minutes · {rate(primary===null?null:primary*100)} expected goals per 90 excluding penalties</p>
+        </div>
+        {picker}
+      </div>
       {p.corrections.filter(v=>v.sourceId===p.market.id && v.rowId===row.id).map(v=>
         <p key={v.id}>Corrected {p.market.columns.find(col=>col.field===v.field)?.label} · {v.reason} · {v.source} · {v.recordedAt}</p>)}
       <button className={s.link} disabled={!!draft} onClick={()=>c.bookmark(selected)}>{review?.shortlisted?'Remove bookmark':'Add bookmark'}</button>
@@ -89,11 +112,7 @@ export function ReviewPage({c}:{c:Controller}) {
     <section key={selected} className={selected?s.panel:s.quickReview} aria-label="Player review">
       <div className={selected?s.reviewGrid:undefined}>
       <div>
-      {selected && <h2>My notes</h2>}
-      <label>Inspect player<select disabled={!!draft||c.preview} value={selected??''} onChange={e=>c.select(e.target.value)}>
-        <option value="">Choose a player</option>
-        {rows.map(r=><option key={r.id} value={r.playerId!}>{r.context.displayName?.raw} · {r.context.club?.raw} · Row {r.recordNumber}</option>)}
-      </select></label>
+      {selected?<h2>My notes</h2>:picker}
       {row && selected && <>
         <label>Decision for {name}<select ref={decisionControl} value={decision??''} onChange={e=>update(draft?.text??note,(e.target.value||null) as typeof decision)}>
           <option value="">To review</option><option value="scout">Scout</option><option value="watch">Watch</option><option value="pass">Pass</option>

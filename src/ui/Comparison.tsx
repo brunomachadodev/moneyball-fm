@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { back, compare, incumbent, withSquad } from '../project/comparison'
 import { corrected } from '../project/model'
 import { discover } from '../analysis/discover'
-import { Bookmark, Evidence, name, price, rate } from './Evidence'
+import { Bookmark, Evidence, minutes, name, price, rate } from './Evidence'
 import type { Controller } from './useProject'
 import type { Item } from './ExplorerTable'
 import { Squad } from './Squad'
@@ -59,6 +59,8 @@ export function Comparison({c}:{c:Controller}){
   if(!own && y===null)issues.push(title+' · '+right.stats.primary.reason)
   const delta=issues.length||x===null||y===null?null:x-y
   const costs=pair.tab==='costs'
+  const hasQuotes=p.reviews.some(v=>(v.playerId===pair.leftPlayerId||v.playerId===pair.rightPlayerId)
+    && (v.activeAskingPriceId||v.activeWageRequestId))
   function leave(doc=p){
     c.returnFocus.current=pair.origin==='shortlist'?(w.navigation.rowAnchorId?'review-'+w.navigation.rowAnchorId:'shortlist-pair'):pair.origin==='explorer'?(pair.rightPlayerId?'pair-caller':doc.squad?c.squadCaller.current:'squad-caller'):'discover-caller'
     c.edit(back(doc))
@@ -98,6 +100,9 @@ export function Comparison({c}:{c:Controller}){
       {own?'Review scope and replace squad stats with minutes and expected goals excluding penalties for the same matches.':'Review imported minutes and expected goals excluding penalties.'}
     </div>}
     {costs && !own && <p className={s.insight}>{gap(a,b,left,title)}</p>}
+    {(!costs||own) && delta!==null && <p className={s.insight}>{own?
+      'Candidate minus incumbent · '+(delta>0?'+':'')+(delta/100).toFixed(2):
+      delta===0?'Equal displayed rates':(delta>0?left:title)+' recorded '+(Math.abs(delta)/100).toFixed(2)+' more'} expected goals per 90 excluding penalties.</p>}
     <div className={s.cards}>
       {[a,right].map((item,k)=>{
         const squad=k===1&&own
@@ -105,11 +110,11 @@ export function Comparison({c}:{c:Controller}){
         const row=item.row
         return <article key={row.id} className={s.lead}>
           <div className={s.line}>
-            <span className={s.eyebrow}>{squad?'My squad':'Market'} · Row {row.recordNumber}</span>
+            <span className={s.eyebrow}>Player {k+1} · {squad?'My squad':'Market'}</span>
             {!squad && <Bookmark c={c} id={row.playerId!} label={label}/>}
           </div>
           <h2>{label}</h2>
-          <p>{row.context.club?.raw||'Club missing'} · {String(row.performance.minutes?.value??'Unknown')} minutes</p>
+          <p>{row.context.club?.raw||'Club missing'} · {minutes(row)} minutes</p>
           {costs?<p className={s.price}>Transfer value <strong>{squad?'Incumbent':price(k===0?a:b,true)}</strong></p>:
             <div className={s.metric}><strong>{metric(item.stats.primary.value)}</strong>Expected goals per 90<br/>excluding penalties</div>}
           {squad?<p>{source!.kind==='manualSquad'?'Manual entry':'Squad CSV · '+source!.rowCount+' rows'} · {source!.scope.period??'Period unknown'} · {source!.scope.competitions.join(', ')||'Competitions unknown'} · {source!.scope.coverage}</p>:
@@ -120,12 +125,10 @@ export function Comparison({c}:{c:Controller}){
         </article>
       })}
     </div>
-    {delta!==null && <p className={costs?s.caption:s.insight}>{own?
-      'Candidate minus incumbent · '+(delta>0?'+':'')+(delta/100).toFixed(2):
-      delta===0?'Equal displayed rates':(delta>0?left:title)+' recorded '+(Math.abs(delta)/100).toFixed(2)+' more'} expected goals per 90 excluding penalties.</p>}
     {[a,right].some(i=>i.stats.minutes>0&&i.stats.minutes<900) && <p className={s.warning}>Short sample · under 900 minutes. Treat rates as provisional.</p>}
 
-    {costs && <p>Transfer values are estimates. Current pay does not establish incoming demands.</p>}
+    {costs && !own && !hasQuotes && <p className={s.quoteHint}>No quotes yet. Choose <strong>Record terms</strong> to add a dated asking price or wage request.</p>}
+    {costs && <p className={s.caption}>Transfer values are estimates. Current pay does not establish incoming demands.</p>}
     <div className={s.comparison} role="region" aria-label="Player measures" tabIndex={0}><table aria-label={costs?'Costs':'Performance'}>
       <thead><tr><th>Measure</th><th scope="col">{left}</th><th scope="col">{title}</th></tr></thead>
       <tbody>{costs?<>

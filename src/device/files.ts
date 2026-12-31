@@ -51,6 +51,7 @@ function download(bytes:Uint8Array<ArrayBuffer>, name:string) {
 
 export type Action = 'Save'|'Save as'|'Download'
 export class Files {
+  conflict=false
   destination?:Destination
   confirmed?:number
   requested?:{revision:number;checksum:string}
@@ -72,9 +73,10 @@ export class Files {
         try {
           this.destination=await write(handle,output.bytes,known?.fingerprint)
         } catch(error) {
-          if (known && error instanceof Conflict) this.confirmed=undefined
+          if (known && error instanceof Conflict) { this.confirmed=undefined; this.conflict=true }
           throw error
         }
+        this.conflict=false
         this.confirmed=revision
         return 'Saved to file'
       }

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { discover } from '../analysis/discover'
-import { price, rate, useModal } from './Evidence'
-import { currentAnnualPay } from '../analysis/costs'
+import { price, rate, useModal, rowSuffixes, minutes, valuation } from './Evidence'
+import { costs, currentAnnualPay } from '../analysis/costs'
 import { activeTerms, blank, euros, outstanding, quoteText, type Draft, type Input, type Quote } from '../project/recruitment'
 import { compare } from '../project/comparison'
 import { toggleSlot } from '../project/model'
@@ -27,6 +27,7 @@ export function Shortlist({c}:{c:Controller}){
   const filter=n.shortlistFilter
   const reviews=new Map(p.reviews.filter(r=>r.shortlisted).map(r=>[r.playerId,r]))
   const players=c.market!.rows.filter(r=>r.resolution==='representative')
+  const suffix=rowSuffixes(players)
   const rows=players.filter(r=>reviews.has(r.playerId!))
   const [replacement,replace]=useState<{slot:number;id:string}>()
   function label(row:typeof players[number]){
@@ -49,19 +50,21 @@ export function Shortlist({c}:{c:Controller}){
     c.edit({...doc,workspace:{...doc.workspace,navigation:{...doc.workspace.navigation,rowAnchorId:null},comparison:{...doc.workspace.comparison,tab:'costs'}}})
   }
   return <>
-    <div className={s.line}><h1>Shortlist</h1><div className={s.toolbar}>
-      <button onClick={()=>c.navigate('discover')}>Go to Discover</button>
-      <button onClick={()=>c.navigate('explorer')}>Open Explorer</button>
-    </div></div>
+    <h1>Shortlist</h1>
     <p>{rows.length} bookmarked · {result.eligible} eligible in market · Median {rate(result.median)} expected goals per 90 excluding penalties</p>
     <div className={s.segments}>{actions.map((key,i)=><button id={'filter-'+key} key={key} aria-pressed={filter===key}
       onClick={()=>c.edit({...p,workspace:{...w,navigation:{...n,shortlistFilter:key}}})}>
       {labels[i]} ({key==='all'?rows.length:rows.filter(r=>(reviews.get(r.playerId!)!.decision??'pending')===key).length})
     </button>)}</div>
     {!rows.length?<p>No bookmarks yet. Open a player in Discover to add one.</p>:!visible.length?<p>No bookmarks match this filter.</p>:null}
-    {next && <p className={s.feature}>Next · <button className={s.link} onClick={()=>c.select(next.playerId!)}>
-      {next.context.displayName?.raw} · {next.context.club?.raw} · Row {next.recordNumber} · {reviews.get(next.playerId!)!.decision?'Check '+outstanding(reviews.get(next.playerId!)):'Review player'}
-    </button></p>}
+    {next && <div className={s.nextReview}>
+      <div><span className={s.eyebrow}>Next review</span>
+        <strong id="next-player">{next.context.displayName?.raw} · {next.context.club?.raw||'Unknown club'}{suffix(next)}</strong>
+      </div>
+      <button className={s.link} aria-describedby="next-player" onClick={()=>c.select(next.playerId!)}>
+        {reviews.get(next.playerId!)!.decision?'Check '+outstanding(reviews.get(next.playerId!)):'Review player'} →
+      </button>
+    </div>}
     {rows.length===1 && <p>Bookmark a second player to compare from Shortlist.</p>}
     {rows.length>=2 && filter!=='all' && <p>Compare any two bookmarks, including players outside this filter.</p>}
     {rows.length>=2 && outside && <p>One or more selected players are outside Shortlist. Choose two bookmarks here or return to Explorer to compare the current selection.</p>}
@@ -78,7 +81,7 @@ export function Shortlist({c}:{c:Controller}){
       }}>
         <option value="">{row?'Clear player '+(k+1):'Choose a bookmark'}</option>
         {row&&!reviews.has(row.playerId!)&&<option value={row.playerId!}>{label(row)} · Outside Shortlist</option>}
-        {rows.filter(r=>r.playerId!==ids[1-k]).map(r=><option key={r.id} value={r.playerId!}>{r.context.displayName?.raw} · {r.context.club?.raw} · Row {r.recordNumber}</option>)}
+        {rows.filter(r=>r.playerId!==ids[1-k]).map(r=><option key={r.id} value={r.playerId!}>{r.context.displayName?.raw} · {r.context.club?.raw}{suffix(r)}</option>)}
       </select></label>)}
       <button className={s.primary} id="shortlist-pair" disabled={outside||!chosen.every(Boolean)} onClick={open}>Compare players</button>
     </div>}
@@ -90,7 +93,7 @@ export function Shortlist({c}:{c:Controller}){
         const value=item.stats.primary.value
         return <tr key={row.id}>
           <td><button className={s.link} aria-label={label} id={'review-'+row.id} onClick={()=>c.select(id)}>{row.context.displayName?.raw}</button>
-            <small>{row.context.club?.raw||'Unknown club'} · {String(row.performance.minutes?.value??'Unknown')} min · Row {row.recordNumber}</small></td>
+            <small>{row.context.club?.raw||'Unknown club'} · {minutes(row)} min{suffix(row)}</small></td>
           <td>{value===null?'—':rate(value*100)}</td>
           <td>{price(item,true)}</td>
           <td><span className={s.badge} data-fee={v.decision==='scout'?'fit':'other'}>{labels[actions.indexOf(v.decision??'pending')]}</span>{v.note?' · Has notes':''}
@@ -124,7 +127,7 @@ export function TermsEditor({c,id,label,base}:{c:Controller;id:string;label:stri
   }
   return <>
     <h2>Record terms for {label}</h2>
-    <p>Imported valuation · {original.financials.transferValue?.raw||'Unknown'}<br/>Current annual pay · {currentAnnualPay(row.financials.currentWage)}</p>
+    <p>Imported valuation · {valuation(costs(c.market!,original as typeof row,null,null,{}))}<br/>Current annual pay · {currentAnnualPay(row.financials.currentWage)}</p>
     <p>Leave a section blank to keep its current value. Enter 0 to confirm a zero amount.</p>
     <div>{field('askingPrice','Asking price',active.price)}{field('wageRequest','Requested wage',active.wage)}</div>
     {!!history.length && <details><summary>Quote history ({history.length})</summary>
@@ -136,6 +139,7 @@ export function TermsEditor({c,id,label,base}:{c:Controller;id:string;label:stri
 export function QuoteComparison({c,left,right}:{c:Controller;left:string;right:string}){
   const p=c.p!,pair=p.workspace.comparison
   const a=activeTerms(p,pair.leftPlayerId!),b=activeTerms(p,pair.rightPlayerId!)
+  if(!a.price&&!a.wage&&!b.price&&!b.wage)return null
   const {transferCap,annualWageCap}=c.controls!.applied
   function difference(x:number,y:number,measure:string){
     return x===y?'Equal '+measure:(x<y?left:right)+' has the lower '+measure+' by '+euros(Math.abs(x-y))

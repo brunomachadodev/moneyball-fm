@@ -2,7 +2,7 @@ import { useProject } from './useProject'
 import { Comparison } from './Comparison'
 import { Explorer } from './Explorer'
 import { Scope } from './Evidence'
-import { ProjectTools, ReviewPage, Prompt } from './Projects'
+import { FileContext, ProjectTools, ReviewPage, Prompt } from './Projects'
 import { useMarket } from './useMarket'
 import { Review, Workspace } from './Market'
 import { useEffect, useRef, useState } from 'react'
@@ -119,6 +119,7 @@ export function App() {
           : stage ? <Review key={stage.id} meta={stage} active={active} accept={accept}/>
           : null}
         {active && <div hidden={!!stage} key={c.session!.key}>
+          <FileContext c={c}/>
           <div className={styles.line}>
             <span className={styles.eyebrow}>{active.scope.ownClub || 'Central strikers'}　/　{c.controls!.applied.division??'Select division'}</span>
             <button className={String(active.scope.coverage)==='confirmed'?styles.link:styles.scope}

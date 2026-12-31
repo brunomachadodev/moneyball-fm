@@ -12,6 +12,11 @@ export function decimal(value:number, digits:number) {
   const text = String(value).padStart(digits+1,'0')
   return (text.slice(0,-digits) + '.' + text.slice(-digits)).replace(/0+$/, '').replace(/\.$/,'')
 }
+export function hasFilters(market:Market,filters:Filters){
+  const initial=defaults(market)
+  return (Object.keys(initial) as (keyof Filters)[]).some(key=>initial[key]!==filters[key])
+}
+
 export function FilterLabel(){
   return <><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" fill="none">
     <path d="M2 6h5m6 0h9M2 18h10m6 0h4"/><circle cx="10" cy="6" r="3"/><circle cx="15" cy="18" r="3"/>
@@ -89,6 +94,8 @@ function ResultsView({ result:r, c, recover, editRate }: { result:Results; editR
   const rows=list==='all'?r.leads:list==='watch'?r.watch:r.visible
   const players=new Map(c.p!.reviews.map(v=>[v.playerId,v]))
   const h=r.counts
+  const all=r.visible.length===r.leads.length
+  const breakdown=h.fits+(h.fits===1?' range fits':' ranges fit')+' · '+h.overlaps+(h.overlaps===1?' crosses':' cross')+' the budget'
   const pair=c.p!.workspace.comparison
   const [first,second]=r.cards
   const featured=r.cards.map(card=>({card,lead:r.visible.find(item=>item.id===card.id)!}))
@@ -105,14 +112,17 @@ function ResultsView({ result:r, c, recover, editRate }: { result:Results; editR
         <div><strong>{r.eligible}</strong> <span>Eligible of {r.inspected.length} imported<small>{r.filters.minimumMinutes}+ minutes</small></span></div>
         <div><strong>{rate(r.median)}</strong><span>Market median<small>Eligible strikers</small></span></div>
         <div><strong>{rate(r.threshold)}</strong><span>{mode(r.filters)}<small>Scoring threshold</small></span></div>
-        <div><strong>{r.visible.length}</strong> <span>Shown of {r.leads.length} leads<small>{capped?'After budget filters':'Matching filters'}</small></span></div>
+        <div data-preview={c.preview}><strong>{r.visible.length}</strong> <span>
+          {all?(r.visible.length===1?'Matching lead':'Matching leads'):'Shown from '+r.leads.length+(r.leads.length===1?' lead':' leads')}
+          <small>{c.preview?'Live preview':all?'All leads shown':'After filters'}</small>
+        </span></div>
       </div>
       <p className={s.caption}>Median and threshold use expected goals per 90 minutes excluding penalties.</p>
       <div className={s.line}>
-        <h2>{r.empty ?? (capped ? h.fits+' '+(h.fits===1?'range fits':'ranges fit')+'. '+h.overlaps+(h.overlaps===1?' needs a price check.':' need a price check.') : r.leads.length+(r.leads.length===1?' meets':' meet')+' the scoring threshold.')}</h2>
+        <h2>{r.empty ?? (capped?breakdown:'Featured strikers')}</h2>
         {!!r.visible.length && !c.preview && <button className={s.primary} onClick={()=>c.navigate('explorer',null,'discoverResults')}>Explore {r.visible.length} {r.visible.length===1?'player':'players'} →</button>}
       </div>
-      {capped && <p className={s.caption}>{h.above} above €{decimal(cap,8)}m{h.unknown>0 && ' · '+h.unknown+' unknown'}{h.unavailable>0 && ' · '+h.unavailable+' unavailable'} · Overlaps {r.filters.includeOverlaps?'included':'excluded'}{scale>0 && r.cards.length>0 && ' · Vertical line marks your budget'}{r.filters.annualWageCap!==null && ' · Counts before wage filters'}</p>}
+      {capped && <p className={s.caption}>{r.empty && breakdown+' · '}{h.above} above €{decimal(cap,8)}m{h.unknown>0 && ' · '+h.unknown+' unknown'}{h.unavailable>0 && ' · '+h.unavailable+' unavailable'} · Overlaps {r.filters.includeOverlaps?'included':'excluded'}{scale>0 && r.cards.length>0 && ' · Vertical line marks your budget'}{r.filters.annualWageCap!==null && ' · Budget counts before wage filters'}</p>}
       {r.filters.annualWageCap !== null && <p>Annual cap €{decimal(r.filters.annualWageCap,8)}m · {h.pending} pending wage checks · Unknowns {r.filters.keepUnknownWages?'included':'excluded'}</p>}
       {r.filters.maximumAge !== null && <p>Age up to {r.filters.maximumAge}</p>}
     </div>
@@ -212,7 +222,7 @@ export function Analysis({ c, market, divisions, applied, setApplied, terms, onE
         <button id="discover-filters" ref={filtersButton} onClick={()=>open('filters')}><FilterLabel/></button>
         {previous && <button onClick={() => { setApplied(previous); setPrevious(undefined) }}>Undo filters</button>}
         {(applied.transferCap!==null||applied.annualWageCap!==null) && <button onClick={()=>commit({...applied,transferCap:null,annualWageCap:null})}>Clear budget</button>}
-        <button onClick={() => commit(defaults(market))}>Reset filters</button>
+        {hasFilters(market,applied) && <button onClick={() => commit(defaults(market))}>Reset filters</button>}
       </div>}
     </div>
     {filters ? <ResultsView c={c} editRate={()=>open('rate')} result={discover(market, filters, terms)} recover={editing ? undefined : () => commit({...applied, keepUnknownWages:true})}/> :

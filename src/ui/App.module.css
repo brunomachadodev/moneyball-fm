@@ -380,3 +380,47 @@
 @media(min-width:68rem) {
   .review .filters .grid { grid-template-columns:repeat(auto-fit,minmax(10rem,1fr)) }
 }
+
+/* File context and scope */
+.fileContext { display:flex; align-items:baseline; flex-wrap:wrap; gap:.25rem .5rem; margin:.35rem 0 1.1rem; color:var(--muted); font-size:.925rem }
+.fileContext bdi { color:var(--ink); overflow-wrap:anywhere }
+.fileContext span { margin-left:auto }
+.fullField { grid-column:1/-1 }
+.importGrid .fullField:first-child select { border-color:var(--pine) }
+.importGrid .grid { gap:.15rem .9rem }
+.files button small { font-size:.82rem }
+
+/* Distinguish preview, filter actions and selected players */
+.benchmarks [data-preview=true] small { font-weight:650; color:var(--pine); background:#deeee2; padding:.1rem .52rem; border-radius:1rem; width:fit-content; margin-top:.14rem }
+.heading .toolbar button:first-child+button { padding-left:1rem; border-left:1px solid #c4d0c7; border-radius:0 }
+.heading .toolbar button+button { color:#40574b; min-height:2rem }
+.tray > div:not(.actions) { flex:1 1 18rem; gap:.35rem .8rem; min-width:0 }
+.tray > div:not(.actions) strong { margin-right:auto }
+.tray > div:not(.actions)+div:not(.actions) { border-left:1px solid #acc8b6; padding-left:1.5rem }
+.tray .actions { flex:none; max-width:100% }
+.tray .actions button { max-width:100% }
+.drawer .line:has(.primary) { margin-block:.9rem 1.25rem; gap:.5rem; align-items:center }
+.drawer .line .primary { min-width:0; max-width:100% }
+.drawer details { border-block:1px solid var(--line); margin-top:.85rem }
+.drawer .metric { margin:.9rem 0 }
+.quoteHint { font-size:.95rem }
+
+/* Review and shortlist */
+.reviewHeader { display:grid; grid-template-columns:minmax(0,1fr) minmax(16rem,26rem); gap:1rem; align-items:center }
+.reviewHeader label { font-size:.92rem; margin:0 }
+.nextReview { display:flex; align-items:center; flex-wrap:wrap; gap:.35rem 1rem; justify-content:space-between; background:var(--mint); padding:.85rem 1.2rem; border-radius:.75rem }
+.nextReview strong { display:block; font-size:1.05rem }
+.nextReview .eyebrow { font-size:.73rem; letter-spacing:.1em }
+.nextReview .link { font-weight:650 }
+@media(max-width:60rem){
+  .fileContext span { margin-left:0; width:100% }
+  .tray > div:not(.actions)+div:not(.actions) { border:none; padding:0 }
+  .tray > div:not(.actions) { flex-basis:100% }
+  .tray > div:first-child { padding-bottom:.35rem; border-bottom:1px solid #acc8b6 }
+  .tray { gap:.35rem }
+}
+@media(max-width:48rem){
+  .reviewHeader { grid-template-columns:100%; gap:.4rem }
+  .heading .toolbar button:first-child+button { border:0; padding:0 }
+  .files button { gap:.25rem }
+}
