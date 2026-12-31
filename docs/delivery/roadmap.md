@@ -4,6 +4,8 @@
 
 **Release held.** Complete the physical M8.1, manual M8.2 and paired M8.4 checks in the [implementation backlog](backlog.md). Each backlog ID is a unit of work. The milestone numbers identify outcomes. They do not require all work to run serially.
 
+The [M9 review and M10 refinement](ux-refinement.md) form a separate UX pass while M8 awaits live qualification. They do not change the gate criteria.
+
 ## Delivery map
 
 The prerequisite column names the milestones whose outputs must be complete to close that milestone. An independent item can start earlier when its own listed dependencies are complete. A milestone closes only when all its items and its demonstration below pass.

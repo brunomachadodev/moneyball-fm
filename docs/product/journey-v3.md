@@ -2,6 +2,8 @@
 
 **Six connected desktop studies, proposed for testing.** This is the current design reference for the path below. The [independent review](../validation/journey-review.md) explains why it changes studies 01-16. Keep those studies for alternative paths and design history. The [method](../analysis/strikers.md) and local-only boundary remain unchanged. Named images stay outside Git.
 
+See [the implemented UX pass](../delivery/ux-refinement.md) for current controls, the header file menu and the desktop replay.
+
 ## Evidence and continuity
 
 Use the [125-row market snapshot](../validation/st01-experiment.md). The EUR 25m transfer budget and inclusion of overlapping ranges are deliberate example inputs. No wage cap. The manager's bookmarks, Scout choice, note and file reopening are simulated. No asking price or requested wage was supplied. The market division does not establish which matches contributed to these figures.

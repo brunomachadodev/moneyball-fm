@@ -2,6 +2,8 @@
 
 **Current decision — hold.** The [M0 shell](m0-evidence.md), [M1 import](m1-evidence.md), [M2 analysis](m2-evidence.md), [M3 projects](m3-evidence.md), [M4 Discover](m4-evidence.md), [M5 Explorer](m5-evidence.md), [M6 comparison](m6-evidence.md) and [M7 recruitment](m7-evidence.md) passed milestone checks. The [2026-12-30 qualification record](m8-evidence.md) covers candidate 6cc5963. M8.1 and M8.2 have pending physical and manual checks. M8.3 passed for the measured workloads. M8.4 awaits paired trials. M8.5 blocks release until all gates pass. The [backlog](backlog.md) defines where to correct failures. [MVP acceptance](../validation/mvp-acceptance.md) owns expected behavior and [engineering QA](../validation/engineering-qa.md) owns the test method. The source audit is a reference for expected values.
 
+The [subsequent UX preview](ux-refinement.md) changes the interface. The gate table below remains specific to 6cc5963. Repeat qualification on the build selected for live trials.
+
 ## Recording progress
 
 Use a separate dated record for each candidate. Identify the build and revision, app and file format versions, mapping and ST01 versions, browser, OS, input alias, test environment and reviewer. For each item or gate record its ID, date, starting state, action, expected and observed result, status and evidence reference. For a failure include the affected work item, correction and retest result. Shared records contain only anonymized evidence. Keep named data, traces, screenshots and projects on the manager's device.

@@ -114,3 +114,7 @@ The manager authorized [M6 comparison](delivery/m6-evidence.md) and independent 
 ## 2026-12-30 | M8 qualification
 
 The manager authorized [candidate qualification](delivery/m8-evidence.md) and independent review. The manager asked to leave second-device evidence, a fresh market and manager timings pending. Engineering narrowed the provisional CSV ceiling to the largest measured workload and added recovery for missing immutable resources. The [release decision](delivery/release.md) remains on hold.
+
+## 2026-12-31 | M9 and M10 UX focus
+
+The manager prioritized UX and visual refinement while live testing is unavailable. The [UX record](delivery/ux-refinement.md) covers the independent reviews and implemented changes. The previous release hold stands. The ranking method and file format remain unchanged.
