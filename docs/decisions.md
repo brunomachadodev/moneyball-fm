@@ -122,3 +122,7 @@ The manager prioritized UX and visual refinement while live testing is unavailab
 ## 2026-12-31 | Independent design recheck
 
 A senior UX designer reviewed all 13 states before and after the [follow-up changes](delivery/ux-refinement.md#independent-design-recheck). Keep the two featured players, the warm canvas and green actions. Make the active file, cohort behind each count and next recruitment action explicit. Preserve the M8 release hold and keep the player captures private.
+
+## 2026-12-31 | M11 analytical methodology audit
+
+The manager authorized four independent reviews, external research and analysis of the original LaLiga export. The [audit](analysis/m11-audit.md) recommends retaining ST01 v0.2 provisionally for scouting enquiries. The [sensitivity study](validation/m11-sensitivity.md) documents the effects of alternative rules. No code, new defaults or model changes were requested. Later output, comparable terms and the M8 release checks remain open.

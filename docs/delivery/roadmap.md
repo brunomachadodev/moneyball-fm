@@ -6,6 +6,8 @@
 
 The [M9 review and M10 refinement](ux-refinement.md) form a separate UX pass while M8 awaits live qualification. They do not change the gate criteria.
 
+The [M11 analytical audit](../analysis/m11-audit.md) is complete as a desk study. [Sensitivity results](../validation/m11-sensitivity.md) support retaining ST01 provisionally. Follow-up performance and actual deal terms remain untested. No changes to the scoring rules were authorized.
+
 ## Delivery map
 
 The prerequisite column names the milestones whose outputs must be complete to close that milestone. An independent item can start earlier when its own listed dependencies are complete. A milestone closes only when all its items and its demonstration below pass.

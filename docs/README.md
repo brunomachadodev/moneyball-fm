@@ -53,6 +53,8 @@ Start with [decisions](decisions.md), then read the document that owns the quest
 | Which columns go in the first view? | [ST01 striker view](data/striker-view.md) | All ten shooting fields captured |
 | Which inputs are needed and what do they mean? | [Field dictionary](data/fields.md) | Proposed |
 | How do we surface a useful lead? | [Striker analysis](analysis/strikers.md) | Proposed v0.2 |
+| Does the method find bargains? | [M11 methodology audit](analysis/m11-audit.md) | Four specialist reviews, research and future validation |
+| Which assumptions change the players we find? | [M11 sensitivity results](validation/m11-sensitivity.md) | Exposure, thresholds, alternatives, penalties and fee ranges |
 | What changed the shortlist? | [125-player experiment](validation/st01-experiment.md) | Observed in one save |
 | How will we test decisions and resolve unknowns? | [Validation plan](validation/plan.md) | Pending |
 

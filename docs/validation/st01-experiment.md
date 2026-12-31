@@ -94,6 +94,8 @@ Example EUR 10m discovery session, with no wage limit specified. The shortlist s
 
 ## Next falsification tests
 
+The [M11 audit](../analysis/m11-audit.md) extends these tests with a proposed follow-up protocol. The [new calculations](m11-sensitivity.md) use this same snapshot.
+
 1. Verify period, cup coverage, positions and WD meanings in FM. Compare the two near-budget alternatives against actual quotes. Reclassify using both fee and wage constraints.
 2. Save the original 31 and the six watch cases as a fixed private cohort. At a later snapshot in the same season check club changes, resets and scope before differencing minutes and NP-xG totals. Never subtract per-90 rates to estimate later output.
 3. For players with at least 450 new comparable minutes, compare median later NP-xG/90 for the original nine, the eight goals leaders and the full eligible group. Report overlap, exclusions and minutes separately. Track who earned playing time among watch cases. Repeat in a second window before changing defaults. If the chance screen fails to separate later output, revisit the profile and threshold.

@@ -2,6 +2,8 @@
 
 **Proposed methodology v0.2** | 29 December 2026. Tested descriptively on [one 125-player snapshot](../validation/st01-experiment.md). Rules are proposals under the [confirmed product direction](../decisions.md). They have not been validated against later performances or actual deal prices.
 
+See the [M11 independent audit](m11-audit.md) and [sensitivity results](../validation/m11-sensitivity.md) before proposing changes to the thresholds or interpreting the list as evidence of value.
+
 The first search asks which central strikers got valuable chances often enough to investigate at the prices shown. Keep performance, playing style, price and evidence separate. The dashboard should explain the next scouting action. The table should let the manager audit or challenge it.
 
 ## 1. Performance | Start from comparable opportunities
