@@ -34,7 +34,7 @@ export function ProjectTools({c,open,csv}:{c:Controller;open:()=>void;csv:()=>vo
       <span className={s.sr}>Local project · </span>{c.draft?'Unsaved review draft':portable && !c.dirty?'No unsaved changes':c.status}
     </span>
     <div className={s.fileButtons}>
-      <button className={s.save} disabled={c.busy||c.preview} onClick={()=>c.save('Save')}>
+      <button aria-keyshortcuts="Control+S" title="Save (Ctrl+S)" className={s.save} disabled={c.busy||c.preview} onClick={()=>c.save('Save')}>
         <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" fill="none" strokeWidth="2"><path d="M4 3h12l5 5v13H3V3zM7 3v6h9V3M7 21v-8h10v8"/></svg>Save
       </button>
       <button ref={trigger} popoverTarget="project-tools" aria-label="Project files" title="Project files">⌄</button>
@@ -43,15 +43,15 @@ export function ProjectTools({c,open,csv}:{c:Controller;open:()=>void;csv:()=>vo
       <h2>Project files</h2>
       <p>Save before closing. Use a private folder because project files include your notes.</p>
       {c.preview && <p>Apply or cancel the preview to save or switch files.</p>}
-      {typeof window.showSaveFilePicker==='function' && <button aria-description="Write to a new file" disabled={c.busy||c.preview} onClick={()=>run(()=>c.save('Save as'))}>Save as <small aria-hidden="true">Write to a new file</small></button>}
+      {typeof window.showSaveFilePicker==='function' && <button aria-description="Write to a new file" disabled={c.busy||c.preview} onClick={()=>run(()=>c.save('Save as'))}>Save as <small aria-hidden="true">New file · Ctrl+Shift+S</small></button>}
       <button aria-description="Get a separate copy" disabled={c.busy||c.preview} onClick={()=>run(()=>c.save('Download'))}>Download <small aria-hidden="true">Get a separate copy</small></button>
       <button aria-description="Check a downloaded file" disabled={c.busy} onClick={()=>run(()=>verify.current?.click())}>Verify copy <small aria-hidden="true">Check a downloaded file</small></button>
       <hr/>
-      <button aria-description="Work on a copy" disabled={c.busy||c.preview} onClick={()=>run(open)}>Open project <small aria-hidden="true">Work on a copy</small></button>
-      {'showOpenFilePicker' in window && <button aria-description="Save to the original" disabled={c.busy||c.preview} onClick={()=>run(c.openDirect)}>Open for editing <small aria-hidden="true">Save to the original</small></button>}
+      <button aria-description="Work on a copy" disabled={c.busy||c.preview} onClick={()=>run(open)}>Open project <small aria-hidden="true">Copy · Ctrl+O</small></button>
+      {typeof window.showOpenFilePicker==='function' && typeof window.showSaveFilePicker==='function' && <button aria-description="Save to the original" disabled={c.busy||c.preview} onClick={()=>run(c.openDirect)}>Open for editing <small aria-hidden="true">Save to the original</small></button>}
       <button aria-description="Import market CSV" disabled={c.busy||c.preview} onClick={()=>run(csv)}>Choose another file <small aria-hidden="true">Import market CSV</small></button>
     </div>
-    <input hidden ref={verify} type="file" accept=".moneyball.json" onChange={e=>{
+    <input hidden ref={verify} type="file" accept=".moneyball.json,.json" onChange={e=>{
       c.read(e.target.files?.[0],true);e.target.value=''
     }}/>
   </>
@@ -162,10 +162,10 @@ export function Prompt({c}:{c:Controller}) {
       </div>
     </> : pending && <>
       <h2 id="confirm-title">Replace this investigation?</h2>
-      <p>{pending.project.project.saveAlias} · {pending.project.market.rowCount} rows</p>
+      <p>{pending.opened && <><bdi>{pending.opened}</bdi> · </>}{pending.project.project.saveAlias} · {pending.project.market.rowCount} rows</p>
       <p>{c.dirty||c.draft||c.preview?'Unsaved changes and drafts will be discarded.':'The new investigation will replace this session.'}</p>
       <div className={s.actions}>
-        <button onClick={()=>c.replace(pending)}>Discard and replace</button>
+        <button onClick={()=>c.replace(pending)}>{c.dirty||c.draft||c.preview?'Discard and replace':'Open project'}</button>
         {!c.preview && <button onClick={()=>{close();c.save('Save')}}>Save current and stay</button>}
       </div>
     </>}

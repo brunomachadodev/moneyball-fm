@@ -424,3 +424,47 @@
   .heading .toolbar button:first-child+button { border:0; padding:0 }
   .files button { gap:.25rem }
 }
+
+/* A returning manager can go straight to a project without importing again. */
+.header[data-home=true] { grid-template-columns:1fr auto; padding-block:1.05rem }
+.start { margin-top:clamp(-2rem,-2vh,-.5rem) }
+.start h1 { margin:.6rem 0 .85rem }
+.start .intro { font-size:1.08rem }
+.launch { border:1px solid #d0dbd2; background:#fffefa; margin:2rem auto 1.25rem; border-radius:1.15rem; overflow:hidden }
+.launch[data-over=true] { outline:3px solid var(--pine); background:var(--mint) }
+.launchGrid { display:grid; grid-template-columns:1fr 1fr; padding:2rem 0 }
+.launchGrid > div { display:flex; flex-direction:column; align-items:center; padding:0 2rem; gap:.75rem }
+.launchGrid > div + div { border-left:1px solid var(--line) }
+.launchGrid svg { width:2rem; height:2rem; stroke:var(--pine); fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round }
+.launchGrid h2 { font-size:1.6rem; margin:0 }
+.launchGrid p { max-width:18rem; margin:0 auto .45rem; flex:1; color:var(--muted) }
+.launchGrid .primary,.openCopy { width:100%; max-width:16rem; padding:.8rem .6rem; border-radius:.55rem; font-size:1.02rem; font-weight:650; border:1px solid var(--pine) }
+.openCopy { color:var(--pine) }
+.openCopy:hover { background:var(--mint) }
+.launchGrid .link,.launchGrid small { padding:.25rem; font-size:.94rem }
+.dropHint { margin:0; padding:.9rem 1rem; background:#f0f6ef; border-top:1px dashed #a6b8a9; color:#385548; font-size:.94rem }
+.guide { margin:1.2rem auto; color:var(--muted); max-width:42rem }
+.guide summary { cursor:pointer; color:var(--pine); font-weight:650 }
+.guide ol { text-align:left }
+.guide li + li { margin-top:.7rem }
+.review .practice { border-left:3px solid var(--pine); background:var(--mint); padding:.65rem 1rem; border-radius:.4rem }
+@media(max-width:42rem){
+  .launchGrid { grid-template-columns:1fr; padding:1.25rem; gap:1.15rem }
+  .launchGrid > div { padding:0; gap:.5rem }
+  .launchGrid > div + div { border-left:0; border-top:1px solid var(--line); padding-top:1rem }
+  .launchGrid svg { display:none }
+  .header[data-home=true] .status { text-align:right; padding-left:.6rem }
+  .start { margin-top:-1.4rem }
+  .launch { margin-top:1.25rem }
+}
+
+.benchmarks strong { white-space:nowrap }
+.benchmarks > div { flex-wrap:wrap; row-gap:.25rem }
+.scroll table { min-width:30rem; overflow-wrap:normal }
+.scroll :is(th,td):is(:first-child,:nth-child(4),:nth-child(5)) { white-space:nowrap }
+.scroll :is(td:nth-child(2),td:nth-child(3)) { overflow-wrap:break-word; min-width:6rem }
+@media(max-width:25rem){ .benchmarks strong { font-size:1.4rem } }
+
+.scroll + .actions { margin-top:1rem }
+.review .scrollHint { display:none }
+@media(max-width:35rem){ .review .scrollHint { display:block; color:var(--muted); font-size:.9rem } }

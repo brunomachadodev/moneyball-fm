@@ -6,7 +6,8 @@ import { FileContext, ProjectTools, ReviewPage, Prompt } from './Projects'
 import { useMarket } from './useMarket'
 import { Review, Workspace } from './Market'
 import { useEffect, useRef, useState } from 'react'
-import { monitorShell, type Availability } from '../device/offline'
+import { Start, sampleFile, sampleName } from './Start'
+import { desktop, monitorShell, type Availability } from '../device/offline'
 import styles from './App.module.css'
 
 export function App() {
@@ -25,7 +26,8 @@ export function App() {
   const project = useRef<HTMLInputElement>(null)
   useEffect(() => monitorShell(setAvailability), [])
 
-  const { stage, start, cancel, accept } = useMarket(c.publish)
+  const { stage, start, cancel, accept } = useMarket((m,practice)=>c.publish(m,practice?sampleName:undefined))
+  const practiceTrigger=useRef(false)
   const choose = useRef<HTMLButtonElement>(null)
   const main = useRef<HTMLElement>(null)
   const live=!!active && !stage
@@ -43,11 +45,30 @@ export function App() {
     }
     if (exploring && !stage && nav?.rowAnchorId) return
     if (stage || active) { main.current?.focus({preventScroll:true}); window.scrollTo(0,0) }
+    else if(practiceTrigger.current){document.getElementById('practice')?.focus();practiceTrigger.current=false}
     else if (market.current?.dataset.used) choose.current?.focus()
   }, [stage, c.session?.key, reviewing, exploring, comparing, nav?.reviewPlayerId])
 
+  useEffect(()=>{
+    if(!c.preview && c.message==='Apply or cancel the preview before saving or opening a project.')c.report('')
+  },[c.preview,c.message])
+  useEffect(()=>{
+    function shortcut(event:KeyboardEvent){
+      if(!(event.ctrlKey||event.metaKey)||event.altKey)return
+      const key=event.key.toLowerCase()
+      if(key!=='s'&&(key!=='o'||event.shiftKey))return
+      event.preventDefault()
+      if(event.repeat||stage||c.busy||document.querySelector('dialog[open]'))return
+      if(c.preview){c.report('Apply or cancel the preview before saving or opening a project.');return}
+      document.getElementById('project-tools')?.hidePopover()
+      if(key==='o')project.current?.click()
+      else if(live)void c.save(event.shiftKey?'Save as':'Save')
+    }
+    window.addEventListener('keydown',shortcut)
+    return ()=>window.removeEventListener('keydown',shortcut)
+  })
   return <>
-    <header className={styles.header}>
+    <header className={styles.header} data-home={initial}>
       <div className={styles.brand}>
         <svg width="46" height="24" viewBox="0 0 46 24" aria-hidden="true">
           <path d="M3 23a20 20 0 0 1 40 0" fill="none" stroke="currentColor" strokeWidth="6"/>
@@ -55,22 +76,22 @@ export function App() {
         </svg>
         Moneyball
       </div>
-      <nav aria-label="Workspace">
+      {!initial && <nav aria-label="Workspace">
         {live ? <button aria-current={section==='discover'?'page':undefined} disabled={!!c.draft||c.preview} onClick={()=>c.navigate('discover')}>Discover</button> : <span aria-current="page">Discover</span>}
         <button aria-current={section==='explorer'?'page':undefined} disabled={!live||!!c.draft||c.preview} onClick={()=>c.navigate('explorer')}>Explorer</button>
         <button aria-current={section==='shortlist'?'page':undefined} disabled={!live||!!c.draft||c.preview}
           onClick={()=>c.navigate('shortlist')}>Shortlist{live?' ('+c.p!.reviews.filter(r=>r.shortlisted).length+')':''}</button>
-      </nav>
+      </nav>}
       {live ? <div className={styles.status}>
         <ProjectTools c={c} open={()=>project.current?.click()} csv={()=>market.current?.click()}/>
       </div> : <span role="status" className={styles.status}>
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
           <rect x="4" y="4" width="16" height="13" rx="1"/><path d="M4 17l-2 3h20l-2-3"/>
         </svg>
-        {availability}
+        {desktop?'Desktop · Ready offline':availability}
       </span>}
     </header>
-    <main ref={main} tabIndex={-1} className={initial ? undefined : styles.review}>
+    <main data-close={c.saving?'writing':c.dirty||c.draft||c.preview?'unsaved':'clean'} ref={main} tabIndex={-1} className={initial ? undefined : styles.review}>
       <input hidden type="file" accept=".csv" ref={market} onChange={e => {
         e.target.dataset.used = 'yes'
         if(!c.busy && !c.preview) start(e.target.files)
@@ -84,35 +105,14 @@ export function App() {
       </p>}
       <p className={styles.feedback} role="status">{c.reading?'Validating project…':c.saving?'Writing project…':c.message}</p>
       {(c.pending || c.action || c.inspection) && <Prompt key={c.action??(c.inspection?'inspect':'open')} c={c}/>}
-      {initial ? <>
-      <p className={styles.eyebrow}>Market discovery</p>
-      <h1>Start with your player search</h1>
-      <p className={styles.intro}>Choose a Football Manager CSV to review your market.</p>
-      <section aria-labelledby="drop-title" className={styles.drop}
-        onDragOver={event => event.preventDefault()}
-        onDrop={event => { event.preventDefault(); if(!c.busy) start(event.dataTransfer.files) }}>
-        <svg aria-hidden="true" width="52" height="58" viewBox="0 0 48 56" stroke="currentColor" fill="none" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round">
-          <path d="M28 3H9a4 4 0 0 0-4 4v42a4 4 0 0 0 4 4h30a4 4 0 0 0 4-4V18L28 3v15h15M24 43V26m-8 8 8-8 8 8"/>
-        </svg>
-        <h2 id="drop-title">Drop your Player Search CSV here</h2>
-        <button disabled={c.busy} ref={choose} className={styles.primary} onClick={() => market.current?.click()}>Choose CSV</button>
-        <p>Using FM27 Exporter? Hover over the player list and press F8.</p>
-      </section>
-      <div className={styles.resume}>
-      <button disabled={c.busy} aria-description="Work on a copy" className={styles.secondary} onClick={() => project.current?.click()}>
-        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round">
-          <path d="M2 19V5q0-2 2-2h5l3 3h8q2 0 2 2v11q0 2-2 2H4q-2 0-2-2ZM2 10h20"/>
-        </svg>
-        Choose saved project <small aria-hidden="true">Work on a copy</small>
-      </button>
-      {'showOpenFilePicker' in window && <button disabled={c.busy} aria-description="Save to the original" className={styles.secondary} onClick={c.openDirect}>
-        <svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" stroke="currentColor" fill="none" strokeWidth="2"><path d="M13 5H4v15h15v-9M10 14l1-4 8-8 3 3-8 8z"/></svg>
-        Open for editing <small aria-hidden="true">Save to the original</small></button>}
-      </div>
-      <p role="status" className={styles.notice}>Files stay on this device.</p>
-      <details className={styles.help}><summary>Which FM view?</summary>In Player Search include Player, Club, Position, Division, Minutes and Non Penalty Expected Goals. Check the selection and row count before exporting.</details>
-      </> : <>
-        {stage && <p className={styles.eyebrow}>Market discovery</p>}
+      {initial ? <Start choose={choose} busy={c.busy}
+        csv={()=>market.current?.click()} open={()=>project.current?.click()} edit={c.openDirect}
+        practice={()=>{practiceTrigger.current=true;start([sampleFile()],true)}}
+        drop={files=>{
+          if(files.length===1 && files[0]?.name.toLowerCase().endsWith('.json'))void c.read(files[0])
+          else start(files)
+        }}/> : <>
+        {stage && !(typeof stage==='object' && 'practice' in stage && stage.practice) && <p className={styles.eyebrow}>Market discovery</p>}
         {stage && active && <p>Current market · {active.rowCount} rows · unchanged until confirmed</p>}
         {typeof stage === 'string' ? <h1 role="status">{stage === 'reading' ? 'Reading CSV…' : 'Opening market…'}</h1>
           : stage && 'error' in stage ? <><h1>Check your export</h1><p role="alert">{stage.error}</p></>
@@ -120,6 +120,7 @@ export function App() {
           : null}
         {active && <div hidden={!!stage} key={c.session!.key}>
           <FileContext c={c}/>
+          {c.p!.project.saveAlias===sampleName && <p className={styles.practice}>Practice market · Fictional players. Try a €15m transfer cap, then bookmark a player. <button className={styles.link} disabled={c.busy||c.preview} onClick={()=>market.current?.click()}>Use my CSV</button></p>}
           <div className={styles.line}>
             <span className={styles.eyebrow}>{active.scope.ownClub || 'Central strikers'}　/　{c.controls!.applied.division??'Select division'}</span>
             <button className={String(active.scope.coverage)==='confirmed'?styles.link:styles.scope}

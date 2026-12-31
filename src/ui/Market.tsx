@@ -16,7 +16,7 @@ function Stats({ meta }: { meta: Summary }) {
 }
 
 function Records({ rows, market }: { rows: Row[]; market?: Market }) {
-  return <div className={s.scroll} role="region" aria-label="Player records" tabIndex={0}>
+  return <><p className={s.scrollHint}>Scroll sideways for more columns.</p><div className={s.scroll} role="region" aria-label="Player records" tabIndex={0}>
     <table><thead><tr><th>Row</th><th>Player</th><th>Club</th><th>Minutes</th><th>Expected goals<br/>excluding penalties</th>{market && <th>Identity / club</th>}</tr></thead>
       <tbody>{rows.map(r => <tr key={r.id}>
         <td>{r.recordNumber}</td><td>{r.context.displayName?.raw || 'Unknown'}</td>
@@ -25,7 +25,7 @@ function Records({ rows, market }: { rows: Row[]; market?: Market }) {
         {market && <td>{ownership(r, market)}</td>}
       </tr>)}</tbody>
     </table>
-  </div>
+  </div></>
 }
 
 function Inspect({ meta, rows }: { meta: Summary; rows: Row[] }) {
@@ -46,16 +46,27 @@ function Inspect({ meta, rows }: { meta: Summary; rows: Row[] }) {
   </details>
 }
 
-export function Review({ meta, active, accept }: { meta: Summary; active?: Market; accept: (settings: Settings) => void }) {
+export function Review({ meta, active, accept }: { meta: Summary & {practice?:boolean}; active?: Market; accept: (settings: Settings) => void }) {
   const [expected, setExpected] = useState('')
   const [partial, setPartial] = useState(false)
   const [club, setClub] = useState('')
-  const [check, setCheck] = useState<Settings['ownClubCheck']>('unconfirmed')
+  const [check, setCheck] = useState<Settings['ownClubCheck']>(meta.practice?'preExcluded':'unconfirmed')
   const [period, setPeriod] = useState('')
   const [competitions, setCompetitions] = useState('')
   const [verified, setVerified] = useState(false)
   const mismatch = expected !== '' && Number(expected) !== meta.rowCount
   const same = active?.sourceDigest === meta.sourceDigest
+  if(meta.practice)return <>
+    <p className={s.eyebrow}>Practice · 24 fictional strikers</p>
+    <h1>Review market import</h1>
+    <section className={s.panel}>
+      <h2>Start with a sample league</h2>
+      <p>Your club is already excluded. Import the sample to find six leads, then try a transfer budget.</p>
+      <button className={s.primary} onClick={()=>accept({ownClubCheck:'preExcluded',ownClub:'',period:'Practice season',competitions:'Practice League',rateVerified:false,expectedCount:24,partialAccepted:false})}>Import market</button>
+    </section>
+    <h2>First three records</h2>
+    <Records rows={meta.samples}/>
+  </>
   return <>
     <h1>Review market import</h1>
     <Stats meta={meta}/>

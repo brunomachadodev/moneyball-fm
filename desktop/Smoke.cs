@@ -1,0 +1,52 @@
+using System;
+using System.IO;
+using System.Threading.Tasks;
+using Microsoft.Web.WebView2.Core;
+
+// Compiled into a separate test executable only. No automation bridge ships.
+static class Smoke {
+    static string log, copy=Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"test.moneyball.json");
+    static bool complete;
+    public static void Finish(string msg,int code) {
+        File.WriteAllText(Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"smoke.log"),log+"\n"+msg);
+        Environment.Exit(code);
+    }
+    public static void Download(CoreWebView2DownloadStartingEventArgs e) {
+        e.ResultFilePath=copy;
+        e.Cancel=false;
+        e.DownloadOperation.StateChanged+=(s,a)=>{
+            if(((CoreWebView2DownloadOperation)s).State==CoreWebView2DownloadState.Completed)complete=true;
+        };
+    }
+    static async Task Wait(CoreWebView2 core,string check) {
+        for(int i=0;i<100;i++){
+            if(await core.ExecuteScriptAsync("!!("+check+")")=="true")return;
+            await Task.Delay(100);
+        }
+        throw new Exception(check+" "+await core.ExecuteScriptAsync("document.body.innerText.slice(0,500)"));
+    }
+    static async Task Click(CoreWebView2 core,string name) {
+        string button="Array.from(document.querySelectorAll('button')).find(b=>b.innerText.trim().startsWith('"+name+"')||b.getAttribute('aria-label')==='"
+            +name+"')";
+        await Wait(core,button);
+        await core.ExecuteScriptAsync(button+".click()");
+    }
+    public static async Task Run(CoreWebView2 core) {
+        log=await core.ExecuteScriptAsync("[location.origin,typeof showOpenFilePicker,typeof showSaveFilePicker,document.querySelector('main').dataset.close]");
+        await Click(core,"Try a practice market");
+        await Click(core,"Import market");
+        await Wait(core,"document.querySelector('article') && document.querySelector('main').dataset.close==='unsaved'");
+        await Click(core,"Project files");
+        await Click(core,"Download");
+        for(int i=0;i<100&&!complete;i++)await Task.Delay(100);
+        if(!complete)throw new Exception("Missing download. "+await core.ExecuteScriptAsync("document.body.innerText.slice(0,300)"));
+        log+="\nProject bytes "+new FileInfo(copy).Length;
+        var data=Convert.ToBase64String(File.ReadAllBytes(copy));
+        await core.ExecuteScriptAsync("(()=>{const dt=new DataTransfer();dt.items.add(new File([Uint8Array.from(atob('"+data+"'),c=>c.charCodeAt(0))],'test.json'));const el=document.querySelector('input[accept=\".json\"]');el.files=dt.files;el.dispatchEvent(new Event('change',{bubbles:true}))})()");
+        await Click(core,"Discard and replace");
+        await Wait(core,"document.body.innerText.includes('Project verified and reopened.') && document.querySelector('main').dataset.close==='clean'");
+        await Click(core,"Explorer");
+        await Wait(core,"document.querySelector('tbody [data-row]')");
+        Finish("PASS practice, download, verified reopen, Explorer",0);
+    }
+}

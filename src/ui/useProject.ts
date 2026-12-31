@@ -153,7 +153,11 @@ export function useProject() {
   const status=!session?'':dirty ? session.files.confirmed===undefined?'Unsaved':'Changes since save' : 'Saved to file'
   return {returnFocus,squadCaller,p,session,market,invalidDraft,draftError,draft,setDraft,select,apply,undo,undoNote,navigate,bookmark,edit,
     pending,setPending,inspection,setInspection,migrate,replace,read,openDirect,save,action,setAction,
-    publish:(market:Market)=>offer({project:fromMarket(market),saved:false}),
+    publish:(market:Market,alias?:string)=>{
+      const project=fromMarket(market)
+      if(alias)project.project.saveAlias=alias
+      offer({project,saved:false})
+    },
     busy,saving,reading,status,message,report,resolve,preview,dirty,
     controls:p && {applied:applied!,terms:quotes!,onEdit:setPreview,
       setApplied:(f:Filters)=>edit({...p,workspace:{...workspace(f,p.workspace),explorer:p.workspace.explorer}})}}

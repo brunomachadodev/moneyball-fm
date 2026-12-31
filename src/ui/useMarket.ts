@@ -3,9 +3,9 @@ import type { Market, Reply, Settings, Summary } from '../import/market'
 
 
 type Job = { worker: Worker; generation: number; revision: number }
-type Stage = Summary | 'reading' | 'applying' | { error: string } | null
+type Stage = (Summary & {practice:boolean}) | 'reading' | 'applying' | { error: string } | null
 
-export function useMarket(publish:(m:Market)=>void) {
+export function useMarket(publish:(m:Market,practice:boolean)=>void) {
   const [stage, setStage] = useState<Stage>(null)
   const current = useRef<Job | null>(null)
   const session = useRef({ generation: 0, revision: 0 })
@@ -15,7 +15,7 @@ export function useMarket(publish:(m:Market)=>void) {
   }
   useEffect(() => stop, [])
   function cancel() { stop(); setStage(null) }
-  function start(files: FileList | null) {
+  function start(files: FileList | File[] | null, practice=false) {
     if (!files?.length) return
     stop()
     const file = files[0]!
@@ -33,13 +33,13 @@ export function useMarket(publish:(m:Market)=>void) {
         if (session.current.generation !== job.generation || session.current.revision !== job.revision) {
           stop()
           setStage({ error: 'Market changed. Choose the file again to review replacement.' })
-        } else if ('preview' in reply) setStage(reply.preview)
+        } else if ('preview' in reply) setStage({...reply.preview,practice})
         else {
           stop()
           if ('error' in reply) setStage(reply)
           else {
             session.current = { generation: job.generation + 1, revision: 0 }
-            publish(reply.market)
+            publish(reply.market,practice)
             setStage(null)
           }
         }

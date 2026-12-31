@@ -1,6 +1,8 @@
+export const desktop=location.origin==='https://moneyball.invalid'
 export type Availability = 'Checking offline access' | 'Ready offline' | 'Offline access unavailable'
 
 export function monitorShell(report: (status: Availability) => void) {
+  if(desktop){report('Ready offline');return}
   const unavailable = 'Offline access unavailable'
   if (!import.meta.env.PROD || !('serviceWorker' in navigator)) {
     report(unavailable)
