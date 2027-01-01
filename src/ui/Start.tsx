@@ -8,12 +8,15 @@ export function sampleFile(){
   const last=['Costa','Silva','Meyer','Ramos']
   const rows=Array.from({length:24},(_,i)=>{
     const x=20+(i*7)%41
+    // 1,800 minutes = twenty 90s. This fictional sample has no penalties.
+    const expected=x/5, shots=32+(i*13)%47, goals=Math.round(expected)+i%5-2
     const price=1+(i*23)%26
     return [first[i%6]+' '+last[Math.floor(i/6)],clubs[(i+Math.floor(i/6))%6],
       'Practice League','ST (C)',20+i%14,1800,(x/5).toFixed(2),(x/100).toFixed(2),
-      '€'+price+'M - €'+(price+5)+'M',20+i,Math.round(x/5)].join(',')
+      '€'+price+'M - €'+(price+5)+'M',shots,goals,
+      (expected/shots).toFixed(2),(goals-expected).toFixed(2),((i*11%25)/5).toFixed(2),i%4].join(',')
   })
-  const heading='Player,Club,Division,Position,Age,Minutes,NP-xG,NP-xG/90,Transfer Value,Shots,Goals'
+  const heading='Player,Club,Division,Position,Age,Minutes,NP-xG,NP-xG/90,Transfer Value,Shots,Goals,xG/shot,xG-OP,xA,Free Kick Shots'
   return new File([[heading,...rows].join('\n')],'practice.csv',{type:'text/csv'})
 }
 

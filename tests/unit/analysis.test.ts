@@ -1,3 +1,7 @@
+import { chartData } from '../../src/analysis/charts'
+import { peerProfile } from '../../src/analysis/profile'
+import { allShotExpected } from '../../src/analysis/rates'
+import { feeSteps, scenario } from '../../src/analysis/budget'
 import { test, expect } from 'vitest'
 import { readMarket } from '../../src/import/reader'
 import { publish, resolveGroup } from '../../src/import/market'
@@ -132,4 +136,67 @@ test('unknown wage recovery counts only otherwise visible leads', async () => {
   expect(r.empty).toBe('Include unknown wages to restore 1 lead.')
   expect(r.hiddenForWages).toBe(1)
   expect(discover(m,{...filters,keepUnknownWages:true}).visibleIds).toEqual([m.rows[0]!.playerId])
+})
+
+test('fee steps preserve equal upper bounds, plateaus, zero and missing evidence',async()=>{
+  const market=await source([
+    line(1,45,'€0'),line(2,47,'€1M - €5M'),line(3,45,'€5M'),line(4,47,'€5M - €8M'),
+    line(5,54,'€8M - €10M'),line(6,70,'Not for Sale'),line(7,60,'-'),line(8,60,'€0',800),
+  ])
+  const result=discover(market,{...defaults(market),fixedMinimum:4500})
+  const million=100000000
+  expect(feeSteps(result.leads)).toEqual([
+    {cap:0,best:45,count:1},{cap:5*million,best:47,count:3},
+    {cap:8*million,best:47,count:4},{cap:10*million,best:54,count:5},
+  ])
+  const sample=scenario(result,8*million)
+  expect(sample.leaders.map(l=>l.record)).toEqual([2,4])
+  expect(sample.groups.unavailable.map(l=>l.record)).toEqual([6])
+  expect(sample.groups.unknown.map(l=>l.record)).toEqual([7])
+  expect(sample.groups.overlap.map(l=>l.record)).toEqual([5])
+  expect(result.filters.transferCap).toBeNull()
+  expect(result.visible).toHaveLength(7)
+  expect(()=>scenario(result,-1)).toThrow()
+  expect(()=>scenario(result,1.5)).toThrow()
+})
+
+test('fee preview and applied Discover agree across restrictions without changing the benchmark',async()=>{
+  const market=await source([...batch(20),line(20,60,'€3M - €5M'),line(21,70,'€6M'),line(22,51,'-')])
+  for(const extra of [{},{includeOverlaps:false},{maximumAge:20},{keepUnknownWages:false},{annualWageCap:0}]){
+    const filters={...defaults(market),...extra}
+    const result=discover(market,filters)
+    expect(scenario(result,0).best).toBeNull()
+    for(const cap of [0,1e8,3e8,5e8-1,5e8,6e8]){
+      const sample=scenario(result,cap)
+      const actual=discover(market,{...filters,transferCap:cap})
+      expect(sample.shown).toBe(actual.visible.length)
+      expect(actual.threshold).toBe(result.threshold)
+      expect(sample.groups.fit).toHaveLength(actual.counts.fits)
+      expect(sample.groups.overlap).toHaveLength(actual.counts.overlaps)
+      expect(Object.values(sample.groups).flat()).toHaveLength(actual.leads.length)
+    }
+  }
+})
+
+test('percentiles use distinct valid samples, average tied ranks and exclude short observations',async()=>{
+  const market=await source([...batch(19),line(19,47).replace(',20,2.00,',',0,0.00,'),line(20,47,'€0',800)])
+  const r=discover(market,{...defaults(market),transferCap:0})
+  const profile=peerProfile(r,r.inspected[0]!,r.inspected[19]!)
+  expect(profile[0]).toMatchObject({count:20,left:{rank:47,raw:45},right:{rank:100,raw:47}})
+  expect(profile[2]).toMatchObject({count:19,left:{raw:22,rank:null},right:{raw:null,rank:null}})
+  expect(profile[3]).toMatchObject({count:20,left:{rank:50},right:{rank:50}})
+  expect(peerProfile(r,r.inspected[20]!,r.inspected[19]!)[0]?.left).toEqual({rank:null,raw:47})
+})
+
+test('derived all-shot totals subtract signed overperformance and require both inputs',async()=>{
+  const csv=['Player,Club,Division,Position,Minutes,NP-xG,Goals,xG-OP',
+    'North,FC,League,ST (C),900,4.50,6,-3.37','East,FC,League,ST (C),900,4.50,12,5.96',
+    'West,FC,League,ST (C),900,4.50,0,-','South,FC,League,ST (C),900,4.50,-,1.00']
+  const data=await readMarket(new Blob([csv.join('\n')]))
+  expect(data.rows.map(r=>allShotExpected(r.performance))).toEqual([937n,604n,null,null])
+  const market=publish(data,{expectedCount:null,partialAccepted:false,ownClub:'',ownClubCheck:'preExcluded',period:'',competitions:'',rateVerified:false})
+  const result=discover(market)
+  expect(chartData(result,'goals')).toMatchObject({points:[{x:937,y:600},{x:604,y:1200}],missing:2})
+  expect(chartData(result,'shots')).toMatchObject({points:[],missing:4})
+  expect(chartData(result,'fee')).toMatchObject({points:[],missing:4})
 })

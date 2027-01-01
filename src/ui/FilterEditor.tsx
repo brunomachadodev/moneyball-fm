@@ -8,6 +8,15 @@ export function decimal(value:number, digits:number) {
   const text = String(value).padStart(digits+1,'0')
   return (text.slice(0,-digits) + '.' + text.slice(-digits)).replace(/0+$/, '').replace(/\.$/,'')
 }
+export function parseDecimal(text:string, digits:number) {
+  const input=text.trim()
+  if (!/^\d+(\.\d+)?$/.test(input)) return null
+  const [whole, fraction = ''] = input.split('.')
+  if (fraction.length > digits) return null
+  const scaled=Number(whole + fraction.padEnd(digits,'0'))
+  return Number.isSafeInteger(scaled) ? scaled : null
+}
+
 export function hasFilters(market:Market,filters:Filters){
   const initial=defaults(market)
   return (Object.keys(initial) as (keyof Filters)[]).some(key=>initial[key]!==filters[key])
@@ -50,9 +59,8 @@ export function Editor({ focusRate, focusBudget, count, initial, divisions, prev
       if(!fields.has(key)) continue
       const input = String(fields.get(key)).trim()
       if (!input && key !== 'minimumMinutes') { draft[key] = null; continue }
-      const [whole, fraction = ''] = input.split('.')
-      const scaled = Number(whole + fraction.padEnd(digits,'0'))
-      if (!/^\d+(\.\d+)?$/.test(input) || fraction.length > digits || !Number.isSafeInteger(scaled)) return fail(key)
+      const scaled = parseDecimal(input,digits)
+      if (scaled === null) return fail(key)
       if (key === 'fixedMinimum' && scaled >= 10 ** 14) return fail(key)
       draft[key] = scaled
     }

@@ -44,7 +44,34 @@ try{
   await click('Filters')
   await p.getByLabel('Transfer cap').fill('25')
   await click('Apply filters')
+  step='market chart coverage and fee steps'
+  await click('Market charts')
+  const dialog=p.getByRole('dialog')
+  await expect(dialog).toContainText('18 of 31 eligible plotted')
+  await expect(dialog).toContainText('11 above €40m · 2 not for sale')
+  for(const label of ['Volume vs quality','Goals vs expectation']){
+    await click(label)
+    await expect(dialog).toContainText('31 of 31 eligible plotted')
+  }
+  await p.keyboard.press('Escape')
+  await click('Test a budget')
+  for(const [amount,count,rate] of [[25,3,'0.47'],[28,4,'0.47'],[30,5,'0.54'],[33,6,'0.54'],[114,7,'0.63']]){
+    await p.getByLabel('Test cap').fill(String(amount))
+    await expect(button('Full fits ('+count+')')).toBeVisible()
+    await expect(dialog.getByText(rate,{exact:true}).first()).toBeVisible()
+  }
+  await click('Reset to applied')
+  await click('Check price (3)')
+  await dialog.getByRole('button',{name:/^Compare .* with /}).last().click()
+  const quick=p.getByRole('dialog',{name:'Compare with the best full fit'})
+  for(const [index,pair] of [[82,82],[47,97],[75,38],[5,12]].entries()){
+    const values=quick.getByRole('region').nth(index).locator('strong')
+    await expect(values).toHaveText(pair.map(value=>'Percentile '+value+' / 100'))
+  }
+  await click('Back to fees')
+  await p.keyboard.press('Escape')
   await click('Compare both')
+  await expect(p.getByRole('row',{name:/Expected goals · all shots/})).toContainText('9.37')
   step='squad preflight'
   await click('Compare with my squad')
   await click('Import squad stats')

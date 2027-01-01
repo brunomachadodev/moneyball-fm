@@ -123,7 +123,7 @@ export function App() {
           : null}
         {active && <div hidden={!!stage} key={c.session!.key}>
           <FileContext c={c}/>
-          {c.p!.project.saveAlias===sampleName && <p className={styles.practice}>Practice market · Fictional players. Try a €15m transfer cap, then bookmark a player. <button className={styles.link} disabled={c.busy||c.preview} onClick={()=>market.current?.click()}>Use my CSV</button></p>}
+          {c.p!.project.saveAlias===sampleName && <p className={styles.practice}>Practice market · Fictional players. Choose Test a budget and try €15m, then compare two players. <button className={styles.link} disabled={c.busy||c.preview} onClick={()=>market.current?.click()}>Use my CSV</button></p>}
           <div className={styles.line}>
             <span className={styles.eyebrow}>{active.scope.ownClub || 'Central strikers'}　/　{c.controls!.applied.division??'Select division'}</span>
             <button className={String(active.scope.coverage)==='confirmed'?styles.link:styles.scope}

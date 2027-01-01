@@ -64,6 +64,16 @@ function highlights(rows: (Ranked & { fee:string })[], capped: boolean) {
   return cards
 }
 
+export function restrictionFor(f:Filters, age:unknown, cost:Pick<ReturnType<typeof costs>,'fee'|'pay'>) {
+  return f.maximumAge !== null && (typeof age !== 'number' || age > f.maximumAge) ? 'Age outside filter'
+    : cost.fee === 'above' ? 'Above transfer cap'
+    : cost.pay === 'above' ? 'Above wage cap'
+    : f.transferCap !== null && cost.fee === 'unavailable' ? 'Unavailable'
+    : f.transferCap !== null && cost.fee === 'unknown' ? 'Missing valuation'
+    : cost.fee === 'overlap' && !f.includeOverlaps ? 'Range crosses cap'
+    : cost.pay === 'unknown' && !f.keepUnknownWages ? 'Unknown wage' : null
+}
+
 export function discover(market: Market, f = defaults(market), terms: Terms = {}) {
   for (const value of [f.minimumMinutes, f.fixedMinimum, f.transferCap, f.annualWageCap, f.maximumAge])
     if (value !== null && (!Number.isSafeInteger(value) || value < 0)) throw Error('Invalid filter value')
@@ -100,13 +110,7 @@ export function discover(market: Market, f = defaults(market), terms: Terms = {}
     const performance = block ?? (!eligible && !short ? 'Below minutes floor'
       : threshold === null ? 'Choose a fixed minimum'
       : stats.primary.value! * 100 < threshold ? 'Below scoring threshold' : null)
-    const restriction = f.maximumAge !== null && (typeof age !== 'number' || age > f.maximumAge) ? 'Age outside filter'
-      : cost.fee === 'above' ? 'Above transfer cap'
-      : cost.pay === 'above' ? 'Above wage cap'
-      : f.transferCap !== null && cost.fee === 'unavailable' ? 'Unavailable'
-      : f.transferCap !== null && cost.fee === 'unknown' ? 'Missing valuation'
-      : cost.fee === 'overlap' && !f.includeOverlaps ? 'Range crosses cap'
-      : cost.pay === 'unknown' && !f.keepUnknownWages ? 'Unknown wage' : null
+    const restriction = restrictionFor(f,age,cost)
     return { row, stats, eligible, short, tags, ...cost, performance, restriction, reason:performance ?? restriction }
   })
 

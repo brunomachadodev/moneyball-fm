@@ -42,6 +42,15 @@ export function scoringRate(p:Row['performance'],verified:boolean) {
   return per90(p.nonPenaltyExpectedGoals,p.nonPenaltyExpectedGoalsPer90,minutes,verified)
 }
 
+// Signed hundredths. This includes penalties and cannot substitute for the ST01 rate.
+export function allShotExpected(p:Row['performance']){
+  const over=p.goalsAboveExpected?.value, goals=p.goals?.value
+  if(typeof goals!=='number' || typeof over!=='string') return null
+  const absolute=hundredths({...p.goalsAboveExpected!,value:over.replace(/^-/, '')})
+  if(absolute===null)return null
+  return BigInt(goals)*100n-BigInt(over.startsWith('-')?-absolute:absolute)
+}
+
 export function measures(row: Row, verified: boolean) {
   const p = row.performance
   const minutes = Number(p.minutes?.value ?? 0)
@@ -51,20 +60,14 @@ export function measures(row: Row, verified: boolean) {
   const volume = per90(p.shots, p.shotsPer90, minutes)
   const creation = per90(p.expectedAssists, p.expectedAssistsPer90, minutes)
   let quality = attempts ? hundredths(p.expectedGoalsPerShot) : null
-  const over = p.goalsAboveExpected?.value
-  const goals = p.goals?.value
+  const expected=allShotExpected(p)
   const position = String(row.context.positionText?.value ?? '')
   const warnings = []
-  if (quality !== null && typeof shots === 'number' && typeof goals === 'number' && typeof over === 'string') {
-    // Goals minus overperformance is all-shot xG, never non-penalty xG.
-    const absolute = hundredths({ ...p.goalsAboveExpected!, value:over.replace(/^-/, '') })
-    if (absolute !== null) {
-      const total = BigInt(goals) * 100n - BigInt(absolute) * (over.startsWith('-') ? -1n : 1n)
-      const error = 2n * (BigInt(quality) * BigInt(shots) - total)
-      if ((error < 0n ? -error : error) > BigInt(shots) + 1n) {
-        quality = null
-        warnings.push('Expected goals per shot conflicts with totals')
-      }
+  if (quality !== null && typeof shots === 'number' && expected!==null) {
+    const error = 2n * (BigInt(quality) * BigInt(shots) - expected)
+    if ((error < 0n ? -error : error) > BigInt(shots) + 1n) {
+      quality = null
+      warnings.push('Expected goals per shot conflicts with totals')
     }
   }
   if (minutes < 900 && minutes > 0) warnings.push(minutes < 600 ? 'Early evidence' : 'Below 900 minutes')

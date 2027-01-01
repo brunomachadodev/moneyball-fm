@@ -1,0 +1,36 @@
+.study { width:min(64rem,96%); padding:clamp(1rem,3vw,2rem); font-variant-numeric:tabular-nums }
+.study h2 { margin:0 }
+.study button { min-height:2.6rem }
+.study p { color:var(--muted); font-size:.94rem }
+.study strong { color:#854408 }
+.switch { display:flex; flex-wrap:wrap; gap:.45rem; margin-top:1rem; border-bottom:1px solid var(--line) }
+.switch button { color:var(--muted); padding:.55rem; border-bottom:3px solid transparent }
+.switch [aria-pressed=true] { border-color:var(--pine); color:var(--pine); background:var(--mint) }
+.layout { display:grid; grid-template-columns:minmax(0,1.8fr) minmax(0,1fr); gap:2rem; margin:1.25rem 0; align-items:center }
+.plot { text-align:center; font-size:.9rem; color:var(--muted) }
+.axes { position:relative; margin:1.7rem 1rem 2.8rem 3.5rem; height:clamp(12rem,29vh,21rem) }
+.axes canvas { position:absolute; inset:-11px; width:calc(100% + 22px); height:calc(100% + 22px); cursor:crosshair }
+.x { position:absolute; top:100%; left:-.3rem; right:-1rem; display:flex; justify-content:space-between; gap:.3rem; padding-top:.5rem }
+.y { position:absolute; right:100%; transform:translateY(50%); padding-right:.55rem; width:max-content; white-space:nowrap }
+.tip { position:absolute; max-width:70%; background:var(--ink); color:white; pointer-events:none; font-size:.82rem; padding:.45rem; border-radius:.4rem }
+.card { background:var(--mint); padding:1.3rem; border-radius:1rem; display:grid; gap:.3rem; font-size:.94rem }
+.card h3 { font-size:1.35rem; margin:0; color:var(--pine) }
+.card dd { margin:0; font-weight:700; font-size:1.45rem }
+.card dd+dt { margin-top:.7rem }
+.study .card .primary { color:white; font-size:1rem; margin-top:1rem; padding:.7rem 1rem }
+.study label { font-weight:650; display:block; max-width:21rem }
+.study .list { margin:1rem 0; white-space:normal; table-layout:fixed }
+.study .list :is(th,td) { padding:.35rem .45rem; overflow-wrap:anywhere; position:static }
+.study .list th:first-child { width:37% }
+.list button { text-align:left; padding:0; overflow-wrap:anywhere }
+.list [aria-pressed=true] { text-decoration:underline; text-underline-offset:.25rem }
+.list tr:has([aria-pressed=true]) { background:var(--mint) }
+@media(max-width:44rem){
+  .layout { grid-template-columns:minmax(0,1fr); gap:1rem }
+  .switch { gap:.2rem }
+  .switch button { padding:.35rem; font-size:.92rem }
+  .list { font-size:.86rem }
+  .x { font-size:.8rem }
+  .card dl { display:grid; grid-template-columns:1fr auto; gap:.45rem; align-items:center; margin:.3rem 0 }
+  .card dd+dt { margin:0 }
+}

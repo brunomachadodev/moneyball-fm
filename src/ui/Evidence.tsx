@@ -60,7 +60,7 @@ export function Bookmark({c,id,label}:{c:Controller;id:string;label:string}) {
   </button>
 }
 
-export function Evidence({c,item,results,close}:{c:Controller;item:Item;results:Results;close:()=>void}) {
+export function Evidence({c,item,results,close,fromStudy}:{fromStudy?:boolean;c:Controller;item:Item;results:Results;close:()=>void}) {
   const ref=useModal()
   const {row,stats}=item
   const p=c.p!
@@ -73,7 +73,7 @@ export function Evidence({c,item,results,close}:{c:Controller;item:Item;results:
     <div className={s.line}><span className={s.eyebrow}>Player evidence</span><button onClick={close}>Close ×</button></div>
     <h2 id="player-name">{name(item)}</h2>
     <p>{row.context.club?.raw} · {row.context.positionText?.raw}</p>
-    <p>{item.reason ?? (item.short?'Shorter sample':'Meets the threshold')} · {minutes(row)} minutes</p>
+    <p>{fromStudy && 'Applied filters · '}{item.reason ?? (item.short?'Shorter sample':'Meets the threshold')} · {minutes(row)} minutes</p>
     {id && <div className={s.line}>
       <button className={s.primary} disabled={c.preview} onClick={()=>{close(); c.select(id)}}>Review {name(item)}</button>
       <Bookmark c={c} id={id} label={name(item)}/>

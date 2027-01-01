@@ -1,3 +1,5 @@
+import { MarketCharts } from './MarketCharts'
+import { BudgetStudy } from './BudgetStudy'
 import { decimal, Editor, mode, PreviewStatus, FilterLabel, hasFilters } from './FilterEditor'
 import { compare } from '../project/comparison'
 import type { Terms } from '../analysis/costs'
@@ -20,7 +22,8 @@ function TiedPlayers({card,rows,inspect}:{
   </details>
 }
 
-function ResultsView({ result:r, c, recover, editRate }: { result:Results; editRate:()=>void; c:Controller; recover?:()=>void }) {
+function ResultsView({ result:r, c, recover, editRate, review }: { review:(cap:number)=>void; result:Results; editRate:()=>void; c:Controller; recover?:()=>void }) {
+  const [study,setStudy]=useState<'budget'|'charts'>()
   const [selected,inspect]=useState<string>()
   const [list,setList]=useState<'all'|'watch'>()
   const [confirmPair,setConfirm]=useState(false)
@@ -56,7 +59,11 @@ function ResultsView({ result:r, c, recover, editRate }: { result:Results; editR
       <p className={s.caption}>Median and threshold use expected goals per 90 minutes excluding penalties.</p>
       <div className={s.line}>
         <h2>{r.empty ?? (capped?breakdown:'Featured strikers')}</h2>
-        {!!r.visible.length && !c.preview && <button className={s.primary} onClick={()=>c.navigate('explorer',null,'discoverResults')}>Explore {r.visible.length} {r.visible.length===1?'player':'players'} →</button>}
+        <div className={s.actions}>
+          {r.eligible>0 && !c.preview && <button className={s.outline} onClick={()=>setStudy('charts')}>Market charts</button>}
+          {!!r.leads.length && !c.preview && <button className={s.outline} onClick={()=>setStudy('budget')}>Test a budget</button>}
+          {!!r.visible.length && !c.preview && <button className={s.primary} onClick={()=>c.navigate('explorer',null,'discoverResults')}>Explore {r.visible.length} {r.visible.length===1?'player':'players'} →</button>}
+        </div>
       </div>
       {capped && <p className={s.caption}>{r.empty && breakdown+' · '}{h.above} above €{decimal(cap,8)}m{h.unknown>0 && ' · '+h.unknown+' unknown'}{h.unavailable>0 && ' · '+h.unavailable+' unavailable'} · Overlaps {r.filters.includeOverlaps?'included':'excluded'}{scale>0 && r.cards.length>0 && ' · Vertical line marks your budget'}{r.filters.annualWageCap!==null && ' · Budget counts before wage filters'}</p>}
       {r.filters.annualWageCap !== null && <p>Annual cap €{decimal(r.filters.annualWageCap,8)}m · {h.pending} pending wage checks · Unknowns {r.filters.keepUnknownWages?'included':'excluded'}</p>}
@@ -111,16 +118,21 @@ function ResultsView({ result:r, c, recover, editRate }: { result:Results; editR
           <button className={s.link} onClick={()=>inspect(i.row.id)}>{name(i)}</button>
           <span>{i.row.context.club?.raw} · {String(i.row.performance.minutes?.value ?? 'Unknown')} min</span>
           <strong>{i.stats.primary.value===null?'—':rate(i.stats.primary.value*100)}</strong>
-          <span>{i.reason??(i.short?'Short sample':'Lead')}{saved?.shortlisted?' · Bookmarked':''}{saved?.note || saved?.decision?' · Reviewed':''}</span>
+          <span>{i.reason??(i.short?(r.filters.minimumMinutes-i.stats.minutes)+' min short':'Lead')}{saved?.shortlisted?' · Bookmarked':''}{saved?.note || saved?.decision?' · Reviewed':''}</span>
         </div>
       })}
     </section>}
-    {active && <Evidence c={c} item={active} results={r} close={()=>inspect(undefined)}/>}
+    {study==='charts' && !c.preview && <MarketCharts result={r} confirmed={String(c.market!.scope.coverage)==='confirmed'}
+      inspect={inspect} close={()=>setStudy(undefined)}/>}
+    {study==='budget' && !c.preview && <BudgetStudy result={r} confirmed={String(c.market!.scope.coverage)==='confirmed'}
+      inspect={inspect} close={()=>setStudy(undefined)} review={cap=>{setStudy(undefined);review(cap)}}/>}
+    {active && <Evidence fromStudy={!!study} c={c} item={active} results={r} close={()=>inspect(undefined)}/>}
   </>
 }
 
 export type Controls = { applied:Filters; setApplied:(f:Filters)=>void; terms:Terms; onEdit:(editing:boolean)=>void }
 export function Analysis({ c, market, divisions, applied, setApplied, terms, onEdit }: Controls & { c:Controller; market:Market; divisions:string[] }) {
+  const [seed,setSeed]=useState(applied)
   const [previous,setPrevious] = useState<Filters>()
   const [editor,edit] = useState<'budget'|'filters'|'rate'>()
   const editing=!!editor
@@ -133,9 +145,10 @@ export function Analysis({ c, market, divisions, applied, setApplied, terms, onE
       returnTo.current=''
     }
   },[editing])
-  function open(control:'budget'|'filters'|'rate') {
+  function open(control:'budget'|'filters'|'rate',initial=applied) {
     returnTo.current='discover-'+control
-    setDraft(applied)
+    setSeed(initial)
+    setDraft(initial)
     edit(control)
     onEdit(true)
   }
@@ -150,7 +163,7 @@ export function Analysis({ c, market, divisions, applied, setApplied, terms, onE
       {!editing && <button id="discover-budget" className={s.outline} onClick={()=>open('budget')}>
         Transfer budget · {applied.transferCap===null?'Any':'€'+decimal(applied.transferCap,8)+'m'} ▾
       </button>}
-    {editing ? <Editor focusRate={editor==='rate'} focusBudget={editor==='budget'} initial={applied} divisions={divisions} preview={setDraft}
+    {editing ? <Editor focusRate={editor==='rate'} focusBudget={editor==='budget'} initial={seed} divisions={divisions} preview={setDraft}
       apply={() => draft && commit(draft)} cancel={close}/>
       : <div className={s.toolbar}>
         <button id="discover-filters" ref={filtersButton} onClick={()=>open('filters')}><FilterLabel/></button>
@@ -159,7 +172,7 @@ export function Analysis({ c, market, divisions, applied, setApplied, terms, onE
         {hasFilters(market,applied) && <button onClick={() => commit(defaults(market))}>Reset filters</button>}
       </div>}
     </div>
-    {result ? <ResultsView c={c} editRate={()=>open('rate')} result={result} recover={editing ? undefined : () => commit({...applied, keepUnknownWages:true})}/> :
+    {result ? <ResultsView c={c} editRate={()=>open('rate')} result={result} review={cap=>open('budget',{...applied,transferCap:cap})} recover={editing ? undefined : () => commit({...applied, keepUnknownWages:true})}/> :
       <p role="alert">Enter nonnegative values. Use whole minutes and ages, up to ten whole digits and four decimals for rates and eight for millions.</p>}
   </section>
 }

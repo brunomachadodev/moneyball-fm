@@ -45,8 +45,19 @@ static class Smoke {
         await core.ExecuteScriptAsync("(()=>{const dt=new DataTransfer();dt.items.add(new File([Uint8Array.from(atob('"+data+"'),c=>c.charCodeAt(0))],'test.json'));const el=document.querySelector('input[accept=\".json\"]');el.files=dt.files;el.dispatchEvent(new Event('change',{bubbles:true}))})()");
         await Click(core,"Discard and replace");
         await Wait(core,"document.body.innerText.includes('Project verified and reopened.') && document.querySelector('main').dataset.close==='clean'");
+        await Click(core,"Market charts");
+        await Click(core,"Volume vs quality");
+        await Wait(core,"document.querySelector('dialog canvas')?.width>0 && document.querySelector('dialog').innerText.includes('24 of 24 eligible plotted')");
+        await Click(core,"Goals vs expectation");
+        await Wait(core,"document.querySelector('dialog').innerText.includes('Goals minus expected')");
+        await Click(core,"Close");
+        await Wait(core,"!document.querySelector('dialog')");
+        await Click(core,"Test a budget");
+        await Wait(core,"document.querySelector('dialog')?.innerText.includes('Best rate by transfer cap')");
+        await Click(core,"Close");
+        await Wait(core,"!document.querySelector('dialog') && document.querySelector('main').dataset.close==='clean'");
         await Click(core,"Explorer");
         await Wait(core,"document.querySelector('tbody [data-row]')");
-        Finish("PASS practice, download, verified reopen, Explorer",0);
+        Finish("PASS practice, download, verified reopen, market charts, budget preview, Explorer",0);
     }
 }

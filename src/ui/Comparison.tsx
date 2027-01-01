@@ -1,3 +1,5 @@
+import { PeerProfile } from './PeerProfile'
+import { allShotExpected } from '../analysis/rates'
 import { QuoteComparison } from './Recruitment'
 import { currentAnnualPay } from '../analysis/costs'
 import { useState } from 'react'
@@ -54,6 +56,11 @@ export function Comparison({c}:{c:Controller}){
   }
   const left=identity(name(a),a),title=identity(other,right,!!own)
   const x=a.stats.primary.value,y=right.stats.primary.value
+  const expected=(item:Item)=>{
+    const total=allShotExpected(item.row.performance)
+    return total!==null && total>=0n ? (total/100n)+'.'+String(total%100n).padStart(2,'0') : '—'
+  }
+  const outcomes=!own && pair.tab==='performance' && [a,b].some(i=>expected(i)!=='—')
   const issues=own?[...own.issues]:[]
   if(x===null)issues.push(left+' · '+a.stats.primary.reason)
   if(!own && y===null)issues.push(title+' · '+right.stats.primary.reason)
@@ -140,13 +147,18 @@ export function Comparison({c}:{c:Controller}){
         {line('Shots per 90',metric(a.stats.volume.value),metric(right.stats.volume.value))}
         {line('Expected goals per shot',metric(a.stats.metrics['High-quality chances']),metric(right.stats.metrics['High-quality chances']))}
         {line('Expected assists per 90',metric(a.stats.creation.value),metric(right.stats.creation.value))}
+        {!own && [a,b].some(i=>i.row.performance.freeKickShots?.value!=null) &&
+          line('Free-kick shots',String(a.row.performance.freeKickShots?.value??'—'),String(b.row.performance.freeKickShots?.value??'—'))}
         {line('Goals scored',String(a.row.performance.goals?.value??'—'),String(right.row.performance.goals?.value??'—'))}
+        {outcomes && line('Expected goals · all shots',expected(a),expected(b))}
       </>}</tbody>
     </table></div>
     {costs && source && <details><summary>Squad pay evidence</summary>
       <p>Original imported pay · {p.squad!.rows[0]!.financials.currentWage?.raw||'Unknown'}</p>
     </details>}
     <p className={s.caption}>{!costs && 'Expected goals per shot may include penalties. '}— means unavailable or inapplicable.</p>
+    {outcomes && <p className={s.caption}>All-shot totals include penalties. Expected goals are derived from goals minus reported overperformance. These gaps describe past matches.</p>}
+    {!costs && !own && <PeerProfile result={r} a={a} b={b} left={left} right={title}/>}
     {costs && !own && <QuoteComparison c={c} left={left} right={title}/>}
     {active && <Evidence c={c} item={active} results={r} close={()=>inspect(undefined)}/>}
   </section>

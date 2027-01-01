@@ -1,6 +1,6 @@
 import { test } from './site'
 import { expect } from '@playwright/test'
-import { click, compareMarket, confirmMarket, squadScope, restartComparison, wageDraft } from './actions'
+import { click, compareMarket, discoverMarket, confirmMarket, squadScope, restartComparison, wageDraft } from './actions'
 import AxeBuilder from '@axe-core/playwright'
 
 test('comparison explains signed gaps, toggles only the chosen bookmark and restores both callers',async({site, page})=>{
@@ -204,4 +204,21 @@ test('small screens retain legible amounts, scoped rates and the terms destinati
   await expect(page.getByText(/0.47 expected goals per 90 excluding penalties/)).toBeVisible()
   await click(page,'← Back to Comparison')
   await expect(page.getByRole('button',{name:'Record terms for North'})).toBeFocused()
+})
+
+test('market percentiles keep raw values and suppress missing measures without changing the pair',async({site,page})=>{
+  await discoverMarket(page,site.url)
+  await click(page,'Compare both')
+  await page.getByText('Compare market percentiles').click()
+  const row=page.getByRole('region',{name:'Expected goals per 90 excluding penalties'})
+  await expect(row).toContainText('24 usable players')
+  await expect(row).toContainText('100 / 100')
+  await expect(row).toContainText('0.52')
+  await expect(page.getByRole('region',{name:'Shots per 90'})).toContainText('Need 20')
+  await expect(page.getByText('Expected goals · all shots')).toHaveCount(0)
+  expect((await new AxeBuilder({page}).analyze()).violations.map(v=>v.id)).toEqual([])
+  await click(page,'Costs')
+  await expect(row).toHaveCount(0)
+  await click(page,'Performance')
+  await expect(page.getByText('Compare market percentiles')).toBeVisible()
 })
