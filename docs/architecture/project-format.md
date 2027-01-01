@@ -1,4 +1,4 @@
-# Portable project | JSON v1 and v2
+# Portable project | JSON v1, v2 and v3
 
 **Implemented file contract.** A single UTF-8 .moneyball.json document carries the applied investigation. [Local projects](local-projects.md) owns file actions, privacy, digest calculation and recovery policy. [Domain model](../data/domain-model.md) owns relationships. [Input contract](../data/market-contract.md) owns field meanings. See the [schema](../../src/project/schema.ts) and [semantic checks](../../src/project/check.ts).
 
@@ -17,13 +17,14 @@ All named top-level properties are required. Use empty arrays for no records and
 | Property | JSON type | Required contents |
 |---|---|---|
 | format | string | Fixed value moneyball-fm |
-| formatVersion | integer | 1 or 2. Governs document structure. |
+| formatVersion | integer | 1, 2 or 3. Governs document structure. |
 | savedAt | string | UTC timestamp including seconds and trailing Z. File time only. |
 | project | object | id, saveAlias, ownClub (nullable), currency (EUR), displayPayPeriod (year or week). The alias is for people, never a cross-file key. |
 | rules | object | profileId (ST01), methodVersion (proposed 0.2 as a string), mappingVersion (1). Preserve the analytical version separately from the format. |
 | market | object | One accepted market source containing its scope, mapping and observations. |
-| squad | object or null | Optional independent source. Manual and format 1 retain one observation. Format 2 CSV retains one or more selected observations. |
-| squadPlayerId | ID or null | Absent in format 1. Required in format 2. See selection rules below. |
+| squad | object or null | Optional independent source. Manual and format 1 retain one observation. Format 2 and 3 CSV retains one or more selected observations. |
+| squadPlayerId | ID or null | Absent in format 1. Required in formats 2 and 3. |
+| history | object | Required only in format 3 and forbidden otherwise. |
 | players | array | Player records with id, externalNamespace and externalId. Both external fields are null unless verified together. Read display context from the linked row. |
 | reviews | array | At most one applied review per market player, including reviews without membership. |
 | quotes | array | Dated, player-specific price and wage statements. No example quotes in a new project. |
@@ -102,3 +103,11 @@ See the [acceptance mapping](../validation/contract-checks.md). See [M3 evidence
 The required boolean rateVerified preserves explicit rate-only confirmation for the recorded period. Source columns retain duplicate labels. Only digest is omitted from integrity when calculating SHA-256. JSON number tokens must be nonnegative safe integers in ordinary integer notation. Decimal measurements, including signed overperformance, stay strings. Filter minima retain four fractional places. A correction carries the normalized replacement value while the original cell stays intact. The project contains no worker state, handles, transient draft, undo history, calculated results or source binary.
 
 TypeBox supplies the schema and TypeScript types from a single definition. The build generates the standalone Ajv 2020 validator locally. The project worker performs token checks, structural and semantic validation, digest verification and reconstruction. Unknown method versions permit read-only inspection and explicit recalculation into a separate copy. Future structural versions require a compatible reader.
+
+## Market history
+
+Format 3 inherits format 2 squad selection. When upgrading format 1, copy the implicit opponent ID or null. Removing the last snapshot leaves an empty history in v3. Opening, browsing or cancelling never upgrades a project.
+
+History contains base (inclusive start and end as ISO calendar dates), basePeriod (nullable string), baseCompetitions (strings) and snapshots (array). Store the effective market scope at date confirmation. A changed period or competition set suspends differences involving that market until review.
+
+Each snapshot stores dates in the same shape as base, sameSave fixed to true and source of kind marketCsv. Period equals start + “ – ” + end. Require confirmed coverage, competitions and unconfirmed own-club status. Retain the original order, mapping, counts and evidence. No archive corrections or duplicate designations. Source and row IDs are unique throughout the document. Reject repeated CSV digests against all sources. A named representative points to one active market representative player ID, unique per snapshot. Unlinked rows use unresolved and null. No additional player records, calculated changes or pending selections are serialized. See [comparison rules](../delivery/m25.md#comparison-rules).

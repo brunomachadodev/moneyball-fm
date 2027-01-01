@@ -73,3 +73,11 @@ To remove the installed preview, first check that your projects are stored separ
 ## Check toolkit examples
 
 Unzip the synthetic examples. Choose **Import a capture pair** on the start screen or under Project files. Select both files from one profile folder. The [preview](../architecture/m20a-pairs.md) checks the files locally and leaves your project unchanged. For your own FM exports keep using Choose CSV or Squad CSV.
+
+## Track a player across exports
+
+1. Open your market and use **Review scope** to confirm the matches included. Choose **History** beside it, then **Add snapshot**. Choose a standalone F8 Player Search CSV from the same save. Keep the active market for the players you want to track.
+2. Enter the first and last in-game dates covered by each set of statistics. Use the full period for season-to-date exports, even when you exported on different days. Enter the competitions consistently. Check the row count against FM.
+3. Find the market player, choose **Match player** on the relevant card and verify the profile in FM. Check birth date and transfer history for namesakes. If uncertain, leave the row unlinked. **Unlink player** reverses one choice. **Remove snapshot** discards every link in that export.
+4. Read the dates, minutes and competition labels before using the change. Overlapping windows still show individual measures. If you changed the active scope use **Review market dates**. To correct a snapshot, remove it and import it again.
+5. Close History and save a new format 3 file. Keep the original for older versions. Reopen the new copy and check your links. In the fictional Development project, search for Emil Ramos to see three observations.

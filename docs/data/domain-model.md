@@ -46,3 +46,7 @@ Draft, Apply, Undo and Save are separate events. Bind a draft to a player before
 B's 1,534 minutes and 8.07 expected goals excluding penalties yield 0.47 per 90 at displayed precision. The estimated range is EUR 0.5m to 5.2m. C has 1,560 minutes, 9.37 and 0.54, with a EUR 24m to 30m range. Keep B left and C right even though the maximum valuation sort reverses their table positions when toggled.
 
 Bookmark both and apply Scout and a note to B. C still displays To review. A later asking price entered only for C creates one financial observation for C. Both requested wages remain unknown. No overall affordability claim is available. This path uses no squad. See [contract checks](../validation/contract-checks.md) for the corresponding file expectations.
+
+## M25 extension
+
+The [history contract](../architecture/project-format.md#market-history) extends the original single-market model. An active market player may have zero or one verified observations per archived market. A row belongs to exactly one source and can be linked to at most one market player. Unlinking leaves its evidence intact. Removing a snapshot removes all its links. Neither action changes the active player, notes, comparison, shortlist or squad. History does not create new identities for previously unseen players.

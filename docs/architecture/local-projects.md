@@ -56,3 +56,7 @@ Work in memory by default. The portable file is the durable copy. No silent brow
 For the [v3 restoration test](../validation/v3-interactions.md), restore the choices behind a view and recompute its results. Two identical sets of rows can represent different performance rules. Keep the inspection target separate from the ordered comparison slots and shortlist membership. Only applied edits belong in the file.
 
 See the [device pipeline](data-pipeline.md) for revision-aware saves and the [acceptance scenarios](../validation/discovery-ux.md) for file behavior.
+
+## History upgrades
+
+[Format 3](project-format.md#market-history) uses the same fresh-file and reopen checks when upgrading either older version. Snapshot and link additions pass through project serialization in a worker before publication. Every saved archive contains full mapped evidence, including unlinked rows. The 64 MiB ceiling applies to the entire document. Keep separate copies for older readers and before removing history. A checksum detects changes but cannot verify a manager's identity decision.

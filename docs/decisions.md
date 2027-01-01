@@ -174,3 +174,7 @@ The [M24 study](product/m24-squad-study.md) explores squad replacement with sepa
 ## 2027-01-01 | M24 retained First Team selection
 
 The manager authorized multi-player replacement planning with backward compatibility, synthetic checks and independent review. [M24](delivery/m24.md) retains selected rows from one squad source. Keep one explicitly selected opponent separate from both market slots. New and legacy single-player projects remain format 1 until multiple rows are attached. Use a [format 2 copy](architecture/project-format.md#squad-versions) for the upgraded investigation. No inferred depth ranking, changes to ST01 or cross-snapshot joins.
+
+## 2027-01-01 | M25 player history
+
+The manager authorized historical snapshots and development tracking with reliable matching, backward compatibility and independent review. [M25](delivery/m25.md) uses explicit manager verification per link because the available export lacks a verified persistent identifier. Use one active market and additional dated, same-save observations. Keep history separate from recruitment decisions and rankings. Add [format 3](architecture/project-format.md#market-history) only on explicit snapshot attachment. Defer automated identity, squad history and rate projections until supported by evidence.
