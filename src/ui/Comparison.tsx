@@ -2,13 +2,14 @@ import { PeerProfile } from './PeerProfile'
 import { allShotExpected } from '../analysis/rates'
 import { QuoteComparison } from './Recruitment'
 import { currentAnnualPay } from '../analysis/costs'
-import { useState } from 'react'
-import { back, compare, incumbent, withSquad } from '../project/comparison'
+import { useState, useEffect } from 'react'
+import { back, compare, incumbent, removeOpponent, selectedSquadId, selectOpponent } from '../project/comparison'
 import { corrected } from '../project/model'
 import { discover } from '../analysis/discover'
 import { Bookmark, Evidence, minutes, name, price, rate } from './Evidence'
 import type { Controller } from './useProject'
 import type { Item } from './ExplorerTable'
+import { SquadPlan } from './SquadPlan'
 import { Squad } from './Squad'
 import s from './App.module.css'
 
@@ -29,10 +30,20 @@ export function SquadButton({c}:{c:Controller}){
   const p=c.p!,pair=p.workspace.comparison
   return <>
     {p.squad && (pair.opponent!=='squad'||p.workspace.navigation.view!=='comparison') &&
+      (p.formatVersion===2 ? <label>Squad opponent
+        <select id="reuse-caller" value="" onChange={e=>{
+          c.squadCaller.current='reuse-caller'
+          c.edit(selectOpponent(p,e.target.value))
+        }}>
+          <option disabled value="">Choose player</option>
+          {p.squad.rows.map(row=><option key={row.id} value={row.playerId!}>
+            {row.context.displayName?.raw} · Row {row.recordNumber}{row.playerId===selectedSquadId(p)?' · Last selected':''}
+          </option>)}
+        </select></label> :
       <button id="reuse-caller" onClick={()=>{
         c.squadCaller.current='reuse-caller'
-        c.edit(compare(p,pair.leftPlayerId!,pair.rightPlayerId,'squad'))
-      }}>Compare with {p.squad.rows[0]!.context.displayName?.raw}</button>}
+        c.edit(selectOpponent(p,selectedSquadId(p)!))
+      }}>Compare with {p.squad.rows[0]!.context.displayName?.raw}</button>)}
     <button id="squad-caller" onClick={()=>{if(p.workspace.navigation.view==='explorer')c.squadCaller.current='squad-caller';show(true)}}>{p.squad?'Replace squad stats':'Compare with my squad'}</button>
     {editing && <Squad c={c} close={()=>show(false)}/>}
   </>
@@ -46,11 +57,14 @@ export function Comparison({c}:{c:Controller}){
   const [active,inspect]=useState<Item>()
   const [removing,ask]=useState<string>()
   const source=pair.opponent==='squad'&&p.squad?corrected(p,p.squad):null
-  const own=source?incumbent(source,market.scope):null
+  const opponent=selectedSquadId(p)
+  useEffect(()=>ask(undefined),[opponent,pair.opponent])
+  const own=source?incumbent(source,market.scope,source.rows.find(row=>row.playerId===opponent)!):null
   const right=own??b
   const other=own?String(own.row.context.displayName?.value):name(b)
   const same=name(a).normalize().toLowerCase()===other.normalize().toLowerCase()
   function identity(label:string,item:typeof right,isSquad=false){
+    if(isSquad && p.formatVersion===2)return label+' · Row '+item.row.recordNumber
     if(!same)return label
     return label+' · '+(isSquad?'My squad':item.row.context.club?.raw||'Market')+' · Row '+item.row.recordNumber
   }
@@ -73,10 +87,11 @@ export function Comparison({c}:{c:Controller}){
     c.edit(back(doc))
   }
   function restore(remove:boolean){
-    const doc=remove?withSquad(p,null):p
-    const updated=compare(doc,pair.leftPlayerId!,pair.rightPlayerId,'market')
-    if(pair.rightPlayerId)c.edit(updated)
-    else leave(updated)
+    if(remove){
+      const next=removeOpponent(p,opponent!)
+      if(!pair.rightPlayerId)c.returnFocus.current='squad-caller'
+      c.edit(next)
+    }else c.edit(compare(p,pair.leftPlayerId!,pair.rightPlayerId,'market'))
     ask(undefined)
   }
   function line(label:string,left:string,right:string){
@@ -93,13 +108,15 @@ export function Comparison({c}:{c:Controller}){
       <div className={s.toolbar}>
         {own && pair.rightPlayerId && <button onClick={()=>restore(false)}>Restore {name(b)}</button>}
         <SquadButton c={c}/>
-        {own && <button onClick={()=>ask(source!.id)}>Remove squad player</button>}
+        {own && <button onClick={()=>ask(own.row.id)}>Remove squad player</button>}
       </div>
     </div>
-    {own && removing===source!.id && <div className={s.warning}>
-      <p>Remove {title} and their attached evidence from this project?</p>
+    {own && removing===own.row.id && <div className={s.warning}>
+      <p>Remove {title} (row {own.row.recordNumber}) and their attached evidence from this project?
+        {source!.rows.length>1 && ' Other squad players will stay.'}</p>
       <div className={s.actions}><button onClick={()=>restore(true)}>Confirm removal</button><button onClick={()=>ask(undefined)}>Cancel</button></div>
     </div>}
+    {p.squad && p.formatVersion===2 && <SquadPlan c={c} candidate={left} value={x}/>}
     <p className={s.caption}>Market median {rate(r.median)} · {r.eligible} eligible of {market.rowCount} imported · {r.filters.minimumMinutes}+ minutes</p>
     {issues.length>0 && <div className={s.warning} role="status">
       <strong>Difference unavailable</strong>
@@ -154,7 +171,7 @@ export function Comparison({c}:{c:Controller}){
       </>}</tbody>
     </table></div>
     {costs && source && <details><summary>Squad pay evidence</summary>
-      <p>Original imported pay · {p.squad!.rows[0]!.financials.currentWage?.raw||'Unknown'}</p>
+      <p>Original imported pay · {p.squad!.rows.find(row=>row.playerId===opponent)!.financials.currentWage?.raw||'Unknown'}</p>
     </details>}
     <p className={s.caption}>{!costs && 'Expected goals per shot may include penalties. '}— means unavailable or inapplicable.</p>
     {outcomes && <p className={s.caption}>All-shot totals include penalties. Expected goals are derived from goals minus reported overperformance. These gaps describe past matches.</p>}

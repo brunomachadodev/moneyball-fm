@@ -8,8 +8,8 @@ import s from './App.module.css'
 
 export function FileContext({c}:{c:Controller}){
   const {opened,files}=c.session!
-  const direct=!!files.destination && typeof window.showSaveFilePicker==='function'
-  const filename=direct?files.destination!.handle.name:opened
+  const direct=!files.needsCopy(c.p!) && !!files.destination && typeof window.showSaveFilePicker==='function'
+  const filename=files.destination?.handle.name??opened
   if(!filename)return null
   const hint=direct?(files.conflict?'File changed · Use Save as':'Save updates this file'):typeof window.showSaveFilePicker==='function'?'Save to a new file':'Save downloads a new copy'
   return <div className={s.fileContext}>

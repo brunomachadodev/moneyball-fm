@@ -69,7 +69,7 @@ export function useProject() {
       const result=await job({file})
       if(token!==sequence.current) return
       if(verify) report(session?.files.verify(result) ?? 'Valid project file.')
-      else offer({project:result.project,opened:file.name,saved:true,destination:handle?{handle,fingerprint:result.fingerprint}:undefined})
+      else offer({project:result.project,opened:file.name,saved:true,destination:handle?{handle,fingerprint:result.fingerprint,version:result.project.formatVersion}:undefined})
     } catch(error) { if(token===sequence.current) report(problem(error)) }
     finally { if(token===sequence.current) setReading(false) }
   }

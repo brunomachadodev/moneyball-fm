@@ -5,7 +5,7 @@ import { digest } from './digest'
 
 export type Opened = Awaited<ReturnType<typeof decode>>
 type Output = Awaited<ReturnType<typeof encode>>
-type Destination = { handle:FileSystemFileHandle; fingerprint:string }
+type Destination = { handle:FileSystemFileHandle; fingerprint:string; version:Project['formatVersion'] }
 export function job(data:{project:Project}):Promise<Output>
 export function job(data:{file:Blob}):Promise<Opened>
 export function job(data:{project:Project}|{file:Blob}) {
@@ -58,13 +58,17 @@ export class Files {
   requested?:{revision:number;checksum:string}
   busy=false
 
+  needsCopy(project:Project) {
+    return !!this.destination && this.destination.version!==project.formatVersion
+  }
+
   async save(project:Project,revision:number,action:Action) {
     if(this.busy) throw Error('A save is already in progress.')
     this.busy=true
     try {
       const name=[project.project.saveAlias,project.workspace.benchmark.division,project.market.scope.gameDate]
         .filter(Boolean).join(' - ').replace(/[<>:"/\\|?*\u0000-\u001f]/g,'-').slice(0,140)+'.moneyball.json'
-      const known=action==='Save' ? this.destination : undefined
+      const known=action==='Save' && !this.needsCopy(project) ? this.destination : undefined
       const direct=action!=='Download' && typeof window.showSaveFilePicker==='function'
       const handle=direct ? known?.handle ?? await window.showSaveFilePicker({suggestedName:name}) : null
       if(handle && !known && this.destination && await handle.isSameEntry(this.destination.handle))
@@ -72,7 +76,12 @@ export class Files {
       const output=await job({project})
       if(handle) {
         try {
-          this.destination=await write(handle,output.bytes,known?.fingerprint)
+          const written=await write(handle,output.bytes,known?.fingerprint)
+          if(project.formatVersion===2 && !known) {
+            const reopened=await job({file:await handle.getFile()})
+            if(reopened.fingerprint!==written.fingerprint) throw Error('Could not verify the new copy. Save again to a new file.')
+          }
+          this.destination={...written,version:project.formatVersion}
         } catch(error) {
           if (known && error instanceof Conflict) { this.confirmed=undefined; this.conflict=true }
           throw error

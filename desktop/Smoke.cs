@@ -58,6 +58,21 @@ static class Smoke {
         await Wait(core,"!document.querySelector('dialog') && document.querySelector('main').dataset.close==='clean'");
         await Click(core,"Explorer");
         await Wait(core,"document.querySelector('tbody [data-row]')");
-        Finish("PASS practice, download, verified reopen, market charts, budget preview, Explorer",0);
+        await Click(core,"Select Emil Ramos");
+        await Click(core,"Compare with my squad");
+        await Click(core,"Import squad stats");
+        await core.ExecuteScriptAsync("(()=>{const dt=new DataTransfer();dt.items.add(new File(['Player,Club,Minutes,NP-xG\\nStarter,Harbour,1800,12.20\\nReserve,Harbour,1350,5.40'],'team.csv'));const el=document.querySelector('dialog input[type=file]');el.files=dt.files;el.dispatchEvent(new Event('change',{bubbles:true}))})()");
+        string multi="Array.from(document.querySelectorAll('dialog label')).find(l=>l.innerText.includes('Select several players'))";
+        await Wait(core,multi);
+        await core.ExecuteScriptAsync(multi+".click()");
+        for(int i=0;i<2;i++){
+            await core.ExecuteScriptAsync("document.querySelectorAll('dialog section[aria-label=\"Select squad players\"] input[type=checkbox]')["+i+"].click()");
+            await Wait(core,"document.querySelectorAll('dialog input[type=radio]').length==="+(i+1));
+        }
+        await core.ExecuteScriptAsync("document.querySelector('dialog input[type=radio]').click();const select=document.querySelector('dialog select');select.value='same';select.dispatchEvent(new Event('change',{bubbles:true}))");
+        await Click(core,"Attach 2 selected");
+        await Click(core,"Compare with Reserve · Row 2");
+        await Wait(core,"document.querySelector('button[aria-label=\"Selected Reserve · Row 2\"]')");
+        Finish("PASS practice, download, verified reopen, market charts, budget preview, Explorer, multi-player squad",0);
     }
 }

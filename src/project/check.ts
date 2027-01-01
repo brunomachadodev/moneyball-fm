@@ -44,11 +44,11 @@ function manualColumns(row:RecordRow):Column[] {
 function validateSource(source:Source, market:boolean) {
   const {scope,columns,rows,rowCount,expectedCount,partialAccepted}=source
   const manual = source.kind==='manualSquad'
-  check((source.kind==='marketCsv')===market && (market ? rows.length===rowCount : rows.length===1),'source')
+  check((source.kind==='marketCsv')===market && (market ? rows.length===rowCount : rows.length<=rowCount),'source')
   check(manual ? !columns.length && !source.sourceDigest && rowCount===1 : columns.length && source.sourceDigest,'source shape')
   check(partialAccepted === (expectedCount!==null && expectedCount!==rowCount),'coverage count')
   check(market ? scope.ownClubCheck && scope.sameSaveConfirmed===null :
-    scope.ownClubCheck===null && scope.sameSaveConfirmed===true && rows[0]!.resolution==='representative','club confirmation')
+    scope.ownClubCheck===null && scope.sameSaveConfirmed===true && rows.every(row=>row.resolution==='representative'),'club confirmation')
   if (scope.gameDate) date(scope.gameDate)
   check(scope.payPeriod==='year','pay period')
   const demand = scope.demandEvidence
@@ -122,13 +122,22 @@ export function semantics(doc:Document) {
   unique(sources.flatMap(s=>s.rows.map(r=>r.id)))
   const players=unique(doc.players.map(p=>p.id))
   const ids=validateSource(market,true)
+  if(doc.formatVersion===1){
+    check(!Object.hasOwn(doc,'squadPlayerId') && (!squad || squad.rows.length===1),'format 1 squad')
+  } else {
+    check(doc.squadPlayerId!==undefined,'format 2 squad selection')
+    check(!squad || squad.sourceDigest===null || squad.sourceDigest!==market.sourceDigest,'squad source')
+    check(c.opponent!=='squad' || doc.squadPlayerId,'active squad player')
+  }
+  if(squad) check(new Set(squad.rows.map(r=>r.recordNumber)).size===squad.rows.length,'squad record numbers')
   const other=squad?validateSource(squad,false):new Set<string>()
+  if(doc.squadPlayerId) check(other.has(doc.squadPlayerId),'selected squad player')
   check(players.size===ids.size+other.size && [...ids,...other].every(id=>players.has(id)),'player identities')
   for(const id of other) check(!ids.has(id),'squad link')
   for(const p of doc.players) check(!!p.externalId===!!p.externalNamespace,'external ID')
   check((market.scope.ownClubCheck==='identified')===!!project.ownClub,'own club')
   if(project.ownClub) check(market.rows.some(r=>r.context.club?.value===project.ownClub),'own club')
-  if(squad?.rows[0]?.context.club?.value && project.ownClub) check(squad.rows[0]!.context.club?.value===project.ownClub,'squad club')
+  if(project.ownClub && squad) check(squad.rows.every(r=>!r.context.club?.value || r.context.club.value===project.ownClub),'squad club')
   unique(doc.corrections.map(c=>c.id))
   for(const correction of doc.corrections) check(sourceIds.has(correction.sourceId))
   for(const source of sources) validateCorrections(doc,source)

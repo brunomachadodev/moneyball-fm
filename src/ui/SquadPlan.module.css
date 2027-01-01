@@ -1,0 +1,15 @@
+.list { max-height:14rem; overflow:auto; padding:0 .5rem .75rem; border:1px solid var(--line); margin:.6rem 0; border-radius:.6rem }
+.selected { border:1px solid var(--line); border-radius:.7rem; margin:1rem 0; min-width:0 }
+.selected>div { padding:.6rem 0 }
+.selected>div+div { border-top:1px solid var(--line) }
+.selected small { color:var(--muted) }
+.plan { background:white; padding:1.2rem; border-radius:1rem; border:1px solid var(--line); margin:1rem 0; overflow-wrap:anywhere }
+.plan h2 { margin:0 }
+.row { display:grid; gap:1rem; grid-template-columns:1.5fr 1fr 1fr 1.4fr auto; align-items:center; border-top:1px solid var(--line); padding:.8rem; font-variant-numeric:tabular-nums }
+.row small { display:block; color:var(--muted) }
+.row[aria-current=true] { background:var(--mint) }
+.row button { min-height:2.6rem }
+@media(max-width:44rem) {
+  .row { grid-template-columns:1fr 1fr; gap:.6rem }
+  .row>:first-child { grid-column:1/-1 }
+}

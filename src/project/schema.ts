@@ -42,7 +42,8 @@ const workspace = obj({
     inspectedPlayerId:maybe(id),reviewPlayerId:maybe(id),shortlistFilter:id,rowAnchorId:maybe(id),expandedSections:T.Array(id)})
 })
 export const schema = obj({
-  format:T.Literal('moneyball-fm'),formatVersion:T.Literal(1),savedAt:time,
+  format:T.Literal('moneyball-fm'),formatVersion:T.Union([T.Literal(1),T.Literal(2)]),savedAt:time,
+  squadPlayerId:T.Optional(maybe(id)),
   project:obj({id,saveAlias:id,ownClub:maybe(id),currency,displayPayPeriod:choice('year','week')}),
   rules:obj({profileId:T.Literal('ST01'),methodVersion:id,mappingVersion:T.Literal(1)}),
   market:source,squad:maybe(source),players:T.Array(obj({id,externalNamespace:maybe(id),externalId:maybe(id)})),
