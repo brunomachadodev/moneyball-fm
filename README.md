@@ -6,6 +6,8 @@ A personal recruitment companion for Football Manager 27. Discover players whose
 
 Open **Moneyball-Setup.exe** to install for your Windows account, or extract **Moneyball-portable.zip** and launch **Moneyball.exe**. The unsigned x64 preview uses the installed WebView2 Runtime. Start with **Try a practice market**. No browser tab, local server or WSL is needed to use the package.
 
+In Discover, choose **Test a budget** to compare fee scenarios without applying a filter. **Market charts** opens the three scatterplots. See the [guided practice](docs/product/windows-quick-start.md#test-a-fee-before-applying-it) and [M23.1 checks](docs/delivery/m23-interactive.md).
+
 For a short export or missing First Team statistics, see [how to check an export](docs/product/windows-quick-start.md#check-an-export) and the [M14 evidence](docs/delivery/m14-imports.md).
 
 See the [Windows quick start](docs/product/windows-quick-start.md) for projects, shortcuts, updates and removal. See [M13](docs/delivery/m13-desktop.md) to build the package from source.

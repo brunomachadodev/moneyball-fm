@@ -22,16 +22,17 @@ Use the [decision history](../decisions.md) for rationale and the [code map](../
 | M20a | [Synthetic paired preview](m20a.md) implemented and tested | M20b needs qualified live producer, scope review and explicit publication |
 | Structural checkpoint | [Code map and regression evidence](../architecture/code-map.md) completed | Keep this register and the corresponding Toolkit status aligned |
 | M21 | [Five-specialist research](../analysis/m21-method.md) and [LaLiga experiments](../validation/m21-laliga.md) completed | Keep ST01 provisional. Manager comprehension, future performance and negotiation evidence pending |
-| M22 | [Five connected opportunity studies](../product/m22-opportunities.md) and [two independent reviews](../validation/m22-review.md) completed | Design only. Manager walkthrough, implementation and accessibility validation pending |
-| M23 | [Five linked market charts](../product/m23-charts.md) and [independent reviews](../validation/m23-review.md) completed | Design only. Manager comprehension, interactive behavior and accessibility checks pending |
+| M22 | [Five connected opportunity studies](../product/m22-opportunities.md) and [two independent reviews](../validation/m22-review.md) completed | Selected flows implemented in M23.1. Standalone layouts and manager walkthrough pending |
+| M23 | [Five linked market charts](../product/m23-charts.md) and [independent reviews](../validation/m23-review.md) completed | Five visualizations implemented in M23.1. Manager comprehension and assistive technology checks pending |
+| M23.1 | [Interactive preview](m23-interactive.md) shipped locally at fa91e76. Five charts, temporary comparison, budget preview and Windows smoke checks | Manager trials, live coverage and release qualification remain open |
 
-## Proposed work after M23
+## Proposed work after M23.1
 
-These are planning options. Milestone numbers do not authorize implementation. Use M21, M22 and M23 as the evidence and design baselines for further exploration. The live qualification track remains open independently.
+These are planning options. Milestone numbers do not authorize implementation. Use M21, M22, M23 and M23.1 as the evidence and design baselines for further exploration. The live qualification track remains open independently.
 
 | Step | Intended outcome | Entry evidence or decision |
 |---|---|---|
-| M24 | Squad depth and replacement planning | Define multi-player ownership and migration with synthetic squads. Keep market-only use |
+| M24 | [Squad depth and replacement study](../product/m24-squad-study.md) | Five format-1 practice copies verified. Decide temporary versus retained squad choices before changing the file contract |
 | M25 | Historical snapshots | Resolve cross-export identity, time scope and local project migration |
 | M26 | Research other positions | Establish role-specific evidence and exclusions before ranking |
 | M27 | Full UX review | Revisit actual workflows, keyboard access and visual consistency across new work |

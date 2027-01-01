@@ -17,6 +17,14 @@ Both use the same interface. After the runtime is present, you can launch offlin
 4. Press **Ctrl+S**. Choose a new filename in a private project folder outside the application directory. Wait for the write confirmation. If the app requests a download, finish the copy and use **Project files → Verify copy**.
 5. Reopen the saved JSON with **Ctrl+O** and check the shortlist. **Use my CSV** starts a separate market. The sample is never merged into your export.
 
+## Test a fee before applying it
+
+In the interactive preview choose **Test a budget** in Discover. Enter 15 to try €15m on the practice market. Switch between **Full fits** and **Check price**. Select Compare on another row to see its raw numbers and percentiles beside the leading full fit. Escape returns to the same fee group. **Review in filters** previews your cap. Only **Apply filters** commits it.
+
+Open **Market charts** to inspect prices, shots and goals. Choose a dot or find a player in the sortable table. Select **View evidence** for the source record. Under Performance, **Compare market percentiles** explains each rate against eligible peers. Missing columns can leave a chart empty. Export Shots, Expected Goals per Shot, Goals and Expected Goals Overperformance as well as the required scoring fields to use every chart.
+
+The separate [squad practice kit](m24-squad-study.md#what-works-today) has five independent project copies. Open one JSON at a time with Ctrl+O. A copy retains at most one squad player.
+
 ## Your FM27 save
 
 In Recruitment → Player Database use an English striker view with Player, Club, Position, Division, Minutes and Non Penalty Expected Goals. Add Transfer Value in EUR and Shots. With FM27 Exporter installed, clear any partial selection, hover over the list and press F8. Choose the CSV or drop it on the start screen. Check the count against FM. Exclude your club, then confirm match coverage before interpreting the results. A squad file is optional.

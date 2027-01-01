@@ -2,6 +2,8 @@
 
 1 January 2027 · Design study · [M22 opportunities](m22-opportunities.md) · [Numerical checks and review](../validation/m23-review.md)
 
+See [M23.1 implementation and evidence](../delivery/m23-interactive.md) for current behavior and the differences from this design study.
+
 ## One investigation, two ways to read it
 
 Keep the three main destinations. Within Discover, every M22 view opens an explanatory chart and each chart links back to its source. The combined local PDF uses pages 1–5 for the opportunity views and 6–10 for charts. Tabs switch within the current group. The dark footer buttons cycle through the five charts. The lighter controls return to the relevant table or comparison. No new ranking, project state or backend.

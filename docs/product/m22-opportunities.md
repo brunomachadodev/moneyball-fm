@@ -2,6 +2,8 @@
 
 1 January 2027 · Connected desktop design study · [Review and acceptance probes](../validation/m22-review.md) · [Method](../analysis/m21-method.md) · [Reference arithmetic](../validation/m21-laliga.md)
 
+See [M23.1 implementation and evidence](../delivery/m23-interactive.md) for current behavior and the differences from this design study.
+
 ## Manager decision
 
 Who should I call first, what do I need to check and would a different budget change that answer? The five views explain an existing discovery result. They share one investigation. They introduce no new score, permanent navigation destination or automatic shortlist decision.

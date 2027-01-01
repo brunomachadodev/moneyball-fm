@@ -164,3 +164,9 @@ The manager authorized five connected mockups and independent reviews using the 
 ## 2027-01-01 | M23 market chart designs
 
 The manager authorized five connected visualizations and independent reviews. [M23](product/m23-charts.md) keeps the M22 cohort and separates non-penalty production from all-shot evidence. The budget curve uses inclusive upper estimates and excludes wages. [Review findings](validation/m23-review.md) record corrections and pending manager tasks. The walkthrough uses fixed states. Scoring, persistence and application behavior remain unchanged.
+
+## 2027-01-01 | Interactive market evidence
+
+The manager authorized moving from mature designs to implementation and testing. [M23.1](delivery/m23-interactive.md) adds the five M23 visualizations and selected M22 workflows to Discover and Performance. Keep scenarios temporary until explicit filter application, protect the existing pair during quick comparisons, and derive charts locally from the existing eligible group. No changes to ST01 ranking, project format, live capture qualification or release status.
+
+The [M24 study](product/m24-squad-study.md) explores squad replacement with separate fictional copies. Persisting multiple opponents is a proposal. Format 1 still retains at most one.

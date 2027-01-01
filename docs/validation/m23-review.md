@@ -2,6 +2,8 @@
 
 1 January 2027 · [Chart contracts](../product/m23-charts.md) · [M22 baseline](m22-review.md)
 
+See [M23.1 implementation and evidence](../delivery/m23-interactive.md) for current behavior and the differences from this design study.
+
 ## Reproduction
 
 Reopened the 29 December 2026 14:42 Player Search CSV and matched the [original SHA-256](st01-experiment.md). FM 27.2.1.2536568, Heffem 2.1.6, exporter 1.1.0, English and annual EUR. No synthetic data or squad. The actual competition scope remains unknown. The [M21 experiment](m21-laliga.md) owns inclusion and rounding rules. Numbers identify records in this snapshot. Named screens remain outside Git.
