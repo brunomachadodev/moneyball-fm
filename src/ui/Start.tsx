@@ -23,10 +23,11 @@ type Props={
   csv:()=>void
   open:()=>void
   edit:()=>void
+  pair:()=>void
   practice:()=>void
   drop:(files:FileList)=>void
 }
-export function Start({choose,busy,csv,open,edit,practice,drop}:Props){
+export function Start({choose,busy,csv,open,edit,pair,practice,drop}:Props){
   const [over,highlight]=useState(false)
   return <div className={s.start}>
     <p className={s.eyebrow}>Striker recruitment</p>
@@ -54,7 +55,7 @@ export function Start({choose,busy,csv,open,edit,practice,drop}:Props){
             : <small>Save downloads a new copy.</small>}
         </div>
       </div>
-      <p className={s.dropHint}>Drop one CSV or project JSON here · Projects open as copies</p>
+      <p className={s.dropHint}>Drop one CSV or project JSON here · <button className={s.link} disabled={busy} onClick={pair}>Import a capture pair</button></p>
     </section>
     <p className={s.notice}>Save before closing. Project files include readable notes. Keep them in a private folder.</p>
     <details className={s.guide}>

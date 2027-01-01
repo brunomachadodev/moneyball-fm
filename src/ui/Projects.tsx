@@ -19,7 +19,7 @@ export function FileContext({c}:{c:Controller}){
   </div>
 }
 
-export function ProjectTools({c,open,csv}:{c:Controller;open:()=>void;csv:()=>void}) {
+export function ProjectTools({c,open,csv,pair}:{c:Controller;pair:()=>void;open:()=>void;csv:()=>void}) {
   const portable=c.session?.opened && !c.session.files.destination
   const verify=useRef<HTMLInputElement>(null)
   const panel=useRef<HTMLDivElement>(null)
@@ -49,6 +49,7 @@ export function ProjectTools({c,open,csv}:{c:Controller;open:()=>void;csv:()=>vo
       <hr/>
       <button aria-description="Work on a copy" disabled={c.busy||c.preview} onClick={()=>run(open)}>Open project <small aria-hidden="true">Copy · Ctrl+O</small></button>
       {typeof window.showOpenFilePicker==='function' && typeof window.showSaveFilePicker==='function' && <button aria-description="Save to the original" disabled={c.busy||c.preview} onClick={()=>run(c.openDirect)}>Open for editing <small aria-hidden="true">Save to the original</small></button>}
+      <button disabled={c.busy||c.preview} onClick={()=>run(pair)}>Import a capture pair</button>
       <button aria-description="Import market CSV" disabled={c.busy||c.preview} onClick={()=>run(csv)}>Choose another file <small aria-hidden="true">Import market CSV</small></button>
     </div>
     <input hidden ref={verify} type="file" accept=".moneyball.json,.json" onChange={e=>{

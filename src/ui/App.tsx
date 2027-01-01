@@ -1,3 +1,4 @@
+import { Pair } from './Pair'
 import { useProject } from './useProject'
 import { Comparison } from './Comparison'
 import { Explorer } from './Explorer'
@@ -14,6 +15,7 @@ export function App() {
   const [availability, setAvailability] = useState<Availability>('Checking offline access')
   const c = useProject()
   const {market:active} = c
+  const [pair,setPair]=useState(false)
   const [scope,setScope]=useState(false)
   const nav=c.p?.workspace.navigation
   const comparing=nav?.view==='comparison'
@@ -83,7 +85,7 @@ export function App() {
           onClick={()=>c.navigate('shortlist')}>Shortlist{live?' ('+c.p!.reviews.filter(r=>r.shortlisted).length+')':''}</button>
       </nav>}
       {live ? <div className={styles.status}>
-        <ProjectTools c={c} open={()=>project.current?.click()} csv={()=>market.current?.click()}/>
+        <ProjectTools c={c} pair={()=>setPair(true)} open={()=>project.current?.click()} csv={()=>market.current?.click()}/>
       </div> : <span role="status" className={styles.status}>
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
           <rect x="4" y="4" width="16" height="13" rx="1"/><path d="M4 17l-2 3h20l-2-3"/>
@@ -105,7 +107,8 @@ export function App() {
       </p>}
       <p className={styles.feedback} role="status">{c.reading?'Validating project…':c.saving?'Writing project…':c.message}</p>
       {(c.pending || c.action || c.inspection) && <Prompt key={c.action??(c.inspection?'inspect':'open')} c={c}/>}
-      {initial ? <Start choose={choose} busy={c.busy}
+      {pair && <Pair close={()=>setPair(false)}/>}
+      {initial ? <Start pair={()=>setPair(true)} choose={choose} busy={c.busy}
         csv={()=>market.current?.click()} open={()=>project.current?.click()} edit={c.openDirect}
         practice={()=>{practiceTrigger.current=true;start([sampleFile()],true)}}
         drop={files=>{

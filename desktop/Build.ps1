@@ -29,7 +29,7 @@ foreach ($path in 'lib\net462\Microsoft.Web.WebView2.Core.dll','lib\net462\Micro
     Copy-Item -LiteralPath (Join-Path $Sdk $path) -Destination $Payload
 }
 $assets=@(Get-ChildItem -LiteralPath (Join-Path $Dist 'assets') -File)
-foreach ($prefix in 'import.worker-*.js','project.worker-*.js','squad.worker-*.js','index-*.js','index-*.css') {
+foreach ($prefix in 'import.worker-*.js','project.worker-*.js','squad.worker-*.js','pair.worker-*.js','index-*.js','index-*.css') {
     if(@($assets | Where-Object Name -like $prefix).Count -ne 1){throw "Missing or stale $prefix. Use a fresh build."}
 }
 foreach ($asset in $assets) {

@@ -1,39 +1,12 @@
 import { digest } from '../device/digest'
 import canonicalize from 'canonicalize'
-import { visit } from 'jsonc-parser'
+import { parseStrict as parse } from '../device/strictJson'
 import type { Project, Document } from './schema'
 import validate from './validate.js'
 import { semantics } from './check'
 
 export const maxBytes = 64 * 1024 * 1024
 const encoder = new TextEncoder()
-
-function parse(text:string):unknown {
-  const keys:Set<string>[]=[]
-  let depth=0
-  const fail=():never=>{throw Error('Invalid JSON. Choose an intact project copy.')}
-  const enter=()=>{if (++depth>32) fail()}
-  const leave=()=>{depth--}
-  function unicode(s:string) { if (/[\uD800-\uDFFF]/u.test(s)) fail() }
-  visit(text,{
-    onObjectBegin(){enter();keys.push(new Set())},
-    onObjectProperty(key){
-      unicode(key)
-      const seen=keys.at(-1)!
-      if (seen.has(key)) throw Error('Duplicate JSON property.')
-      seen.add(key)
-    },
-    onObjectEnd(){keys.pop();leave()},
-    onArrayBegin:enter,onArrayEnd:leave,
-    onLiteralValue(value,offset,length){
-      if(typeof value==='string') unicode(value)
-      if(typeof value==='number' && (!Number.isSafeInteger(value) || String(value)!==text.slice(offset,offset+length)))
-        throw Error('Invalid number. Project quantities use exact integer tokens.')
-    },
-    onError:fail
-  },{disallowComments:true,allowTrailingComma:false})
-  return JSON.parse(text)
-}
 
 async function checksum(doc:Document) {
   const {digest:omit,...settings}=doc.integrity
@@ -70,7 +43,7 @@ export async function encode(project:Project) {
 export async function decode(file:Blob) {
   if(file.size>maxBytes) throw Error('Choose a project up to 64 MiB.')
   const bytes=await file.arrayBuffer()
-  const value=parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes))
+  const value=parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes),'project')
   structure(value)
   if(await checksum(value)!==value.integrity.digest) throw Error('Checksum mismatch. Choose an unchanged copy.')
   semantics(value)

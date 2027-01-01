@@ -1,3 +1,5 @@
+import { captureCsv, pairHint } from '../import/captureName'
+import { Pair } from './Pair'
 import type { SquadPreview } from '../import/quality'
 import { checkCount, CountCheck, ScoringChecks } from './ImportChecks'
 import { useEffect, useRef, useState } from 'react'
@@ -10,6 +12,7 @@ import s from './App.module.css'
 export function Squad({c,close}:{c:Controller;close:()=>void}){
   const ref=useModal()
   const p=c.p!, market=c.market!, pair=p.workspace.comparison
+  const [showPair,setPair]=useState(false)
   const [csv,mode]=useState(false)
   const [imported,list]=useState<SquadPreview>()
   const choices=imported?.choices??[]
@@ -38,6 +41,7 @@ export function Squad({c,close}:{c:Controller;close:()=>void}){
   function read(file?:File){
     reset()
     if(!file)return
+    if(captureCsv.test(file.name))return fail(pairHint)
     if(!file.name.toLowerCase().endsWith('.csv'))return fail('Choose a CSV export.')
     try{
       const job=new Worker(new URL('../import/squad.worker.ts',import.meta.url),{type:'module'})
@@ -86,6 +90,8 @@ export function Squad({c,close}:{c:Controller;close:()=>void}){
       <button key={label} aria-pressed={csv===!!k} onClick={()=>{if(csv!==!!k){reset();mode(!!k)}}}>{label}</button>)}</div>
     {csv?<>
       <label>Squad CSV<input type="file" accept=".csv" onChange={e=>{read(e.target.files?.[0]);e.target.value=''}}/></label>
+      <button className={s.link} disabled={busy} onClick={()=>setPair(true)}>Import a capture pair</button>
+      {showPair && <Pair squadOnly close={()=>setPair(false)}/>}
       {busy && <p role="status">Reading squad…</p>}
       {error && <p role="alert">{error}</p>}
       {imported && <section aria-label="Squad file checks" className={s.fixView} aria-live="polite">

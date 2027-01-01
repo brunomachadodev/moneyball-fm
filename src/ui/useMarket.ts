@@ -1,3 +1,4 @@
+import { captureCsv, pairHint } from '../import/captureName'
 import { useEffect, useRef, useState } from 'react'
 import type { Market, Reply, Settings, Summary } from '../import/market'
 
@@ -19,6 +20,10 @@ export function useMarket(publish:(m:Market,practice:boolean)=>void) {
     if (!files?.length) return
     stop()
     const file = files[0]!
+    if(Array.from(files).some(f=>captureCsv.test(f.name)||f.name.toLowerCase().endsWith('.capture.json'))){
+      setStage({error:pairHint})
+      return
+    }
     if (files.length !== 1 || !file.name.toLowerCase().endsWith('.csv')) {
       setStage({ error: 'Choose one .csv file at a time.' })
       return

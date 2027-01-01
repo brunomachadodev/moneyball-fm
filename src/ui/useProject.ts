@@ -61,6 +61,9 @@ export function useProject() {
   async function read(file:File | undefined,verify=false,handle?:FileSystemFileHandle) {
     if(!file || saving) return
     const token=++sequence.current
+    if(file.name.toLowerCase().endsWith('.capture.json')){
+      setReading(false);report('This is a receipt. Use Import a capture pair with the matching CSV.');return
+    }
     setReading(true);report('')
     try {
       const result=await job({file})

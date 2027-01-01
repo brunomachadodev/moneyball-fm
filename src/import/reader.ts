@@ -30,7 +30,7 @@ function checkFraming(text: string) {
   return linebreak
 }
 
-export async function readCsv(file: Blob, squad:boolean) {
+export async function readCsv(file: Blob, squad:boolean, replay=false) {
   if (file.size > 16 * 1024 * 1024) throw Error('Choose a smaller export (16 MiB preview limit).')
   const bytes = await file.arrayBuffer()
   const hash = await crypto.subtle.digest('SHA-256', bytes)
@@ -53,6 +53,20 @@ export async function readCsv(file: Blob, squad:boolean) {
     if (values.every(value => !value.trim())) throw Error('Blank record ' + (i + 1) + '. Remove it before importing.')
     if (values.length !== labels.length) throw Error('Record ' + (i + 1) + ' has ' + values.length + ' columns. Expected ' + labels.length + '.')
   })
+  if(replay){
+    // Compare the parsed strings with the original framing, including quoted newlines.
+    const raw=new Uint8Array(bytes)
+    let offset=0
+    function match(row:string[]){
+      const line=row.map(cell=>'"'+cell.replaceAll('"','""')+'"').join(',')+'\r\n'
+      if(!text.startsWith(line,offset))throw Error('Expected the original quoted toolkit CSV with CRLF records.')
+      offset+=line.length
+    }
+    match(labels)
+    parsed.data.forEach(match)
+    if(offset!==text.length||raw[0]!==239||raw[1]!==187||raw[2]!==191)
+      throw Error('Expected the original UTF-8 toolkit CSV with a byte order mark.')
+  }
   const columns = mapColumns(labels, parsed.data.length, squad)
   return { columns, sourceDigest, records:parsed.data }
 }

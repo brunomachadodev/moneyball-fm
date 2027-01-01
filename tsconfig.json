@@ -12,5 +12,5 @@
     "skipLibCheck": true
   },
   "include": ["src", "tests", "*.config.ts"],
-  "exclude": ["src/sw.ts", "src/import/import.worker.ts", "src/import/squad.worker.ts", "src/project/project.worker.ts"]
+  "exclude": ["src/sw.ts", "src/import/import.worker.ts", "src/import/squad.worker.ts", "src/import/pair.worker.ts", "src/project/project.worker.ts"]
 }
