@@ -50,3 +50,7 @@ Changing a scenario must never commit a filter, quote or shortlist edit. Future 
 - With fewer than 20 peers and no manual threshold, prompt for a fixed floor before suggesting leads. With no known fee, request an estimate. With no shorter samples, explain the range checked. Never fill an empty view by silently relaxing the brief.
 - Keep scope, applied filters, shortlist, player selections and unsaved notes intact on navigation. Existing terms should show their dated source separately from export estimates. No inferred action should overwrite a manager decision.
 - Use keyboard-reachable tabs, visible focus and a textual alternative to every bar. At narrow widths stack label/value pairs while preserving units and warnings. Do not depend on hovering or color. These are proposed acceptance conditions pending interaction testing.
+
+## Connected chart walkthrough
+
+[M23](m23-charts.md) pairs each study with a chart in a separate walkthrough. Return to the originating study with the same cohort, fee cap and player context.

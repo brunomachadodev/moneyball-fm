@@ -160,3 +160,7 @@ The manager authorized research, five independent reviews and analysis of the or
 ## 2027-01-01 | M22 recruitment opportunity designs
 
 The manager authorized five connected mockups and independent reviews using the original LaLiga export. [M22](product/m22-opportunities.md) explores fee fits, price checks, smaller samples, shot profiles and budget scenarios within Discover. Preserve the original scoring reference and separate transfer estimates, wage evidence and actual quotes. The [review record](validation/m22-review.md) documents corrections and pending comprehension checks. No application behavior, ranking or project format changed.
+
+## 2027-01-01 | M23 market chart designs
+
+The manager authorized five connected visualizations and independent reviews. [M23](product/m23-charts.md) keeps the M22 cohort and separates non-penalty production from all-shot evidence. The budget curve uses inclusive upper estimates and excludes wages. [Review findings](validation/m23-review.md) record corrections and pending manager tasks. The walkthrough uses fixed states. Scoring, persistence and application behavior remain unchanged.
