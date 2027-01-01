@@ -62,6 +62,8 @@ export function Squad({c,close}:{c:Controller;close:()=>void}){
         else if('choices' in data){
           if(data.sourceDigest===market.sourceDigest){
             reset();fail('This is your market CSV. Export First Team from the same save or choose Manual entry.')
+          } else if(p.history?.snapshots.some(s=>s.source.sourceDigest===data.sourceDigest)){
+            reset();fail('This CSV is a market snapshot. Choose a First Team export.')
           } else list(data)
         }
         else select(data)
@@ -105,7 +107,7 @@ export function Squad({c,close}:{c:Controller;close:()=>void}){
     const active=multiple?squad.rows.find(row=>row.recordNumber===first)!:squad.rows[0]!
     const updated=withSquad(p,{...squad,expectedCount:count,partialAccepted:countDiffers},active.playerId)
     const next=compare(updated,pair.leftPlayerId!,pair.rightPlayerId,'squad')
-    if(p.squad || next.formatVersion===2){
+    if(p.squad || next.formatVersion>=2){
       setChecking(true)
       fail('')
       try {

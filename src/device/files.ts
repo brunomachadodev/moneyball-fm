@@ -77,7 +77,7 @@ export class Files {
       if(handle) {
         try {
           const written=await write(handle,output.bytes,known?.fingerprint)
-          if(project.formatVersion===2 && !known) {
+          if(project.formatVersion>=2 && !known) {
             const reopened=await job({file:await handle.getFile()})
             if(reopened.fingerprint!==written.fingerprint) throw Error('Could not verify the new copy. Save again to a new file.')
           }

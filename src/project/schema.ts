@@ -41,8 +41,14 @@ const workspace = obj({
   navigation:obj({view:choice('discover','explorer','comparison','shortlist'),returnView:maybe(choice('discover','explorer','comparison','shortlist')),
     inspectedPlayerId:maybe(id),reviewPlayerId:maybe(id),shortlistFilter:id,rowAnchorId:maybe(id),expandedSections:T.Array(id)})
 })
+const windowDates=obj({start:date,end:date})
+const archive=obj({
+  base:windowDates,basePeriod:maybe(id),baseCompetitions:T.Array(id),
+  snapshots:T.Array(obj({dates:windowDates,source,sameSave:T.Literal(true)}))
+})
 export const schema = obj({
-  format:T.Literal('moneyball-fm'),formatVersion:T.Union([T.Literal(1),T.Literal(2)]),savedAt:time,
+  format:T.Literal('moneyball-fm'),formatVersion:T.Union([T.Literal(1),T.Literal(2),T.Literal(3)]),savedAt:time,
+  history:T.Optional(archive),
   squadPlayerId:T.Optional(maybe(id)),
   project:obj({id,saveAlias:id,ownClub:maybe(id),currency,displayPayPeriod:choice('year','week')}),
   rules:obj({profileId:T.Literal('ST01'),methodVersion:id,mappingVersion:T.Literal(1)}),

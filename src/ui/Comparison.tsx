@@ -30,7 +30,7 @@ export function SquadButton({c}:{c:Controller}){
   const p=c.p!,pair=p.workspace.comparison
   return <>
     {p.squad && (pair.opponent!=='squad'||p.workspace.navigation.view!=='comparison') &&
-      (p.formatVersion===2 ? <label>Squad opponent
+      (p.formatVersion>=2 ? <label>Squad opponent
         <select id="reuse-caller" value="" onChange={e=>{
           c.squadCaller.current='reuse-caller'
           c.edit(selectOpponent(p,e.target.value))
@@ -64,7 +64,7 @@ export function Comparison({c}:{c:Controller}){
   const other=own?String(own.row.context.displayName?.value):name(b)
   const same=name(a).normalize().toLowerCase()===other.normalize().toLowerCase()
   function identity(label:string,item:typeof right,isSquad=false){
-    if(isSquad && p.formatVersion===2)return label+' · Row '+item.row.recordNumber
+    if(isSquad && p.formatVersion>=2)return label+' · Row '+item.row.recordNumber
     if(!same)return label
     return label+' · '+(isSquad?'My squad':item.row.context.club?.raw||'Market')+' · Row '+item.row.recordNumber
   }
@@ -116,7 +116,7 @@ export function Comparison({c}:{c:Controller}){
         {source!.rows.length>1 && ' Other squad players will stay.'}</p>
       <div className={s.actions}><button onClick={()=>restore(true)}>Confirm removal</button><button onClick={()=>ask(undefined)}>Cancel</button></div>
     </div>}
-    {p.squad && p.formatVersion===2 && <SquadPlan c={c} candidate={left} value={x}/>}
+    {p.squad && p.formatVersion>=2 && <SquadPlan c={c} candidate={left} value={x}/>}
     <p className={s.caption}>Market median {rate(r.median)} · {r.eligible} eligible of {market.rowCount} imported · {r.filters.minimumMinutes}+ minutes</p>
     {issues.length>0 && <div className={s.warning} role="status">
       <strong>Difference unavailable</strong>

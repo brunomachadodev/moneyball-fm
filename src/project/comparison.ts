@@ -29,14 +29,14 @@ export function withSquad(p:Project,squad:Source|null,first=squad?.rows[0]?.play
   const players=p.players.filter(v=>!previous.has(v.id))
   for(const row of squad?.rows??[]) players.push({id:row.playerId!,externalNamespace:null,externalId:null})
   const updated={...p,players,squad,corrections:p.corrections.filter(v=>v.sourceId!==p.squad?.id)}
-  return p.formatVersion===2 || (squad && squad.rows.length>1)
-    ? {...updated,formatVersion:2,squadPlayerId:first} : updated
+  return p.formatVersion>=2 || (squad && squad.rows.length>1)
+    ? {...updated,formatVersion:p.formatVersion===3?3:2,squadPlayerId:first} : updated
 }
 
 export function selectOpponent(p:Project,id:string):Project {
   const pair=p.workspace.comparison
   if(!pair.leftPlayerId || !p.squad?.rows.some(r=>r.playerId===id)) throw Error('Invalid squad opponent')
-  return compare(p.formatVersion===2?{...p,squadPlayerId:id}:p,pair.leftPlayerId,pair.rightPlayerId,'squad')
+  return compare(p.formatVersion>=2?{...p,squadPlayerId:id}:p,pair.leftPlayerId,pair.rightPlayerId,'squad')
 }
 
 // Preserve the market pair, all other identities and any source-level corrections.

@@ -23,7 +23,7 @@ export function SquadSelection({choices,picked,assessments,busy,toggle,first,cho
       {matches.length>limit && <button className={s.link} onClick={()=>show(limit+30)}>Show more players</button>}
     </div>
     <p role="status">{assessments.length} selected · {usable} with matching coverage and rate</p>
-    {assessments.length>1 && <p>Multiple players use project format 2. Keep a separate copy for older versions.</p>}
+    {assessments.length>1 && <p>Multiple players require project format 2 or newer. Keep a separate copy for older versions.</p>}
     <fieldset className={m.selected}><legend>Compare first</legend>
       {assessments.map(({row,stats,issues})=>{
         const n=row.recordNumber, invalid=!row.context.displayName?.value || (club && row.context.club?.value && club!==row.context.club.value)

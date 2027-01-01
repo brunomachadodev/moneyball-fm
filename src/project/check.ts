@@ -117,11 +117,34 @@ function validateCorrections(doc:Document,source:Source) {
 export function semantics(doc:Document) {
   date(doc.savedAt)
   const {market,squad,project,workspace:{benchmark:b,budget,comparison:c,navigation:n}}=doc
+  check((doc.formatVersion===3)===Object.hasOwn(doc,'history'),'history version')
+  const archives=doc.history?.snapshots.map(v=>v.source)??[]
   const sources=squad?[market,squad]:[market]
+  const all=[...sources,...archives]
   const sourceIds=unique(sources.map(s=>s.id))
-  unique(sources.flatMap(s=>s.rows.map(r=>r.id)))
+  unique(all.map(s=>s.id))
+  unique(all.flatMap(s=>s.rows.map(r=>r.id)))
   const players=unique(doc.players.map(p=>p.id))
   const ids=validateSource(market,true)
+  if(doc.history){
+    const dates=(d:{start:string;end:string})=>{
+      date(d.start); date(d.end)
+      check(d.start<=d.end,'match dates')
+    }
+    dates(doc.history.base)
+    const digests=new Set([market.sourceDigest,squad?.sourceDigest])
+    for(const {source,dates:window} of doc.history.snapshots){
+      dates(window)
+      check(!digests.has(source.sourceDigest),'duplicate export')
+      digests.add(source.sourceDigest)
+      const scope=source.scope
+      check(scope.period===window.start+' – '+window.end && scope.competitions.length>0 &&
+        scope.coverage==='confirmed' && scope.ownClubCheck==='unconfirmed','snapshot scope')
+      const linked=validateSource(source,true)
+      check(source.rows.every(row=>row.resolution!=='duplicate'),'snapshot resolution')
+      for(const id of linked)check(ids.has(id),'history player')
+    }
+  }
   if(doc.formatVersion===1){
     check(!Object.hasOwn(doc,'squadPlayerId') && (!squad || squad.rows.length===1),'format 1 squad')
   } else {

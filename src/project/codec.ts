@@ -15,7 +15,7 @@ async function checksum(doc:Document) {
 }
 
 function structure(value:unknown): asserts value is Document {
-  if (value && typeof value==='object' && 'formatVersion' in value && value.formatVersion!==1 && value.formatVersion!==2)
+  if (value && typeof value==='object' && 'formatVersion' in value && value.formatVersion!==1 && value.formatVersion!==2 && value.formatVersion!==3)
     throw Error('Unsupported project version. Use a compatible app.')
   if (!validate(value)) throw Error('Invalid project structure or mapping. Choose another copy.')
 }

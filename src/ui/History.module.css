@@ -1,0 +1,18 @@
+.history { width:min(62rem,96%); padding:clamp(1rem,3vw,2rem); background:#f9f9f4 }
+.history h2 { margin:.5rem 0; font-size:1.7rem }
+.history button { min-height:2.6rem }
+.history button[class]:not([aria-pressed]) { font-size:1rem }
+.history button:disabled { color:var(--muted) }
+.history .form { border:0; padding:0; margin:0; min-width:0 }
+.dates,.filters { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1rem }
+.filters { grid-template-columns:minmax(0,1fr) minmax(0,2fr) }
+.options { max-height:14rem; overflow:auto; border:1px solid var(--line); padding:.5rem; border-radius:.7rem; margin:.7rem 0 }
+.options label { padding:.4rem }
+.period { border-radius:1rem; padding:1.15rem; border:1px solid var(--line); background:white; margin:1rem 0 }
+.metrics { display:grid; grid-template-columns:1fr 1fr 1.6fr 1fr 1.5fr; gap:1rem; margin:1rem 0; color:var(--muted); font-size:.9rem }
+.metrics b { display:block; font-size:1.1rem; color:var(--pine); font-variant-numeric:tabular-nums }
+@media(max-width:42rem){
+  .dates,.filters {grid-template-columns:minmax(0,1fr);gap:0}
+  .metrics {grid-template-columns:1fr 1fr}
+  .metrics span:nth-child(3) {grid-column:1/-1}
+}

@@ -1,3 +1,4 @@
+import { History } from './History'
 import { Pair } from './Pair'
 import { useProject } from './useProject'
 import { Comparison } from './Comparison'
@@ -16,6 +17,7 @@ export function App() {
   const c = useProject()
   const {market:active} = c
   const [pair,setPair]=useState(false)
+  const [history,showHistory]=useState(false)
   const [scope,setScope]=useState(false)
   const nav=c.p?.workspace.navigation
   const comparing=nav?.view==='comparison'
@@ -126,11 +128,15 @@ export function App() {
           {c.p!.project.saveAlias===sampleName && <p className={styles.practice}>Practice market · Fictional players. Choose Test a budget and try €15m, then compare two players. <button className={styles.link} disabled={c.busy||c.preview} onClick={()=>market.current?.click()}>Use my CSV</button></p>}
           <div className={styles.line}>
             <span className={styles.eyebrow}>{active.scope.ownClub || 'Central strikers'}　/　{c.controls!.applied.division??'Select division'}</span>
+            <div className={styles.toolbar}>
+            <button disabled={c.busy||c.preview||!!c.draft} onClick={()=>showHistory(true)}>History{c.p!.history?' ('+c.p!.history.snapshots.length+')':''}</button>
             <button className={String(active.scope.coverage)==='confirmed'?styles.link:styles.scope}
               disabled={c.preview||!!c.draft} onClick={()=>setScope(true)}>
               {String(active.scope.coverage)==='confirmed'?'Match coverage confirmed':'◷ Match coverage unconfirmed'} · Review scope
             </button>
+            </div>
           </div>
+          {history && <History c={c} close={()=>showHistory(false)}/>}
           {active.partialAccepted && <p className={styles.warning}>Partial export · {active.rowCount} of {active.expectedCount} expected · Rankings reflect the imported sample.</p>}
           {scope && <Scope c={c} close={()=>setScope(false)}/>}
           {comparing ? <Comparison c={c}/> : exploring ? <Explorer c={c}/> : <>

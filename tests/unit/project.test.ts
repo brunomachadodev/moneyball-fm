@@ -107,7 +107,7 @@ test('reject semantic errors even with recomputed checksums',async()=>{
   }
   p.rules.methodVersion='future'
   expect((await round(p)).rules.methodVersion).toBe('future')
-  await expect(decode(new Blob(['{"formatVersion":3}']))).rejects.toThrow('Unsupported')
+  await expect(decode(new Blob(['{"formatVersion":4}']))).rejects.toThrow('Unsupported')
 })
 
 test('confirmed scope needs a period and competitions after corrections',async()=>{
