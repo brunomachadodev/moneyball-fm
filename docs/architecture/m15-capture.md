@@ -1,5 +1,7 @@
 # M15 · Proposed local capture contract
 
+Implementation update · [M20a](m20a-pairs.md) implements the synthetic preview subset. The live contract below remains proposed.
+
 Design only. Read the [research](../delivery/m15-exporter.md) and [profiles](../data/m15-profiles.md) first. Existing F8 exports remain ordinary CSVs. The toolkit's Studio receipt describes view setup and cannot stand in for capture evidence.
 
 ## Ownership and workflow

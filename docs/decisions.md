@@ -142,3 +142,7 @@ The manager requested better handling of incomplete exports and incorrect squad 
 ## 2026-12-31 | M15 exporter research
 
 The manager requested a dedicated capture feasibility study, review of FM27 Toolkit and independent engineering review. [M15](delivery/m15-exporter.md) proposes reusing Toolkit for screen-specific views and qualifying First Team with the installed F8 collector before deciding whether to adapt it. Keep the local CSV fallback and optional squad. Implementation, installation and changes to project format remain separate decisions.
+
+## 2027-01-01 | M20a paired import
+
+The manager requested paired import and integrity checks using the toolkit replay, alongside F8. [M20a](delivery/m20a.md) isolates the synthetic preview from real projects. Reserve toolkit filenames, keep receipts transient and leave project version 1 unchanged. A live producer requires a separate admission decision.

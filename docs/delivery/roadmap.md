@@ -16,6 +16,8 @@ The [M12 performance study](m12-performance.md) covers market import, browsing, 
 
 [M15 research](m15-exporter.md) recommends toolkit-managed views, a controlled First Team trial with F8 and a conditional dedicated collector. No new plugin or schema change has been implemented.
 
+[M20a](m20a.md) completes offline synthetic pair validation. Live capture and publication into real projects remain pending.
+
 ## Delivery map
 
 The prerequisite column names the milestones whose outputs must be complete to close that milestone. An independent item can start earlier when its own listed dependencies are complete. A milestone closes only when all its items and its demonstration below pass.

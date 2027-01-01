@@ -4,6 +4,7 @@ Start with [decisions](decisions.md), then read the document that owns the quest
 
 | Question | Source of truth | Status |
 |---|---|---|
+| How do I check a CSV and receipt? | [Pair contract](architecture/m20a-pairs.md) · [M20a evidence](delivery/m20a.md) | Synthetic preview only. F8 remains available. |
 | How can we automate FM27 capture? | [M15 feasibility](delivery/m15-exporter.md) · [View profiles](data/m15-profiles.md) · [Capture design](architecture/m15-capture.md) | Research and independent review complete, live verification pending |
 | Is this export usable? | [M14 import quality](delivery/m14-imports.md) | Count mismatches, squad repair, offline reference checks and review |
 | How do I install and resume my work? | [Windows quick start](product/windows-quick-start.md) | Desktop preview, shortcuts, offline files and updates |

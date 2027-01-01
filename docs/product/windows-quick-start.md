@@ -53,3 +53,7 @@ Project files contain readable notes and player data. Keep them private. A synce
 Save your projects and close Moneyball. Run a newer setup to add a separate version and redirect the Start shortcut. Previous builds remain under `%LOCALAPPDATA%\Moneyball FM\Versions`. To return to an earlier one, open that version's Moneyball.exe. For portable updates extract to a new folder.
 
 To remove the installed preview, first check that your projects are stored separately. Close the app, remove its Moneyball FM Start shortcut and remove only the application version folders you no longer need. Portable builds have no Start shortcut. The embedded runtime may keep a local profile under `%LOCALAPPDATA%\Moneyball FM\WebView`. That profile is separate from your project files. Keep the shared WebView2 runtime for other programs.
+
+## Check toolkit examples
+
+Unzip the synthetic examples. Choose **Import a capture pair** on the start screen or under Project files. Select both files from one profile folder. The [preview](../architecture/m20a-pairs.md) checks the files locally and leaves your project unchanged. For your own FM exports keep using Choose CSV or Squad CSV.

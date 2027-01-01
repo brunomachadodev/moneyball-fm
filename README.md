@@ -19,6 +19,8 @@ See the [Windows quick start](docs/product/windows-quick-start.md) for projects,
 
 Start with the [Market discovery dashboard](docs/product/market-discovery.md), [local project files](docs/architecture/local-projects.md) and [UX test plan](docs/validation/discovery-ux.md).
 
+The [paired import preview](docs/architecture/m20a-pairs.md) checks synthetic toolkit CSV and receipt files offline. Continue using ordinary F8 imports for real projects.
+
 ## Run locally
 
 Use Node 26 and npm 11. With nvm, run `nvm install` from the repository root. Then run the following commands.
