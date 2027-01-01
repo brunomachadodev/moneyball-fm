@@ -156,3 +156,7 @@ The manager requested a review of both projects before M21. Keep shared input ch
 ## 2027-01-01 | M21 analytical methodology research
 
 The manager authorized research, five independent reviews and analysis of the original 125-player LaLiga export. [M21](analysis/m21-method.md) recommends keeping the ST01 v0.2 scoring screen provisional and explaining threshold sensitivity, chance profiles and unresolved costs. The [experiments](validation/m21-laliga.md) distinguish reported evidence from scenarios. No ranking, UX, schema or implementation change was authorized. M22 remains proposed. Validate any predictive change on later non-overlapping observations.
+
+## 2027-01-01 | M22 recruitment opportunity designs
+
+The manager authorized five connected mockups and independent reviews using the original LaLiga export. [M22](product/m22-opportunities.md) explores fee fits, price checks, smaller samples, shot profiles and budget scenarios within Discover. Preserve the original scoring reference and separate transfer estimates, wage evidence and actual quotes. The [review record](validation/m22-review.md) documents corrections and pending comprehension checks. No application behavior, ranking or project format changed.

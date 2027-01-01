@@ -4,6 +4,8 @@
 
 The app supports F8 market discovery without a squad, optional comparison and local project files. Toolkit pairs currently open in a synthetic preview only. Use the roadmap for current status. Older studies describe their own snapshots.
 
+**Latest design** · [M22 recruitment opportunities](product/m22-opportunities.md) · [Analytical and UX review](validation/m22-review.md). Five connected studies. Implementation and manager validation pending.
+
 ## Current operations and capture
 
 | Question | Source of truth | Status |

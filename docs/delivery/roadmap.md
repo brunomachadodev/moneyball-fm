@@ -22,14 +22,14 @@ Use the [decision history](../decisions.md) for rationale and the [code map](../
 | M20a | [Synthetic paired preview](m20a.md) implemented and tested | M20b needs qualified live producer, scope review and explicit publication |
 | Structural checkpoint | [Code map and regression evidence](../architecture/code-map.md) completed | Keep this register and the corresponding Toolkit status aligned |
 | M21 | [Five-specialist research](../analysis/m21-method.md) and [LaLiga experiments](../validation/m21-laliga.md) completed | Keep ST01 provisional. Manager comprehension, future performance and negotiation evidence pending |
+| M22 | [Five connected opportunity studies](../product/m22-opportunities.md) and [two independent reviews](../validation/m22-review.md) completed | Design only. Manager walkthrough, implementation and accessibility validation pending |
 
-## Proposed work after M21
+## Proposed work after M22
 
-These are planning options. Milestone numbers do not authorize implementation. Use M21 as the research baseline for M22. The live qualification track remains open independently.
+These are planning options. Milestone numbers do not authorize implementation. Use M21 and M22 as the evidence and design baselines for further exploration. The live qualification track remains open independently.
 
 | Step | Intended outcome | Entry evidence or decision |
 |---|---|---|
-| M22 | Explainable recruitment opportunities | Accept only categories supported by M21. Show evidence and uncertainty |
 | M23 | Interactive market charts | Validate axes, units, cohort and links back to Explorer |
 | M24 | Squad depth and replacement planning | Define multi-player ownership and migration with synthetic squads. Keep market-only use |
 | M25 | Historical snapshots | Resolve cross-export identity, time scope and local project migration |

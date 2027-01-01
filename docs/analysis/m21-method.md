@@ -64,6 +64,8 @@ Follow the [source tests](../validation/m21-laliga.md) before deriving additiona
 
 ## Product proposal for M22
 
+The [M22 connected studies](../product/m22-opportunities.md) explore these proposals. See the [review](../validation/m22-review.md) for the changes after inspection.
+
 Use existing discovery and comparison surfaces. Keep the summary short and show one action per player. Detailed calculations can open from the evidence view. Preserve pure performance inputs, market-only use and a manager-controlled shortlist.
 
 | Situation | Suggested wording | Guardrail |
