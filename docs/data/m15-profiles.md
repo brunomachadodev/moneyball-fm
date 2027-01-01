@@ -75,7 +75,7 @@ The ten requested squad fields all pass the desktop menu check. Test the first f
 
 ## Offline evidence and reproducibility
 
-- In toolkit revision `d245d14`, use the existing `player_registry.load` and `leaves` on the table-view bundle. Restrict the menu check to the exact desktop collections above. Expand preset references separately. Do not transfer filter, phone, international or reserve IDs by label.
+- In toolkit revision `bcd683a` (originally `d245d14` before re-signing), use the existing `player_registry.load` and `leaves` on the table-view bundle. Restrict the menu check to the exact desktop collections above. Expand preset references separately. Do not transfer filter, phone, international or reserve IDs by label.
 - Pass the market JSON to `player_view.py` with the local Player Search registry. Repeat with the seven extra fields appended. Compare the returned ordered column IDs and sum the first factory default width for each ID. These checks establish candidate structure only.
 - Five Python player tests passed. The existing offline C# check binary reported 60 passes in an isolated working directory with synthetic requests. The optional real FMF fixture was absent there. This differs from the toolkit's original 61-check run. No game process was started.
 - Only the header records from the two explicitly identified CSVs were compared for M15. The [M14 replay](../delivery/m14-imports.md) owns the earlier player-level counts. No saved-game inspection or new capture occurred.

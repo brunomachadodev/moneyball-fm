@@ -1,5 +1,7 @@
 # Decision history
 
+Read entries chronologically. D05 applied during design. Later implementation decisions supersede early open questions. See the [roadmap](delivery/roadmap.md) and [current architecture](architecture/code-map.md).
+
 ## 2026-12-29 | Product direction | Confirmed by the manager
 
 | ID | Choice | Consequence |
@@ -10,7 +12,7 @@
 | D04 | Personal saves first | Optimize for one manager's workflow. Keep saves distinct. Defer accounts, collaboration and public distribution. |
 | D05 | Design before implementation | Build a linked specification library now. No application code in this phase. |
 
-These choices supersede the initial concept's mandatory starter and upgrade-only shortlist. The original research informs the [proposed scope](product/definition.md). Position, minimum minutes, cost thresholds, supported file types and technical architecture remain undecided.
+These choices supersede the initial concept's mandatory starter and upgrade-only shortlist. The original research informs the [proposed scope](product/definition.md). Position, minimum minutes, cost thresholds, supported file types and technical architecture were open at this stage.
 
 ## 2026-12-29 | Local processing and dashboard direction
 
@@ -146,3 +148,7 @@ The manager requested a dedicated capture feasibility study, review of FM27 Tool
 ## 2027-01-01 | M20a paired import
 
 The manager requested paired import and integrity checks using the toolkit replay, alongside F8. [M20a](delivery/m20a.md) isolates the synthetic preview from real projects. Reserve toolkit filenames, keep receipts transient and leave project version 1 unchanged. A live producer requires a separate admission decision.
+
+## 2027-01-01 | Structural checkpoint
+
+The manager requested a review of both projects before M21. Keep shared input checks and controls in one place, organize browser tests by workflow and keep the [roadmap](delivery/roadmap.md) separate from this chronological log. Record evidence against the tested revision. M21–M27 are proposals. Existing scoring and release gates remain in force.

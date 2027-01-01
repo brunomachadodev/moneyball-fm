@@ -1,6 +1,6 @@
 # M5 | Market Explorer
 
-2026-12-29 · Production build 17b11a8 · app 0.1.0 · format 1 · ST01 0.2 · English mapping 1 · Chromium 161.0.8219.4 headless on Ubuntu WSL2. The [production checks](../../README.md#run-locally) passed with 45 unit tests and 22 [browser scenarios](../../tests/e2e/shell.spec.ts), including an automated axe scan after recovering unknown wages. The build plugin still warns about inlineDynamicImports.
+2026-12-29 · Production build 17b11a8 · app 0.1.0 · format 1 · ST01 0.2 · English mapping 1 · Chromium 161.0.8219.4 headless on Ubuntu WSL2. The [production checks](../../README.md#run-locally) passed with 45 unit tests and 22 [browser scenarios](../../tests/e2e/discovery.spec.ts), including an automated axe scan after recovering unknown wages. The build plugin still warns about inlineDynamicImports.
 
 ## Acceptance rehearsal
 

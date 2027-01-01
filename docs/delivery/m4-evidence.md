@@ -4,7 +4,7 @@
 
 ## Repeatable evidence
 
-Follow [local setup](../../README.md#run-locally). Type checks, production build, 44 unit tests and 18 [browser scenarios](../../tests/e2e/shell.spec.ts) passed. Existing offline and source checks now navigate back from the restored review and expand the source table. The build plugin deprecation warning persists.
+Follow [local setup](../../README.md#run-locally). Type checks, production build, 44 unit tests and 18 [browser scenarios](../../tests/e2e/discovery.spec.ts) passed. Existing offline and source checks now navigate back from the restored review and expand the source table. The build plugin deprecation warning persists.
 
 | Item | Result | Action and observation |
 |---|---|---|

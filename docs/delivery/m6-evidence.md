@@ -1,6 +1,6 @@
 # M6 | Player comparison
 
-2026-12-29 · 73c613b · app 0.1.0 · format 1 · ST01 0.2 · English mapping 1 · Ubuntu WSL2 · Playwright Chromium 161.0.8219.4 headless. Codex ran the [production checks](../../README.md#run-locally), including 45 unit tests and 26 [browser scenarios](../../tests/e2e/shell.spec.ts). Type checks and production build passed. The build plugin still warns about inlineDynamicImports.
+2026-12-29 · 73c613b · app 0.1.0 · format 1 · ST01 0.2 · English mapping 1 · Ubuntu WSL2 · Playwright Chromium 161.0.8219.4 headless. Codex ran the [production checks](../../README.md#run-locally), including 45 unit tests and 26 [browser scenarios](../../tests/e2e/comparison.spec.ts). Type checks and production build passed. The build plugin still warns about inlineDynamicImports.
 
 ## [Backlog](backlog.md#m6-comparison) rehearsal
 

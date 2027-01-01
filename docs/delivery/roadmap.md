@@ -1,22 +1,40 @@
-# Incremental delivery | M0-M8
+# Delivery roadmap
 
 **Engineering plan. M0 through M7 complete.** The [MVP](../product/mvp.md) owns scope, the [technical design](../architecture/technical-design.md) owns technology and [A1-A12](../validation/mvp-acceptance.md) own release acceptance. This plan sequences that work. It does not authorize implementation. No start dates or effort estimates are assumed.
 
 **Release held.** Complete the physical M8.1, manual M8.2 and paired M8.4 checks in the [implementation backlog](backlog.md). Each backlog ID is a unit of work. The milestone numbers identify outcomes. They do not require all work to run serially.
 
-The [M9 review and M10 refinement](ux-refinement.md) form a separate UX pass while M8 awaits live qualification. They do not change the gate criteria.
+## Progress after the MVP build
 
-The [M11 analytical audit](../analysis/m11-audit.md) is complete as a desk study. [Sensitivity results](../validation/m11-sensitivity.md) support retaining ST01 provisionally. Follow-up performance and actual deal terms remain untested. No changes to the scoring rules were authorized.
+Use the [decision history](../decisions.md) for rationale and the [code map](../architecture/code-map.md) for current implementation. Each row records the latest demonstrated boundary. Toolkit owns M16–M19b in its own docs/delivery/roadmap.md. Its revisions below are references only.
 
-The [M12 performance study](m12-performance.md) covers market import, browsing, notes and file operations. Keep the measured production limits. A larger market needs its own evidence of safe persistence and recovery before increasing the ceiling.
+| Step | Outcome and evidence | Remaining decision or check |
+|---|---|---|
+| M9–M10 | [Independent UX reviews and refinement](ux-refinement.md) completed | Repeat manager checks on the current candidate |
+| M11 | [Methodology audit](../analysis/m11-audit.md) and [sensitivity analysis](../validation/m11-sensitivity.md) completed | Retain provisional ST01. Future performance and deal prices unverified |
+| M12 | [Performance work](m12-performance.md) completed within tested limits | Require new measurements before expanding limits |
+| M13 | [Windows preview](m13-desktop.md) and [daily workflow](../product/windows-quick-start.md) delivered | Manual desktop qualification remains |
+| M14 | [Count and squad safeguards](m14-imports.md) implemented | Corrected live First Team sample pending |
+| M15 | [Exporter feasibility](m15-exporter.md) reviewed | Continue using F8 for real data |
+| M16–M17.1 | Toolkit added First Team, Studio setup and UX changes through c48b724 | M18 must qualify native and Heffem separately |
+| M18 | Pending in-game matrix in Toolkit | Manager session required |
+| M19a | Toolkit synthetic capture and receipt checks passed, replay refactored in c11103b | M19b conditional on observed F8 limitations |
+| M20a | [Synthetic paired preview](m20a.md) implemented and tested | M20b needs qualified live producer, scope review and explicit publication |
+| Structural checkpoint | [Code map and regression evidence](../architecture/code-map.md) completed | Keep this register and the corresponding Toolkit status aligned |
 
-[M13](m13-desktop.md) adds Windows delivery and guided onboarding. The [quick start](../product/windows-quick-start.md) covers installation and daily use. The preview needs desktop-specific qualification alongside the existing M8 checks.
+## Proposed work after the checkpoint
 
-[M14](m14-imports.md) checks export completeness and own-squad views before attachment. Corrected live squad evidence is still pending.
+These are planning options. Milestone numbers do not authorize implementation. M21 can start as research without live play. The live qualification track remains open independently.
 
-[M15 research](m15-exporter.md) recommends toolkit-managed views, a controlled First Team trial with F8 and a conditional dedicated collector. No new plugin or schema change has been implemented.
-
-[M20a](m20a.md) completes offline synthetic pair validation. Live capture and publication into real projects remain pending.
+| Step | Intended outcome | Entry evidence or decision |
+|---|---|---|
+| M21 | Review reliability, sample size, finishing and price uncertainty | Begin with M11 and the 125-player reference. Specify validation limits before changing ST01 |
+| M22 | Explainable recruitment opportunities | Accept only categories supported by M21. Show evidence and uncertainty |
+| M23 | Interactive market charts | Validate axes, units, cohort and links back to Explorer |
+| M24 | Squad depth and replacement planning | Define multi-player ownership and migration with synthetic squads. Keep market-only use |
+| M25 | Historical snapshots | Resolve cross-export identity, time scope and local project migration |
+| M26 | Research other positions | Establish role-specific evidence and exclusions before ranking |
+| M27 | Full UX review | Revisit actual workflows, keyboard access and visual consistency across new work |
 
 ## Delivery map
 

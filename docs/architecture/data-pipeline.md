@@ -1,6 +1,6 @@
 # Device data pipeline | Import, calculate, save and reopen
 
-**Proposed engineering decisions.** Follow the [application boundaries](technical-design.md). The [input contract](../data/market-contract.md), [domain model](../data/domain-model.md) and [wire format](project-format.md) own the data. This document owns execution and failure handling.
+**Pre-implementation design.** For current worker entry points, tests and file ownership use the [implementation map](code-map.md). Follow the [application boundaries](technical-design.md). The [input contract](../data/market-contract.md), [domain model](../data/domain-model.md) and [wire format](project-format.md) own the data. The sections below describe the original execution and failure-handling proposals.
 
 ## Execution model
 

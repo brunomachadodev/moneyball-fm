@@ -1,6 +1,6 @@
 # Data contract review | LaLiga evidence and file expectations
 
-**Status.** Source observations verified against the original CSVs. All file, interaction and manager checks remain pending. See [MVP acceptance](mvp-acceptance.md) for the full tasks, the [domain relationships](../data/domain-model.md) and [JSON v1](../architecture/project-format.md) for the proposals under review.
+**Status.** Source observations verified against the original CSVs. This is the pre-implementation audit. See [M3 round trips](../delivery/m3-evidence.md) and the [release record](../delivery/release.md) for later results and pending manager checks. See [MVP acceptance](mvp-acceptance.md) for the full tasks, the [domain relationships](../data/domain-model.md) and [JSON v1](../architecture/project-format.md) for the proposals under review.
 
 ## Source observations
 

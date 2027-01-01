@@ -4,7 +4,7 @@
 
 ## Repeatable checks
 
-Use the [local setup](../../README.md#run-locally). Papa Parse 5.7.2 and its TypeScript definitions 5.5.3 declare MIT. The production check passed both TypeScript configurations, bundling, 23 Vitest tests and seven Playwright scenarios. Browser automation uses invented files. The [unit tests](../../tests/unit/market.test.ts) and [browser checks](../../tests/e2e/shell.spec.ts) own the repeatable examples.
+Use the [local setup](../../README.md#run-locally). Papa Parse 5.7.2 and its TypeScript definitions 5.5.3 declare MIT. The production check passed both TypeScript configurations, bundling, 23 Vitest tests and seven Playwright scenarios. Browser automation uses invented files. The [unit tests](../../tests/unit/market.test.ts) and [browser checks](../../tests/e2e/import.spec.ts) own the repeatable examples.
 
 | Item | Result | Action and observation |
 |---|---|---|

@@ -4,7 +4,7 @@
 
 ## Acceptance
 
-Use [local setup](../../README.md#run-locally). Both strict TypeScript builds and the production bundle passed. The existing build plugin deprecation warning remains. [Unit checks](../../tests/unit/project.test.ts) and [browser scenarios](../../tests/e2e/shell.spec.ts) use invented data. The initial run passed 43 unit and 14 browser tests.
+Use [local setup](../../README.md#run-locally). Both strict TypeScript builds and the production bundle passed. The existing build plugin deprecation warning remains. [Unit checks](../../tests/unit/project.test.ts) and [browser scenarios](../../tests/e2e/projects.spec.ts) use invented data. The initial run passed 43 unit and 14 browser tests.
 
 | Item | Result | Starting condition, intervention and observed outcome |
 |---|---|---|

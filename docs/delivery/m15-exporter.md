@@ -25,7 +25,7 @@ The daily goal is one deliberate capture per visible list. Opening and filtering
 
 ## Evidence from the two projects
 
-Moneyball baseline `1328630`, sibling `fm27-toolkit` baseline `d245d14`. The toolkit is an independent checkout. No clone dependency, symlink or shared installation path is required.
+Moneyball baseline `1328630`, sibling `fm27-toolkit` baseline `bcd683a` (originally `d245d14` before re-signing). The toolkit is an independent checkout. No clone dependency, symlink or shared installation path is required.
 
 | Evidence | Interpretation |
 |---|---|

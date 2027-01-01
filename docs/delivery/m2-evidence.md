@@ -4,7 +4,7 @@
 
 ## Repeatable acceptance
 
-Run [the production checks](../../README.md#run-locally). Both TypeScript configurations, static build, 31 Vitest tests and eight Playwright scenarios passed. The existing build-plugin deprecation warning persists. See [domain cases](../../tests/unit/analysis.test.ts) and [browser checks](../../tests/e2e/shell.spec.ts).
+Run [the production checks](../../README.md#run-locally). Both TypeScript configurations, static build, 31 Vitest tests and eight Playwright scenarios passed. The existing build-plugin deprecation warning persists. See [domain cases](../../tests/unit/analysis.test.ts) and [browser checks](../../tests/e2e/import.spec.ts).
 
 | Item | Result | Observed evidence |
 |---|---|---|
