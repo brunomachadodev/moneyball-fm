@@ -1,3 +1,4 @@
+import { projectBytes } from '../device/limits'
 import { digest } from '../device/digest'
 import canonicalize from 'canonicalize'
 import { parseStrict as parse } from '../device/strictJson'
@@ -5,7 +6,7 @@ import type { Project, Document } from './schema'
 import validate from './validate.js'
 import { semantics } from './check'
 
-export const maxBytes = 64 * 1024 * 1024
+export const maxBytes = projectBytes
 const encoder = new TextEncoder()
 
 async function checksum(doc:Document) {

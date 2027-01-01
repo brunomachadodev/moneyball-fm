@@ -1,3 +1,5 @@
+import { csvBytes } from '../device/limits'
+import { digest } from '../device/digest'
 import Papa from 'papaparse'
 import { mapColumns, evidence } from './evidence'
 
@@ -31,10 +33,9 @@ function checkFraming(text: string) {
 }
 
 export async function readCsv(file: Blob, squad:boolean, replay=false) {
-  if (file.size > 16 * 1024 * 1024) throw Error('Choose a smaller export (16 MiB preview limit).')
+  if (file.size > csvBytes) throw Error('Choose a smaller export (16 MiB preview limit).')
   const bytes = await file.arrayBuffer()
-  const hash = await crypto.subtle.digest('SHA-256', bytes)
-  const sourceDigest = Array.from(new Uint8Array(hash), n => n.toString(16).padStart(2,'0')).join('')
+  const sourceDigest = await digest(bytes)
   let text: string
   try { text = new TextDecoder('utf-8', { fatal: true }).decode(bytes) }
   catch { throw Error('Choose a UTF-8 CSV. This file could not be decoded.') }

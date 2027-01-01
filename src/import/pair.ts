@@ -1,3 +1,4 @@
+import { csvBytes, receiptBytes } from '../device/limits'
 import { captureCsv } from './captureName'
 import { parseStrict } from '../device/strictJson'
 import { readCsv } from './reader'
@@ -50,8 +51,8 @@ export async function readPair(files:File[],squadOnly=false){
   const id=csv.name.slice(0,-4)
   if(!captureCsv.test(csv.name)||id!==id.toLowerCase()
     ||receipt.name!==id+'.capture.json')throw Error('File names do not match. Choose both original files from one capture.')
-  if(receipt.size>65536)throw Error('Receipt exceeds 64 KiB.')
-  if(csv.size>16*1024*1024)throw Error('CSV exceeds 16 MiB.')
+  if(receipt.size>receiptBytes)throw Error('Receipt exceeds 64 KiB.')
+  if(csv.size>csvBytes)throw Error('CSV exceeds 16 MiB.')
   const r=parseStrict(new TextDecoder('utf-8',{fatal:true}).decode(await receipt.arrayBuffer()),'receipt')
   if(!object(r)||r.version!==1||r.revision!==1||r.producer!=='toolkit-replay/1'||r.synthetic!==true)
     throw Error('Unsupported capture. Only toolkit replay version 1 is available for preview.')

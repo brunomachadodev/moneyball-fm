@@ -1,3 +1,4 @@
+import { projectBytes } from './limits'
 import type { encode, decode } from '../project/codec'
 import type { Project } from '../project/schema'
 import { digest } from './digest'
@@ -30,7 +31,7 @@ export async function write(handle:FileSystemFileHandle,bytes:Uint8Array<ArrayBu
     const file=await handle.getFile().catch(()=>{
       throw new Conflict('Cannot verify the destination. Save as a new file.')
     })
-    if (expected ? file.size>64*1024*1024 || await digest(await file.arrayBuffer())!==expected : file.size!==0)
+    if (expected ? file.size>projectBytes || await digest(await file.arrayBuffer())!==expected : file.size!==0)
       throw new Conflict('Destination changed or already contains data. Save as a new file.')
     const stream=await handle.createWritable()
     try { await stream.write(bytes); await stream.close() }
