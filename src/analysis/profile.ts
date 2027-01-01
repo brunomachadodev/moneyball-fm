@@ -23,7 +23,7 @@ function percentile(values:number[],value:number|null) {
 }
 
 export function peerProfile(result:Results,left:Item,right:Item){
-  const peers=result.inspected.filter(i=>i.eligible)
+  const peers=result.inspected.filter(i=>i.eligible && (!result.divisions.length || (left.division===right.division && i.division===left.division)))
   return measures.map(({label,read})=>{
     const sample=peers.map(read).filter(v=>v!==null)
     function assess(item:Item){

@@ -6,7 +6,7 @@
 
 In Recruitment, open the Player Database. Create a new custom view or duplicate an existing one. Use the column header menu to insert columns, remove nonessential fields and save under the name above. Keep the original view intact. Avoid the exporter's All Attributes preset.
 
-Filter to players who can play central striker (ST C) in one division. Use the same season and competition scope throughout. A club's division alone does not guarantee league-only statistics. Verify the scope against a player with cup appearances. Exclude your club from market targets. Leave minutes, age, wages, reputation, goals and value unrestricted during discovery. Record any unavoidable scouting filters.
+Filter to players who can play central striker (ST C) across one or more divisions. Include Based In to distinguish shared division names. See [wide markets](../delivery/wide-markets.md). Use the same season and competition scope throughout. A club's division alone does not guarantee league-only statistics. Verify the scope against a player with cup appearances. Exclude your club from market targets. Leave minutes, age, wages, reputation, goals and value unrestricted during discovery. Record any unavoidable scouting filters.
 
 ## Column order
 

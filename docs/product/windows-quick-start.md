@@ -81,3 +81,11 @@ Unzip the synthetic examples. Choose **Import a capture pair** on the start scre
 3. Find the market player, choose **Match player** on the relevant card and verify the profile in FM. Check birth date and transfer history for namesakes. If uncertain, leave the row unlinked. **Unlink player** reverses one choice. **Remove snapshot** discards every link in that export.
 4. Read the dates, minutes and competition labels before using the change. Overlapping windows still show individual measures. If you changed the active scope use **Review market dates**. To correct a snapshot, remove it and import it again.
 5. Close History and save a new format 3 file. Keep the original for older versions. Reopen the new copy and check your links. In the fictional Development project, search for Emil Ramos to see three observations.
+
+## Explore a wide market
+
+1. Export one Player Search CSV with Division and Based In. Check the total found against rows shown in FM. At 10,000 rows the export may cover only a sample.
+2. Confirm your club is absent only if verified. Otherwise use **Exclude a club in this file** and search for its exact name, or keep inspection mode.
+3. Use **Explore by division** to find a division or club location. Search narrows the directory. Select a group for charts and budgets, then **All divisions** to return. Open the combined leads to search players, clubs, divisions or countries in Explorer.
+4. A dash in Leads means no benchmark or pending club confirmation. Use Filters to set a fixed rate for smaller groups. **All imported** includes records missing a division or club. Review possible duplicates only when both name and known club repeat.
+5. If an older project reports separated rows, check the results and save your changes. Keep a backup before replacing the previous project.

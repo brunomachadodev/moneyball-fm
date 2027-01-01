@@ -1,3 +1,4 @@
+import { identityGroups } from '../import/identity'
 import type { Project, Source } from './schema'
 import type { Market } from '../import/market'
 import type { Filters } from '../analysis/discover'
@@ -64,18 +65,9 @@ export function corrected(p:Project, source:Source) {
 
 export function toMarket(p:Project): Market {
   const source = corrected(p,p.market)
-  const groups = new Map<string,number[]>()
-  source.rows.forEach((row,i)=>{
-    if (row.resolution !== 'unresolved') return
-    const name = row.context.displayName?.value
-    if (typeof name !== 'string') return
-    const key = name.normalize('NFC').toLowerCase().replace(/\s+/g,' ')
-    const group = groups.get(key) ?? []
-    group.push(i)
-    groups.set(key,group)
-  })
+  const {conflicts}=identityGroups(source.rows)
   // The wire validator checks the discriminants, cell map and row shapes first.
-  return {...source,scope:{...source.scope,ownClub:p.project.ownClub},conflicts:[...groups.values()].filter(g=>g.length>1)} as Market
+  return {...source,scope:{...source.scope,ownClub:p.project.ownClub},conflicts} as Market
 }
 
 export function terms(p:Project): Terms {

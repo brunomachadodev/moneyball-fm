@@ -178,3 +178,7 @@ The manager authorized multi-player replacement planning with backward compatibi
 ## 2027-01-01 | M25 player history
 
 The manager authorized historical snapshots and development tracking with reliable matching, backward compatibility and independent review. [M25](delivery/m25.md) uses explicit manager verification per link because the available export lacks a verified persistent identifier. Use one active market and additional dated, same-save observations. Keep history separate from recruitment decisions and rankings. Add [format 3](architecture/project-format.md#market-history) only on explicit snapshot attachment. Defer automated identity, squad history and rate projections until supported by evidence.
+
+## 2027-01-01 | Wide market imports
+
+The manager requested single-file multi-division scouting and independent identities for namesakes at different clubs. Adopt [wide market discovery](delivery/wide-markets.md). Scope automatic thresholds to division groups, use club location to split repeated labels where possible and offer combined results. Preserve explicit identity decisions on reopen. No changes to history linking, the 20-peer floor or the project envelope.

@@ -50,3 +50,7 @@ Bookmark both and apply Scout and a note to B. C still displays To review. A lat
 ## M25 extension
 
 The [history contract](../architecture/project-format.md#market-history) extends the original single-market model. An active market player may have zero or one verified observations per archived market. A row belongs to exactly one source and can be linked to at most one market player. Unlinking leaves its evidence intact. Removing a snapshot removes all its links. Neither action changes the active player, notes, comparison, shortlist or squad. History does not create new identities for previously unseen players.
+
+## Within-export identity
+
+[Wide market rules](../delivery/wide-markets.md) supersede the original same-name warning. A repeated display name alone never blocks an import. Only a shared normalized name and known club creates a review group. A missing club provides no match evidence. These are observation-level decisions in a single export. History still requires explicit verification across exports.

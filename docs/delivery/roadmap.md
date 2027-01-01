@@ -27,6 +27,7 @@ Use the [decision history](../decisions.md) for rationale and the [code map](../
 | M23.1 | [Interactive preview](m23-interactive.md) shipped locally at fa91e76. Five charts, temporary comparison, budget preview and Windows smoke checks | Manager trials, live coverage and release qualification remain open |
 | M24 | [Retained squad and replacement plan](m24.md) implemented at 5f57598. Format 1 preserved. Multiple players use format 2 | Real comparable First Team capture and manager validation pending |
 | M25 | [Historical snapshots and player development](m25.md) implemented with verified manual links and format 3 | Second comparable same-save export and manager verification pending |
+| M25 follow-up | [Wide markets](wide-markets.md) · 10,000-row discovery, club-aware identity, separate division benchmarks and combined Explorer | Capture completeness and club location checks remain manual |
 
 ## Proposed work after M25
 

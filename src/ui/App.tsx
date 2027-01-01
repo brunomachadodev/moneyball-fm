@@ -127,7 +127,7 @@ export function App() {
           <FileContext c={c}/>
           {c.p!.project.saveAlias===sampleName && <p className={styles.practice}>Practice market · Fictional players. Choose Test a budget and try €15m, then compare two players. <button className={styles.link} disabled={c.busy||c.preview} onClick={()=>market.current?.click()}>Use my CSV</button></p>}
           <div className={styles.line}>
-            <span className={styles.eyebrow}>{active.scope.ownClub || 'Central strikers'}　/　{c.controls!.applied.division??'Select division'}</span>
+            <span className={styles.eyebrow}>{active.scope.ownClub || 'Central strikers'}　/　{c.controls!.applied.division??'All divisions'}</span>
             <div className={styles.toolbar}>
             <button disabled={c.busy||c.preview||!!c.draft} onClick={()=>showHistory(true)}>History{c.p!.history?' ('+c.p!.history.snapshots.length+')':''}</button>
             <button className={String(active.scope.coverage)==='confirmed'?styles.link:styles.scope}

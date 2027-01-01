@@ -116,7 +116,7 @@ export function Explorer({c}:{c:Controller}){
     <div className={s.context}>
       {editing && <PreviewStatus text={r.empty??(r.eligible+' eligible, '+label+' matching. '+mode(f)+' '+rate(r.threshold)+'.')}/>}
       <strong>{editing?'Preview · ':''}{f.minimumMinutes}+ minutes · {r.eligible} eligible · {r.leads.length} leads · {label} matching</strong>
-      <p>{mode(f)} {rate(r.threshold)} · Median {rate(r.median)}
+      <p>{r.divisions.length?(f.fixedMinimum===null?'Top quarter by division':'Fixed minimum '+rate(f.fixedMinimum)):mode(f)+' '+rate(r.threshold)+' · Median '+rate(r.median)}
         {f.transferCap!==null && ' · €'+decimal(f.transferCap,8)+'m · '+r.counts.fits+' fit · '+r.counts.overlaps+' cross the budget'+(f.maximumAge!==null||f.annualWageCap!==null?' before age and wage filters':'')+' · Overlaps '+(f.includeOverlaps?'included':'excluded')}
         {f.maximumAge!==null && ' · Age up to '+f.maximumAge}
         {f.annualWageCap!==null && ' · €'+decimal(f.annualWageCap,8)+'m/year · '+r.counts.pending+' pending wage checks'}
@@ -129,7 +129,7 @@ export function Explorer({c}:{c:Controller}){
     {!editing && <>
       {saved.entryScope && <p className={s.caption}>From Discover · Changing search, rows or filters replaces your previous view. <button className={s.link} onClick={()=>c.navigate('explorer')}>Resume previous Explorer</button></p>}
       <div className={s.controls}>
-        <label>Search players or clubs<input type="search" placeholder="Find a player or club" value={e.search} onChange={event=>local({search:event.target.value})}/></label>
+        <label>Search players or clubs<input type="search" placeholder="Player, club, division or country" value={e.search} onChange={event=>local({search:event.target.value})}/></label>
         <label>Rows<select value={e.rowScope} onChange={event=>local({rowScope:event.target.value as Settings['rowScope']})}>
           <option value="results">Matching leads</option><option value="eligible">All eligible</option><option value="imported">All imported</option>
         </select></label>

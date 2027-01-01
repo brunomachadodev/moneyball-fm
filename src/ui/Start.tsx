@@ -64,7 +64,7 @@ export function Start({choose,busy,csv,open,edit,pair,practice,drop}:Props){
     <details className={s.guide}>
       <summary>First time exporting from FM27?</summary>
       <ol>
-        <li>In Recruitment → Player Database, find central strikers in one division. Keep a broad price range.</li>
+        <li>In Recruitment → Player Database, find central strikers across the divisions you want to scout. Keep a broad price range.</li>
         <li>In an English view include Player, Club, Position, Division, Minutes and Non Penalty Expected Goals. Add Transfer Value in euros and Shots.</li>
         <li>With FM27 Exporter installed, clear any partial selection, hover over the list and press F8. Choose the CSV and check the row count.</li>
         <li>Identify your club or confirm it was excluded. Choose Import market, then review match coverage before comparing players.</li>

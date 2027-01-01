@@ -1,3 +1,4 @@
+import { ClubChoice } from './ClubChoice'
 import { checkCount, CountCheck, ScoringChecks } from './ImportChecks'
 import type { Controller } from './useProject'
 import { ReviewPage } from './Projects'
@@ -9,7 +10,9 @@ import s from './App.module.css'
 
 function Stats({ meta,verified=false }: { meta: Summary;verified?:boolean }) {
   return <>
-    <p className={s.meta}>{meta.divisions.join(' · ') || 'Unknown division'} · {meta.rowCount} rows · {meta.clubs.length} clubs · {meta.columns.length} columns</p>
+    <p className={s.meta}>{meta.rowCount} rows · {meta.divisions.length>1?meta.divisionLabels+(meta.divisionLabels===1?' division':' divisions'):meta.divisions[0]||'Unknown division'} · {meta.clubs.length} clubs{meta.locations>1 && ' · '+meta.locations+' locations'} · {meta.columns.length} columns</p>
+    {meta.divisions.length>1 && <p>Explore all divisions in one project. {meta.divisions.length!==meta.divisionLabels && 'Shared division names are split by club location into '+meta.divisions.length+' groups.'}</p>}
+    {meta.missingDivision>0 && <p>{meta.missingDivision} rows without a division remain available in All imported.</p>}
     <ScoringChecks checks={meta.checks} rows={meta.rowCount} verified={verified}/>
     {meta.clubs.length===1 && <p className={s.warning}>Only one club appears. Check whether you exported First Team instead of Player Search.</p>}
     <details className={s.importNotes}>
@@ -76,7 +79,7 @@ export function Review({ meta, active, accept }: { meta: Summary & {practice?:bo
   return <>
     <h1>Review market import</h1>
     <Stats meta={meta} verified={verified}/>
-    {meta.conflicts.length > 0 && <p className={s.warning}>Review same-name records after import. They remain unresolved until you choose a representative or separate players.</p>}
+    {meta.conflicts.length > 0 && <p className={s.warning}>{meta.conflicts.length} groups share a name and club. You can review them later. Other players are ready.</p>}
     <div className={s.importGrid}>
     <section className={s.panel}>
       <h2>Player Search · first records</h2>
@@ -85,7 +88,7 @@ export function Review({ meta, active, accept }: { meta: Summary & {practice?:bo
     </section>
     <form onSubmit={event => {
       event.preventDefault()
-      if(badCount || mismatch && !partial)return
+      if(badCount || mismatch && !partial || check==='identified' && !club)return
       accept({ ownClubCheck: check, ownClub: club, period, competitions, rateVerified: verified,
         expectedCount: count, partialAccepted: mismatch && partial })
     }}>
@@ -96,12 +99,10 @@ export function Review({ meta, active, accept }: { meta: Summary & {practice?:bo
           <select value={check} onChange={e => setCheck(e.target.value as Settings['ownClubCheck'])}>
             <option value="unconfirmed">Unconfirmed · inspect only</option>
             <option value="identified">Exclude a club in this file</option>
-            <option value="preExcluded">I excluded my club in FM</option>
+            <option value="preExcluded">My club is absent from this export</option>
           </select>
         </label>
-        {check === 'identified' && <label className={s.fullField}>Club to exclude<select required value={club} onChange={e => setClub(e.target.value)}>
-          <option value="">Select club</option>{meta.clubs.map(c => <option key={c}>{c}</option>)}
-        </select></label>}
+        {check === 'identified' && <div className={s.fullField}><ClubChoice clubs={meta.clubs} value={club} choose={setClub}/></div>}
         <label className={s.fullField}>Expected rows in FM (optional)
           <input type="text" inputMode="numeric" value={expected} onChange={e => { setExpected(e.target.value); setPartial(false) }}/>
         </label>
@@ -113,7 +114,7 @@ export function Review({ meta, active, accept }: { meta: Summary & {practice?:bo
       {meta.rateOnly && <label><input type="checkbox" required checked={verified} onChange={e => setVerified(e.target.checked)}/> I verified expected goals exclude penalties and are per 90 minutes for this period.</label>}
       {mismatch && !badCount && <label className={s.warning}><input type="checkbox" required checked={partial} onChange={e => setPartial(e.target.checked)}/> FM count differs. Use only these {meta.rowCount} rows. Rankings will reflect this sample.</label>}
       {active && <p className={s.warning}>{same ? 'This is the same file. Cancel to resume or start separately.' : 'Replacing the market discards the current session.'}</p>}
-      <button className={s.primary} disabled={badCount || mismatch && !partial || meta.rateOnly && (!verified || !period.trim())}>
+      <button className={s.primary} disabled={check==='identified' && !club || badCount || mismatch && !partial || meta.rateOnly && (!verified || !period.trim())}>
         {same ? 'Start separately' : active ? 'Replace market' : 'Import market'}
       </button>
     </form>
@@ -147,13 +148,17 @@ export function Workspace({c}:{c:Controller}) {
   const meta=useMemo(()=>summarize(market),[market])
   return <>
     <Analysis c={c} {...c.controls!} market={market} divisions={meta.divisions}/>
-    {market.conflicts.map(group => <section key={group[0]} className={s.panel}>
-      <h2>Same name · review identity</h2>
+    {market.conflicts.length>0 && <details className={s.sources}>
+      <summary>Review possible duplicates · {market.conflicts.length} groups with the same name and club</summary>
+      <p>Review one group at a time. Unresolved rows stay outside rankings.</p>
+    {market.conflicts.slice(0,1).map(group => <section key={group[0]} className={s.panel}>
+      <h2>Same name and club · review identity</h2>
       <p>These records stay unresolved until you choose separate players or one representative. Other rows remain as duplicates.</p>
       <Records rows={group.map(i => market.rows[i]!)}/>
       <button className={s.primary} onClick={() => resolve(group, 'separate')}>Separate players</button>
       {group.map(i => <button className={s.secondary} key={i} onClick={() => resolve(group, i)}>Use row {i+1}</button>)}
     </section>)}
+    </details>}
     <details className={s.sources} onToggle={e=>show(e.currentTarget.open)}>
       <summary>Source records</summary>
       {sources && market.rowCount<=500 && <ReviewPage c={c}/>}

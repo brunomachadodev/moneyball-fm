@@ -1,3 +1,4 @@
+import { divisionIndex } from './divisions'
 import { quality } from './quality'
 import type { Candidate, Row } from './reader'
 
@@ -13,14 +14,16 @@ export type Settings = {
 
 export function summarize(source: Candidate & {scope?:{rateVerified:boolean;period:string|null}}) {
   const { rows, ...meta } = source
-  const unique = (key: 'club' | 'division') =>
+  const index=divisionIndex(rows)
+  const unique = (key: 'club' | 'basedIn') =>
     [...new Set(rows.flatMap(row => {
       const value = row.context[key]?.value
       return typeof value === 'string' ? [value] : []
     }))].sort()
   const checks=quality(rows,!!source.scope?.rateVerified && !!source.scope.period)
   const flagged=checks.examples.filter(n=>n>3).map(n=>rows[n-1]!)
-  return { ...meta, checks, flagged, samples: rows.slice(0, 3), clubs: unique('club'), divisions: unique('division'),
+  return { ...meta, checks, flagged, samples: rows.slice(0, 3), locations:unique('basedIn').length,missingDivision:rows.filter(r=>!r.context.division?.value).length,
+    clubs: unique('club'), divisions:index.names,divisionLabels:index.labels,
     validMinutes: rows.filter(row => Number(row.performance.minutes?.value) > 0).length,
     invalid: rows.filter(row => [row.context,row.performance,row.financials].some(group =>
       Object.values(group).some(c => c.state === 'invalid'))).length,

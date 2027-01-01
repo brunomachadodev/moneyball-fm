@@ -1,3 +1,4 @@
+import { separateIndependent } from '../import/identity'
 import { commitReview, problemWith, type Draft, type Review } from '../project/recruitment'
 import { useState, useEffect, useRef, useMemo } from 'react'
 import { Files, job, type Action } from '../device/files'
@@ -42,9 +43,14 @@ export function useProject() {
     const files=new Files()
     files.destination=candidate.destination
     if(candidate.saved) files.confirmed=0
-    setSession({project:candidate.project,opened:candidate.opened,revision:0,files,key:crypto.randomUUID()})
+    const original=candidate.project
+    const repair=candidate.saved?separateIndependent(original.market.rows):undefined
+    const changed=!!repair?.players.length
+    const project=changed?{...original,market:{...original.market,rows:repair.rows},
+      players:[...original.players,...repair.players]}:original
+    setSession({project,opened:candidate.opened,revision:changed?1:0,files,key:crypto.randomUUID()})
     setDraft(undefined);setUndo(undefined);setPreview(false);setPending(undefined);setAction(undefined)
-    report(candidate.saved?'Project verified and reopened.':'')
+    report(changed?repair.players.length+' previously unresolved rows separated by club. Save to keep these changes.':candidate.saved?'Project verified and reopened.':'')
   }
   function offer(candidate:Candidate) {
     if(candidate.project.rules.methodVersion!=='0.2') {setInspection(candidate.project);return}

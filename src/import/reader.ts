@@ -1,3 +1,4 @@
+import { separateIndependent } from './identity'
 import { csvBytes } from '../device/limits'
 import { digest } from '../device/digest'
 import Papa from 'papaparse'
@@ -74,28 +75,12 @@ export async function readCsv(file: Blob, squad:boolean, replay=false) {
 
 export async function readMarket(file:Blob) {
   const {columns,sourceDigest,records}=await readCsv(file,false)
-  const groups = new Map<string, number[]>()
-  const rows = records.map((values, index) => {
-    const data = evidence(columns, values)
-    const name = data.context.displayName?.value
-    if (typeof name === 'string') {
-      const key = name.normalize('NFC').toLowerCase().replace(/\s+/g, ' ')
-      const indices = groups.get(key) ?? []
-      indices.push(index)
-      groups.set(key, indices)
-    }
+  const recordsWithIds = records.map((values,index)=>{
+    const data=evidence(columns,values)
     return { ...data, id: crypto.randomUUID(), recordNumber: index + 1, playerId: null as string | null,
       resolution: 'unresolved' as 'unresolved' | 'representative' | 'duplicate' }
   })
-  const conflicts: number[][] = []
-  for (const indices of groups.values()) {
-    if (indices.length > 1) conflicts.push(indices)
-    else {
-      const row = rows[indices[0]!]!
-      row.playerId = crypto.randomUUID()
-      row.resolution = 'representative'
-    }
-  }
+  const {rows,conflicts}=separateIndependent(recordsWithIds)
   return { id: crypto.randomUUID(), kind: 'marketCsv' as const, columns, rows, sourceDigest, rowCount: rows.length, conflicts }
 }
 

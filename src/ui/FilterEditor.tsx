@@ -74,7 +74,7 @@ export function Editor({ focusRate, focusBudget, count, initial, divisions, prev
     <p>Fixed rate uses expected goals per 90 excluding penalties. Leave it blank to follow the top quarter.</p>
     <div className={s.grid}>
       <label>Division<select name="division" defaultValue={initial.division ?? ''}>
-        <option value="">Select division</option>{divisions.map(d => <option key={d}>{d}</option>)}
+        <option value="">{divisions.length>1?'All divisions':'Select division'}</option>{divisions.map(d => <option key={d}>{d}</option>)}
       </select></label>
       {numberFields.filter(([key])=>count!==undefined||key!=='maximumAge').map(([key,label,digits]) => <label key={key}>{label}
         <input autoFocus={key===(focusRate?'fixedMinimum':focusBudget?'transferCap':'minimumMinutes')} name={key} aria-invalid={invalid===key} aria-describedby={invalid===key?'number-error':undefined} inputMode="decimal" placeholder={key === 'fixedMinimum' ? 'Top quarter' : 'No limit'}

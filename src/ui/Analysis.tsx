@@ -1,3 +1,4 @@
+import { Divisions } from './Divisions'
 import { MarketCharts } from './MarketCharts'
 import { BudgetStudy } from './BudgetStudy'
 import { decimal, Editor, mode, PreviewStatus, FilterLabel, hasFilters } from './FilterEditor'
@@ -166,13 +167,15 @@ export function Analysis({ c, market, divisions, applied, setApplied, terms, onE
     {editing ? <Editor focusRate={editor==='rate'} focusBudget={editor==='budget'} initial={seed} divisions={divisions} preview={setDraft}
       apply={() => draft && commit(draft)} cancel={close}/>
       : <div className={s.toolbar}>
+        {divisions.length>1 && applied.division && <button className={s.link} onClick={()=>commit({...applied,division:null})}>← All divisions</button>}
         <button id="discover-filters" ref={filtersButton} onClick={()=>open('filters')}><FilterLabel/></button>
         {previous && <button onClick={() => { setApplied(previous); setPrevious(undefined) }}>Undo filters</button>}
         {(applied.transferCap!==null||applied.annualWageCap!==null) && <button onClick={()=>commit({...applied,transferCap:null,annualWageCap:null})}>Clear budget</button>}
         {hasFilters(market,applied) && <button onClick={() => commit(defaults(market))}>Reset filters</button>}
       </div>}
     </div>
-    {result ? <ResultsView c={c} editRate={()=>open('rate')} result={result} review={cap=>open('budget',{...applied,transferCap:cap})} recover={editing ? undefined : () => commit({...applied, keepUnknownWages:true})}/> :
+    {result?.divisions.length ? <Divisions r={result} c={c} choose={division=>commit({...applied,division})}/>
+      :result ? <ResultsView c={c} editRate={()=>open('rate')} result={result} review={cap=>open('budget',{...applied,transferCap:cap})} recover={editing ? undefined : () => commit({...applied, keepUnknownWages:true})}/> :
       <p role="alert">Enter nonnegative values. Use whole minutes and ages, up to ten whole digits and four decimals for rates and eight for millions.</p>}
   </section>
 }

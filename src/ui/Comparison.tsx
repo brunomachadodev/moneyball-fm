@@ -117,7 +117,7 @@ export function Comparison({c}:{c:Controller}){
       <div className={s.actions}><button onClick={()=>restore(true)}>Confirm removal</button><button onClick={()=>ask(undefined)}>Cancel</button></div>
     </div>}
     {p.squad && p.formatVersion>=2 && <SquadPlan c={c} candidate={left} value={x}/>}
-    <p className={s.caption}>Market median {rate(r.median)} · {r.eligible} eligible of {market.rowCount} imported · {r.filters.minimumMinutes}+ minutes</p>
+    <p className={s.caption}>{r.divisions.length?'Benchmarks by division':'Market median '+rate(r.median)} · {r.eligible} eligible of {market.rowCount} imported · {r.filters.minimumMinutes}+ minutes</p>
     {issues.length>0 && <div className={s.warning} role="status">
       <strong>Difference unavailable</strong>
       <ul>{issues.map(issue=><li key={issue}>{issue}</li>)}</ul>

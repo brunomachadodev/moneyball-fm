@@ -252,7 +252,7 @@ test('separately resolved namesakes have identifiable pair controls',async({site
   await page.locator('input[accept=".csv"]').setInputFiles({name:'same.csv',mimeType:'text/csv',buffer:Buffer.from(csv)})
   await page.getByLabel('Your club').selectOption('preExcluded')
   await click(page,'Import market')
-  await click(page,'Separate players')
+  await expect(page.getByText(/Review possible duplicates/)).toHaveCount(0)
   await click(page,'Inspect 2 imported')
   await click(page,'Select Vale, Rio · FC Lantern · Row 1')
   await click(page,'Select Vale, Rio · FC Harbor · Row 2')

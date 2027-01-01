@@ -33,7 +33,7 @@ const fold=(s:string)=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase()
 export function matching(r:Results,e:Settings){
   const query=fold(e.search.trim())
   const rows=e.rowScope==='results'?r.visible:e.rowScope==='eligible'?r.inspected.filter(i=>i.eligible):r.inspected
-  return rows.filter(i=>!query || fold(name(i)+' '+(i.row.context.club?.raw??'')).includes(query))
+  return rows.filter(i=>!query || fold([name(i),i.row.context.club?.raw,i.row.context.division?.raw,i.row.context.basedIn?.raw].join(' ')).includes(query))
 }
 export function sortLabel(e:Settings){
   if(!Object.hasOwn(fields,e.sortField))return 'Source order'
@@ -78,6 +78,7 @@ export function ExplorerTable({rows,e,identity,hasWages,slots,sort,inspect,toggl
           onClick={()=>toggle(i)}>{slot>=0?slot+1:'+'}</button>}</td>
         <td><button aria-label={identity(i)} data-row={i.row.id} className={s.link} onClick={()=>inspect(i)}>{label}</button>
           <small>{i.row.context.club?.raw||'Unknown club'}{id&&bookmarks.has(id)?' · Bookmarked':''}</small>
+          <small>{[i.row.context.division?.value,i.row.context.basedIn?.value].filter(Boolean).join(' · ')}</small>
         </td>
         {columns.slice(1).map(k=>{
           const field=fields[k]!

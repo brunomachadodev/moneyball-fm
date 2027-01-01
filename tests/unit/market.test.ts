@@ -56,8 +56,8 @@ test('rate-only needs explicit period and units, count discrepancy requires acce
   expect(publish(data,{ ...verified, partialAccepted:true }).partialAccepted).toBe(true)
 })
 
-test('same-name observations stay isolated until an explicit resolution', async () => {
-  const source = await read([header,row,row.replace('FC Vale','FC Lake'),row.replace('Ari','-')].join('\n'))
+test('same-name, same-club observations stay isolated until an explicit resolution', async () => {
+  const source = await read([header,row,row.replace('FC Vale','fc  VALE'),row.replace('Ari','-')].join('\n'))
   const market = publish(source,{ ...settings, ownClubCheck:'identified', ownClub:'FC Vale' })
   expect(summarize(market).unresolved).toBe(3)
   const group = market.conflicts[0]!
@@ -95,4 +95,12 @@ test('zero minutes and invalid totals cannot trigger verification for other rows
   const data=await read(header+',NP-xG/90\n'+row+',0.52\nOther,Ford,ST (C),League,0,,0\nThird,Vale,ST (C),League,900,bad,0.23')
   expect(summarize(data).rateOnly).toBe(false)
   expect(publish(data,settings).scope.rateVerified).toBe(false)
+})
+
+test('same names at different or missing clubs get independent identities',async()=>{
+  const market=publish(await read([header,row,row.replace('FC Vale','FC Lake'),
+    row.replace('FC Vale','-'),row.replace('FC Vale','N/A')].join('\n')),settings)
+  expect(market.conflicts).toEqual([])
+  expect(new Set(market.rows.map(r=>r.playerId)).size).toBe(4)
+  expect(market.rows.map(r=>ownership(r,market))).toEqual(['Market','Market','Club unknown','Club unknown'])
 })

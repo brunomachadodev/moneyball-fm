@@ -476,3 +476,11 @@
 .countCheck { color:var(--muted) }
 .drawer .fixView { margin:.7rem 0; overflow-wrap:anywhere }
 .drawer .fixView ol { padding-left:1.3rem }
+
+.directory > * { display:grid; grid-template-columns:minmax(0,1fr) repeat(3,minmax(3.3rem,12%)); align-items:center; text-align:right; gap:.35rem; padding:.8rem .45rem; width:100%; font-variant-numeric:tabular-nums; border-bottom:1px solid var(--line); border-radius:0 }
+.directory > div { color:var(--muted); font-size:.9rem }
+.directory span:first-child { text-align:left; overflow-wrap:anywhere }
+.directory button span:first-child,.directory button span:last-child { color:var(--pine); font-weight:650 }
+.directory small { display:block; color:var(--muted); font-weight:400; margin-top:.15rem }
+.directory button:hover { background:#eef6ef }
+@media(max-width:28rem){ .directory > * { padding:.7rem 0; gap:.15rem; font-size:.85rem; grid-template-columns:minmax(0,1fr) 2.4rem 3.2rem 2.6rem } }

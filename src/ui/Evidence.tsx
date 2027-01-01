@@ -1,3 +1,4 @@
+import { ClubChoice } from './ClubChoice'
 import { useEffect, useRef, useState } from 'react'
 import { discover } from '../analysis/discover'
 import { cells } from '../import/market'
@@ -63,6 +64,7 @@ export function Bookmark({c,id,label}:{c:Controller;id:string;label:string}) {
 export function Evidence({c,item,results,close,fromStudy}:{fromStudy?:boolean;c:Controller;item:Item;results:Results;close:()=>void}) {
   const ref=useModal()
   const {row,stats}=item
+  const reference=results.byDivision.get(item.division)??results
   const p=c.p!
   const id=row.resolution==='representative'?row.playerId:null
   const review=p.reviews.find(r=>r.playerId===id)
@@ -72,7 +74,7 @@ export function Evidence({c,item,results,close,fromStudy}:{fromStudy?:boolean;c:
   return <dialog ref={ref} className={s.drawer} aria-labelledby="player-name" onCancel={close}>
     <div className={s.line}><span className={s.eyebrow}>Player evidence</span><button onClick={close}>Close ×</button></div>
     <h2 id="player-name">{name(item)}</h2>
-    <p>{row.context.club?.raw} · {row.context.positionText?.raw}</p>
+    <p>{row.context.club?.raw} · {row.context.positionText?.raw} · {row.context.division?.raw}</p>
     <p>{fromStudy && 'Applied filters · '}{item.reason ?? (item.short?'Shorter sample':'Meets the threshold')} · {minutes(row)} minutes</p>
     {id && <div className={s.line}>
       <button className={s.primary} disabled={c.preview} onClick={()=>{close(); c.select(id)}}>Review {name(item)}</button>
@@ -80,7 +82,7 @@ export function Evidence({c,item,results,close,fromStudy}:{fromStudy?:boolean;c:
     </div>}
     {review && <p>{review.decision ?? 'To review'}{review.note && ' · Has notes'}{p.quotes.some(q=>q.playerId===id) && ' · Has quotes'}</p>}
     <div className={s.metric}><strong>{rate(value===null?null:value*100)}</strong>Expected goals per 90<br/>excluding penalties</div>
-    <p>{stats.primary.reason} · Median {rate(results.median)} · Threshold {rate(results.threshold)}</p>
+    <p>{stats.primary.reason} · Median {rate(reference.median)} · Threshold {rate(reference.threshold)}</p>
     <p>Calculated from total · {rate(stats.primary.calculated===null?null:stats.primary.calculated*100)}</p>
     {stats.warnings.map(w=><p key={w} className={s.warning}>{w}</p>)}
     {String(c.market!.scope.coverage)==='unconfirmed' && <p className={s.warning}>Match coverage unconfirmed. Close to review scope.</p>}
@@ -96,7 +98,7 @@ export function Evidence({c,item,results,close,fromStudy}:{fromStudy?:boolean;c:
     </details>
     <h3>Playing profile</h3>
     <table className={s.profile}><thead><tr><th>Measure</th><th>Player</th><th>Top quarter</th></tr></thead>
-    <tbody>{results.benchmarks.map(b=>{
+    <tbody>{reference.benchmarks.map(b=>{
       const score=stats.metrics[b.name]
       const unit={'Frequent shooter':'Shots per 90','High-quality chances':'Expected goals per shot','Creates for others':'Expected assists per 90'}[b.name]
       return <tr key={b.name}>
@@ -139,12 +141,10 @@ export function Scope({c,close}:{c:Controller;close:()=>void}) {
     <p>Division describes the club. Confirm which matches supplied the statistics in Football Manager.</p>
     <label>Own club check<select value={check} onChange={e=>setCheck(e.target.value as typeof check)}>
       <option value="unconfirmed">Unconfirmed · inspection only</option>
-      <option value="preExcluded">I excluded my club in FM</option>
+      <option value="preExcluded">My club is absent from this export</option>
       <option value="identified">Exclude a club in this file</option>
     </select></label>
-    {check==='identified' && <label>Club to exclude<select value={club} onChange={e=>setClub(e.target.value)}>
-      <option value="">Choose a club</option>{clubs.map(v=><option key={v}>{v}</option>)}
-    </select></label>}
+    {check==='identified' && <ClubChoice clubs={clubs} value={club} choose={setClub}/>}
     <label>Match period<input value={period} disabled={changes.some(v=>v.field==='period')} onChange={e=>{setPeriod(e.target.value);setConfirmed(false);setVerified(false)}}/></label>
     <label>Competitions included<input value={competitions} disabled={changes.some(v=>v.field==='competitions')} onChange={e=>{setCompetitions(e.target.value);setConfirmed(false)}}/></label>
     {changes.map(v=><p key={v.id}>{v.field} correction · {v.reason} · {v.source} · {v.recordedAt}</p>)}
@@ -153,8 +153,9 @@ export function Scope({c,close}:{c:Controller;close:()=>void}) {
     <section aria-live="polite" className={s.panel}>
       <h3>Benchmark preview</h3>
       <p>Eligible · {before.eligible} → {after.eligible}</p>
+      {before.divisions.length?<p>Benchmarks calculated separately for each division.</p>:<>
       <p>Median · {rate(before.median)} → {rate(after.median)}</p>
-      <p>Threshold · {rate(before.threshold)} → {rate(after.threshold)}</p>
+      <p>Threshold · {rate(before.threshold)} → {rate(after.threshold)}</p></>}
       <p>Discover results · {before.visible.length} → {after.visible.length}</p>
     </section>
     {blocked && <p role="alert">{incompatible?'Club conflicts with attached squad evidence.':'Complete the selected club and match confirmations.'}</p>}

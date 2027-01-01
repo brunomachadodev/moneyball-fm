@@ -1,3 +1,4 @@
+import { divisionIndex } from '../import/divisions'
 import { ownership, type Market } from '../import/market'
 import { costs, type Terms } from './costs'
 import { measures, quartile } from './rates'
@@ -78,28 +79,48 @@ export function discover(market: Market, f = defaults(market), terms: Terms = {}
   for (const value of [f.minimumMinutes, f.fixedMinimum, f.transferCap, f.annualWageCap, f.maximumAge])
     if (value !== null && (!Number.isSafeInteger(value) || value < 0)) throw Error('Invalid filter value')
 
-  const records = market.rows.map(row => {
+  const index=divisionIndex(market.rows)
+  const across=index.names.length>1 && (!f.division || !index.names.includes(f.division))
+  const records = market.rows.map((row,i) => {
+    const division=index.keys[i]!
     const stats = measures(row, market.scope.rateVerified && !!market.scope.period)
     const owner = ownership(row, market)
     const block = owner !== 'Market' ? owner
-      : !f.division ? 'Select a division'
-      : row.context.division?.value !== f.division ? 'Outside division'
+      : !division ? 'Division unknown'
+      : !across && division !== f.division ? 'Outside division'
       : !stats.central ? 'Not a central striker'
       : stats.primary.value === null ? stats.primary.reason : null
     const eligible = !block && stats.minutes >= f.minimumMinutes
     const short = !block && !eligible && stats.minutes >= 600
-    return { row, stats, block, eligible, short }
+    return { row, stats, block, eligible, short, division }
   })
   const peers = records.filter(r => r.eligible)
-  const rates = peers.map(r => r.stats.primary.value!)
-  const median = quartile(rates, 2)
-  const threshold = f.fixedMinimum ?? (peers.length >= 20 ? quartile(rates, 3) : null)
-  const benchmarks = profiles.map(name => {
-    const values = peers.map(r => r.stats.metrics[name]).filter(v => v !== null)
-    return { name, count:values.length, minimum:values.length >= 20 ? quartile(values, 3) : null }
+  function reference(group:typeof peers){
+    const rates=group.map(r=>r.stats.primary.value!)
+    const benchmarks=profiles.map(name=>{
+      const values=group.map(r=>r.stats.metrics[name]).filter(v=>v!==null)
+      return {name,count:values.length,minimum:values.length>=20?quartile(values,3):null}
+    })
+    return {median:quartile(rates,2),threshold:f.fixedMinimum??(group.length>=20?quartile(rates,3):null),benchmarks}
+  }
+  const groups=new Map<string,typeof records>()
+  if(across)for(const record of records){
+    if(!record.division)continue
+    const group=groups.get(record.division)??[]
+    group.push(record)
+    groups.set(record.division,group)
+  }
+  const divisions=Array.from(groups,([name,group])=>{
+    const eligible=group.filter(r=>r.eligible)
+    const locations=[...new Set(group.map(r=>String(r.row.context.basedIn?.value??'')).filter(Boolean))].sort()
+    return {name,locations,rows:group.length,eligible:eligible.length,matching:0,...reference(eligible)}
   })
-
-  const inspected = records.map(({ row, stats, block, eligible, short }) => {
+  const byDivision=new Map(divisions.map(d=>[d.name,d]))
+  const summary=reference(across?[]:peers)
+  const {threshold,median,benchmarks}=summary
+  const inspected = records.map(({ row, stats, block, eligible, short, division }) => {
+    const local=byDivision.get(division)
+    const {threshold,benchmarks}=local??summary
     const cost = costs(market, row, f.transferCap, f.annualWageCap, terms)
     const age = row.context.ageYears?.value
     const tags: Profile[] = []
@@ -111,7 +132,8 @@ export function discover(market: Market, f = defaults(market), terms: Terms = {}
       : threshold === null ? 'Choose a fixed minimum'
       : stats.primary.value! * 100 < threshold ? 'Below scoring threshold' : null)
     const restriction = restrictionFor(f,age,cost)
-    return { row, stats, eligible, short, tags, ...cost, performance, restriction, reason:performance ?? restriction }
+    if(local && eligible && !performance && !restriction)local.matching++
+    return { row, stats, eligible, short, tags, division, ...cost, performance, restriction, reason:performance ?? restriction }
   })
 
   const qualified = inspected.flatMap(r => r.performance === null
@@ -122,17 +144,18 @@ export function discover(market: Market, f = defaults(market), terms: Terms = {}
   const count = (fee:string) => leads.filter(r => r.fee === fee).length
   const hiddenForWages = leads.filter(r => r.restriction === 'Unknown wage').length
   const empty = visible.length ? null : market.scope.ownClubCheck === 'unconfirmed' ? 'Confirm your club at import to rank players.'
-    : !f.division ? 'Select a division to compare players.'
+    : !f.division && !across ? 'No known division. Inspect the imported rows.'
     : !peers.length ? 'No eligible players. Review minutes and source evidence.'
-    : threshold === null ? 'Fewer than 20 peers. Choose a fixed minimum.'
+    : across && divisions.every(d=>d.threshold===null) ? 'No division has 20 eligible peers. Choose a fixed minimum.'
+    : !across && threshold === null ? 'Fewer than 20 peers. Choose a fixed minimum.'
     : !leads.length ? 'No player meets the scoring threshold.'
     : hiddenForWages ? 'Include unknown wages to restore ' + hiddenForWages + (hiddenForWages === 1 ? ' lead.' : ' leads.')
     : 'No leads match these restrictions. Review age, valuations and wages.'
-  return { filters:f, inspected, eligible:peers.length, median, threshold, benchmarks, leads, visible, watch, empty, hiddenForWages,
+  return { divisions, byDivision, filters:f, inspected, eligible:peers.length, median, threshold, benchmarks, leads, visible, watch, empty, hiddenForWages,
     visibleIds:visible.map(r => r.id),
     counts:{ fits:count('fit'), overlaps:count('overlap'), above:count('above'),
       unknown:count('unknown'), unavailable:count('unavailable'),
       pending:visible.filter(r => f.annualWageCap !== null && (r.pay === 'overlap' || r.pay === 'unknown')).length },
     upper:frontier(visible,'highMinor'), lower:frontier(visible,'lowMinor'),
-    cards:highlights(visible, f.transferCap !== null) }
+    cards:across?[]:highlights(visible, f.transferCap !== null) }
 }

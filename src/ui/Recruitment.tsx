@@ -51,7 +51,7 @@ export function Shortlist({c}:{c:Controller}){
   }
   return <>
     <h1>Shortlist</h1>
-    <p>{rows.length} bookmarked · {result.eligible} eligible in market · Median {rate(result.median)} expected goals per 90 excluding penalties</p>
+    <p>{rows.length} bookmarked · {result.eligible} eligible in market · {result.divisions.length?'Benchmarks by division':'Median '+rate(result.median)+' expected goals per 90 excluding penalties'}</p>
     <div className={s.segments}>{actions.map((key,i)=><button id={'filter-'+key} key={key} aria-pressed={filter===key}
       onClick={()=>c.edit({...p,workspace:{...w,navigation:{...n,shortlistFilter:key}}})}>
       {labels[i]} ({key==='all'?rows.length:rows.filter(r=>(reviews.get(r.playerId!)!.decision??'pending')===key).length})

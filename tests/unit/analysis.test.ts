@@ -56,7 +56,7 @@ test('independent profile samples and zero-shot suppression leave primary rankin
 test('division, positions, identity and own-club confirmation precede the benchmark', async () => {
   const market = await source([line(1),line(1),line(2).replace('ST (C)','"AM (L), ST (C)"'),line(3).replace('ST (C)','GK'),line(4).replace('League','Other')])
   const f = {...defaults(market),division:'League'}
-  expect(discover(market).eligible).toBe(0)
+  expect(discover(market).eligible).toBe(2)
   expect(discover(market,f).eligible).toBe(1)
   expect(discover(market,f).inspected[2]!.stats.warnings).toContain('Mixed positions')
   const resolved = resolveGroup(market,market.conflicts[0]!,0)
@@ -199,4 +199,22 @@ test('derived all-shot totals subtract signed overperformance and require both i
   expect(chartData(result,'goals')).toMatchObject({points:[{x:937,y:600},{x:604,y:1200}],missing:2})
   expect(chartData(result,'shots')).toMatchObject({points:[],missing:4})
   expect(chartData(result,'fee')).toMatchObject({points:[],missing:4})
+})
+
+test('multi-division results use local cutoffs, eligibility and playing profiles',async()=>{
+  const m=await source([...batch(20),...Array.from({length:20},(_,i)=>line(i+20,80).replace('League','Other')),line(40).replace('League','-')])
+  const r=discover(m)
+  expect(r.eligible).toBe(40)
+  expect(r.threshold).toBeNull()
+  expect(r.byDivision.get('League')?.threshold).toBe(4500)
+  expect(r.byDivision.get('Other')?.threshold).toBe(8000)
+  expect(r.visible.length).toBe(40)
+  expect(r.inspected[40]!.eligible).toBe(false)
+  expect(peerProfile(r,r.inspected[0]!,r.inspected[20]!)[0]!.left.rank).toBeNull()
+  expect(peerProfile(r,r.inspected[0]!,r.inspected[1]!)[0]!.count).toBe(20)
+  for(const d of r.divisions){
+    const single=discover(m,{...defaults(m),division:d.name})
+    expect(single.threshold).toBe(d.threshold)
+    expect(single.visible.length).toBe(d.matching)
+  }
 })

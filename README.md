@@ -8,6 +8,8 @@ Open **Moneyball-Setup.exe** to install for your Windows account, or extract **M
 
 In Discover, choose **Test a budget** to compare fee scenarios without applying a filter. **Market charts** opens the three scatterplots. See the [guided practice](docs/product/windows-quick-start.md#test-a-fee-before-applying-it) and [M23.1 checks](docs/delivery/m23-interactive.md).
 
+[Explore multiple divisions](docs/product/windows-quick-start.md#explore-a-wide-market) from a single Player Search CSV, up to 10,000 rows. The combined Explorer shows players meeting their own group’s threshold.
+
 Use [History](docs/product/windows-quick-start.md#track-a-player-across-exports) to link verified market observations from the same save. Adding history creates a format 3 copy. Formats 1 and 2 still open.
 
 See [replacement planning](docs/product/windows-quick-start.md#plan-a-replacement) to switch squad opponents. Multi-player attachments use a new format 2 copy. Existing format 1 projects still open.

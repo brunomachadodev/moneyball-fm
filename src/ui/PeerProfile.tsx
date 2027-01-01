@@ -26,7 +26,9 @@ export function PeerProfile(props:Props){
 }
 
 export function ProfileRows({result,a,b,left,right}:Props){
+  if(result.divisions.length && a.division!==b.division)return <p>Different division groups · {a.division||'Unknown'} and {b.division||'Unknown'}. Choose two players from one group for shared percentiles.</p>
   return <div className={s.body}>
+      {result.divisions.length>0 && <p>Division group · {a.division||'Unknown'}</p>}
       <p>Bars show percentiles among eligible strikers. Ties share a rank. A higher percentile means more of that measure, without predicting future performance.</p>
       {(!a.eligible || !b.eligible) && <p>Outside the eligible group · {[!a.eligible && left,!b.eligible && right].filter(Boolean).join(', ')}. Only eligible players receive ranks.</p>}
       <div className={s.head}><span>Measure</span><b>{left}</b><b>{right}</b></div>
