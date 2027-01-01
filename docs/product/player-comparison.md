@@ -33,6 +33,8 @@ At two decimals the rates tie. The right player takes 1.95 more shots per 90. C 
 
 ## 12 | My squad
 
+[M24](../delivery/m24.md) extends the single-opponent examples below to multiple retained players and one active comparison.
+
 **Does C improve on the current striker?** The squad export contains five goals and EUR 4.15m current annual pay. C has six goals and EUR 1.19m current annual pay. Show these as context. The squad row lacks minutes and expected goals excluding penalties. Show Missing data, explain the absent fields and offer Import squad stats. Suppress rate differences and any upgrade claim. Never infer minutes from appearances or savings from current pay.
 
 With no squad rows, offer a local import or the [manual comparison](workflow.md). Keep both market tabs available. Preview the matching player, save, period, competition scope and units before attaching a new row. Cancel leaves the prior selection intact. If scope conflicts or remains uncertain, explain the mismatch and withhold the difference. If minutes are zero or missing, leave the rate unavailable. With compatible evidence, show candidate minus incumbent, minutes for both and the ST01 exposure warning for short samples. Keep the incumbent out of the market benchmark.

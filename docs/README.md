@@ -4,7 +4,7 @@
 
 The app supports F8 market discovery without a squad, optional comparison and local project files. Toolkit pairs currently open in a synthetic preview only. Use the roadmap for current status. Older studies describe their own snapshots.
 
-**Current preview** · [M23.1 interactive charts and budgets](delivery/m23-interactive.md) · [Windows walkthrough](product/windows-quick-start.md#test-a-fee-before-applying-it) · [M24 synthetic squad study and proposal](product/m24-squad-study.md). Multiple retained incumbents remain a proposal.
+**Current preview** · [M23.1 interactive charts and budgets](delivery/m23-interactive.md) · [Windows walkthrough](product/windows-quick-start.md#test-a-fee-before-applying-it) · [M24 replacement planning](delivery/m24.md) · [Synthetic squad baseline](product/m24-squad-study.md). Retain several First Team players in format 2 or continue using existing format 1 projects.
 
 **Design references** · [M22 opportunities](product/m22-opportunities.md) and [review](validation/m22-review.md) · [M23 chart contracts](product/m23-charts.md) and [review](validation/m23-review.md). The original PDFs are fixed studies. See M23.1 for the implemented routes and exceptions.
 

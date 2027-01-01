@@ -23,7 +23,7 @@ In the interactive preview choose **Test a budget** in Discover. Enter 15 to try
 
 Open **Market charts** to inspect prices, shots and goals. Choose a dot or find a player in the sortable table. Select **View evidence** for the source record. Under Performance, **Compare market percentiles** explains each rate against eligible peers. Missing columns can leave a chart empty. Export Shots, Expected Goals per Shot, Goals and Expected Goals Overperformance as well as the required scoring fields to use every chart.
 
-The separate [squad practice kit](m24-squad-study.md#what-works-today) has five independent project copies. Open one JSON at a time with Ctrl+O. A copy retains at most one squad player.
+The separate [squad practice kit](m24-squad-study.md#what-works-today) has five independent project copies. Open one JSON at a time with Ctrl+O. Those older copies retain at most one squad player. The M24 practice project contains all four fictional opponents together.
 
 ## Your FM27 save
 
@@ -43,6 +43,14 @@ The scoring summary counts rows with usable non-penalty expected goals per 90 be
 2. If Minutes or Non Penalty Expected Goals is missing, right-click a First Team heading in FM and use **Insert Column → Stats → General**. Add both fields and keep Player, Club and Position where available. Use the same period and competitions as your market. Clear unintended selections, hover over the table and press F8.
 3. Choose the new CSV, check its count, select one player and verify the save, club and coverage. Use **Manual entry** if you can verify the values directly in FM.
 4. If only goals are available, you can attach the row for context. The scoring difference stays unavailable. Replacing a player also replaces previous squad corrections. Cancel to keep the existing player. Save the project to keep your choice.
+
+## Plan a replacement
+
+1. Open **Replacement-plan.moneyball.json** to try the four fictional opponents immediately. For a real save, select a candidate in Explorer or open a market pair and choose **Compare with my squad → Import squad stats**.
+2. Choose the First Team CSV. Check the source count, then **Select several players**. Search and check the rows to keep. Check the original row number when names repeat. Pick **Compare first**, verify your save and scope, and acknowledge any context-only rows individually.
+3. Attach the selection. In **Who would … replace?**, read the signed difference as candidate minus squad player. A positive number means the candidate recorded more expected goals per 90 excluding penalties. A small sample or an unverified period needs further investigation.
+4. Choose **Compare** on a different row. The candidate stays fixed. **Restore** brings back the market pair. **Remove squad player** removes only the selected row after confirmation. **Replace squad stats** replaces the whole attachment and its corrections. Reselect every player you want to keep.
+5. Save a new copy after first attaching multiple players. Keep your original for older apps. Format 2 projects require this preview or a compatible newer reader. For downloads, choose a fresh filename and use **Verify copy**.
 
 ## Everyday use
 

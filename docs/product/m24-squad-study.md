@@ -1,4 +1,6 @@
-# M24 proposal | Who would this signing replace?
+# M24 design study | Who would this signing replace?
+
+Historical baseline. See [M24 implementation and testing](../delivery/m24.md) for the retained selection, versioned files and replacement plan.
 
 1 January 2027 · Synthetic investigation only · [Current comparison behavior](player-comparison.md) · [Current file format](../architecture/project-format.md) · [M23.1 preview](../delivery/m23-interactive.md)
 

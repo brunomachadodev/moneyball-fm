@@ -10,7 +10,7 @@ Read each row from the owner to the related record. Required quantities apply to
 |---|---|---|
 | Project | One save context, one market snapshot, zero or one squad attachment, one workspace | A project is an investigation. More than one project can use the same save alias. They share no mutable records. |
 | Market snapshot | One ordered column map and one or more source rows | Captures a single export, including rows excluded from ranking. Replacing the market starts a new project. |
-| Squad attachment | One selected own-player observation, from a manual entry or a confirmed row of another export | Retain only the selected evidence and its own provenance. The source may have 29 rows. It contributes zero market peers. |
+| Squad attachment | One manual observation or a selection of confirmed rows from one First Team CSV under the [versioned contract](../architecture/project-format.md#squad-versions) | Retain only the selected evidence and its own provenance. The source may have 29 rows. It contributes zero market peers. |
 | Project | One or more player identities | A player is the subject of evidence. The ID survives sorting, filtering, editing and reopening. Club, age, name and role describe a particular observation. |
 | Source row | Zero or one player link, one performance record and one imported financial record | Partial records are allowed. Quarantine unresolved rows without an identity. At most one representative row per player per snapshot may enter analysis. |
 | Market player | Zero or one recruitment record | Holds independent shortlist membership, current manager decision, note and selected quote references. A player can be reviewed without a bookmark. |

@@ -20,7 +20,9 @@ Proposed extension is .moneyball.json. Suggested name is save alias, market and 
 
 ## Version 1 contents in plain language
 
-The [JSON v1 contract](project-format.md) owns property names, evidence types, reference constraints and the reopen sequence. See the [domain model](../data/domain-model.md) for ownership.
+[M24](../delivery/m24.md) extends this baseline. Opening an older file preserves format 1. Attaching multiple players upgrades the in-memory investigation. A direct save across versions forces a new, empty destination. Reopening the written format 2 copy and checking its fingerprint must succeed before the handle becomes current. Cancel or failure leaves the original handle protected. Download fallback uses the existing Verify copy workflow. Keep the older file for older readers.
+
+The [JSON contract](project-format.md) owns property names, evidence types, reference constraints and the reopen sequence. See the [domain model](../data/domain-model.md) for ownership.
 
 | Section | Carry forward | Reason |
 |---|---|---|

@@ -1,6 +1,14 @@
-# Portable project | JSON v1
+# Portable project | JSON v1 and v2
 
 **Implemented file contract.** A single UTF-8 .moneyball.json document carries the applied investigation. [Local projects](local-projects.md) owns file actions, privacy, digest calculation and recovery policy. [Domain model](../data/domain-model.md) owns relationships. [Input contract](../data/market-contract.md) owns field meanings. See the [schema](../../src/project/schema.ts) and [semantic checks](../../src/project/check.ts).
+
+## Squad versions
+
+The [M24 implementation](../delivery/m24.md) uses one structural schema and version-specific semantic checks before accepting a document. A format 1 file never carries squadPlayerId. Its only retained squad row supplies the implicit opponent. Loading it does not upgrade the file. A new project also starts at 1.
+
+Attaching multiple rows explicitly creates a format 2 investigation. The squad is one same-save source with one shared scope, column mapping and source digest. Each retained row must be a named representative with its own player and row IDs, unique original record number in range and a compatible club when identified. A market CSV cannot also be the squad source. Retained players cannot own market reviews, quotes or comparison slots. Manual entry remains single-player.
+
+In format 2, squadPlayerId is a project-local player ID referencing a retained squad row, or null when no opponent is remembered. The squad overlay requires a non-null reference and left candidate. Restoring the market retains the remembered ID without changing either market slot. Removal clears that reference and never chooses another player automatically. The last removal clears the source. Version 2 remains in effect even with zero rows. Replacing the source discards its old players and corrections. The project keeps its other evidence and IDs.
 
 ## Envelope
 
@@ -9,12 +17,13 @@ All named top-level properties are required. Use empty arrays for no records and
 | Property | JSON type | Required contents |
 |---|---|---|
 | format | string | Fixed value moneyball-fm |
-| formatVersion | integer | 1. Governs document structure. |
+| formatVersion | integer | 1 or 2. Governs document structure. |
 | savedAt | string | UTC timestamp including seconds and trailing Z. File time only. |
 | project | object | id, saveAlias, ownClub (nullable), currency (EUR), displayPayPeriod (year or week). The alias is for people, never a cross-file key. |
 | rules | object | profileId (ST01), methodVersion (proposed 0.2 as a string), mappingVersion (1). Preserve the analytical version separately from the format. |
 | market | object | One accepted market source containing its scope, mapping and observations. |
-| squad | object or null | Optional independent manual or CSV source with exactly one retained own-player observation. |
+| squad | object or null | Optional independent source. Manual and format 1 retain one observation. Format 2 CSV retains one or more selected observations. |
+| squadPlayerId | ID or null | Absent in format 1. Required in format 2. See selection rules below. |
 | players | array | Player records with id, externalNamespace and externalId. Both external fields are null unless verified together. Read display context from the linked row. |
 | reviews | array | At most one applied review per market player, including reviews without membership. |
 | quotes | array | Dated, player-specific price and wage statements. No example quotes in a new project. |
@@ -31,7 +40,7 @@ Dates in the game use YYYY-MM-DD calendar strings where exact, independent of sa
 | Source | id, kind (marketCsv, squadCsv or manualSquad), sourceDigest, rowCount, expectedCount, partialAccepted, scope, columns and rows. Original byte digest for CSV. For manual input use a null digest, one row and an empty column map. expectedCount is nullable. partialAccepted records explicit acknowledgment of a count discrepancy. |
 | Scope | saveAlias, gameDate, season, period, competitions, division, coverage, rateVerified, ownClubCheck, sameSaveConfirmed, demandEvidence, language, currency, payPeriod, gameBuild and exporterVersion. competitions is a list of labels. Unknown scalar metadata is null. coverage is unconfirmed or confirmed. Confirmation needs evidence of matching period and competitions. Do not upgrade scope from a division label. |
 | Column | position (positive integer, one-based), label (exact text), field (mapped key or null), treatment (mapped, unresolved or ignored). Preserve the ordered list and repeated labels. Resolve a column by source ID and position. |
-| Row | id, recordNumber, playerId, resolution, context, performance and financials. Data records count from one after the header. The market retains all rows. Squad retains one selected row with its original record number and original source count. Manual row uses recordNumber 1. |
+| Row | id, recordNumber, playerId, resolution, context, performance and financials. Data records count from one after the header. The market retains all rows. Squad retains the selected rows with their distinct original record numbers and original source count. Manual row uses recordNumber 1. |
 | Resolution | representative, duplicate or unresolved. Unresolved rows have a null playerId. A duplicate points to the same player as its single representative. All linked IDs must exist. A known player with missing statistics can still have an inspectable representative row. |
 | Evidence groups | context, performance and financials are objects keyed by the [mapped fields](../data/market-contract.md). Identity context lives under context. Each retained field contains one evidence cell. An absent optional column has no field entry. Manual fields use the same keys. Ignored values are never embedded. |
 | Evidence cell | columnPosition, raw, state, value, unit and reason. Preserve exact decoded CSV text including empty strings, dashes and original decimal formatting. Manual cells have a null columnPosition and retain entered text. A state other than known requires a reason and a null normalized value. |

@@ -170,3 +170,7 @@ The manager authorized five connected visualizations and independent reviews. [M
 The manager authorized moving from mature designs to implementation and testing. [M23.1](delivery/m23-interactive.md) adds the five M23 visualizations and selected M22 workflows to Discover and Performance. Keep scenarios temporary until explicit filter application, protect the existing pair during quick comparisons, and derive charts locally from the existing eligible group. No changes to ST01 ranking, project format, live capture qualification or release status.
 
 The [M24 study](product/m24-squad-study.md) explores squad replacement with separate fictional copies. Persisting multiple opponents is a proposal. Format 1 still retains at most one.
+
+## 2027-01-01 | M24 retained First Team selection
+
+The manager authorized multi-player replacement planning with backward compatibility, synthetic checks and independent review. [M24](delivery/m24.md) retains selected rows from one squad source. Keep one explicitly selected opponent separate from both market slots. New and legacy single-player projects remain format 1 until multiple rows are attached. Use a [format 2 copy](architecture/project-format.md#squad-versions) for the upgraded investigation. No inferred depth ranking, changes to ST01 or cross-snapshot joins.

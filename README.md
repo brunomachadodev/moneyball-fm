@@ -8,11 +8,13 @@ Open **Moneyball-Setup.exe** to install for your Windows account, or extract **M
 
 In Discover, choose **Test a budget** to compare fee scenarios without applying a filter. **Market charts** opens the three scatterplots. See the [guided practice](docs/product/windows-quick-start.md#test-a-fee-before-applying-it) and [M23.1 checks](docs/delivery/m23-interactive.md).
 
+See [replacement planning](docs/product/windows-quick-start.md#plan-a-replacement) to switch squad opponents. Multi-player attachments use a new format 2 copy. Existing format 1 projects still open.
+
 For a short export or missing First Team statistics, see [how to check an export](docs/product/windows-quick-start.md#check-an-export) and the [M14 evidence](docs/delivery/m14-imports.md).
 
 See the [Windows quick start](docs/product/windows-quick-start.md) for projects, shortcuts, updates and removal. See [M13](docs/delivery/m13-desktop.md) to build the package from source.
 
-**UX preview · [release on hold](docs/delivery/release.md)** — Import an English Player Search CSV, confirm your club setting and use Discover to inspect a striker. Choose Review to apply a note or decision. Save and reopen offline without the CSV. Use Explorer to filter the market, inspect financials and select two players. Compare their performance and costs, or attach one same-save player manually or from a squad CSV. Filter Shortlist by decision and record dated asking prices and wage requests in Costs. See [recruitment evidence](docs/delivery/m7-evidence.md).
+**UX preview · [release on hold](docs/delivery/release.md)** — Import an English Player Search CSV, confirm your club setting and use Discover to inspect a striker. Choose Review to apply a note or decision. Save and reopen offline without the CSV. Use Explorer to filter the market, inspect financials and select two players. Compare their performance and costs, or attach one player manually or several from a same-save squad CSV. Filter Shortlist by decision and record dated asking prices and wage requests in Costs. See [recruitment evidence](docs/delivery/m7-evidence.md).
 
 - [UX review and refinements](docs/delivery/ux-refinement.md) documents the current interface.
 - [Product definition](docs/product/definition.md) covers the manager's goals and proposed first release.
