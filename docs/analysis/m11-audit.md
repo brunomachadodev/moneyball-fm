@@ -2,6 +2,8 @@
 
 31 December 2026 · Independent methodology review · Documentation only · [ST01 v0.2](strikers.md) remains the baseline
 
+The [M21 follow-up](m21-method.md) adds a redundancy test, exposure scenarios, wage coverage and a prospective validation protocol.
+
 **Use the shortlist to decide whom to investigate.** The export supports a comparison of observed scoring chances and estimated transfer ranges. It cannot establish that a player will reproduce the output, that another club will sell at the displayed value or that the market has mispriced him. Keep the current defaults provisionally. No new score, field mapping or ranking change is approved.
 
 [Reproduction tables](../validation/m11-sensitivity.md) cover the entire private 125-player LaLiga export, including the no-squad case. The [original experiment](../validation/st01-experiment.md) defines the A–D aliases. Numbers identify records within that file, never durable player identities.

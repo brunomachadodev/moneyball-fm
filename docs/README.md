@@ -55,6 +55,8 @@ The app supports F8 market discovery without a squad, optional comparison and lo
 
 ## Recruitment method and source evidence
 
+**Latest study** · [M21 research and next scouting actions](analysis/m21-method.md) · [LaLiga experiments](validation/m21-laliga.md). ST01 v0.2 remains provisional. Predictions and actual fees require follow-up.
+
 | Question | Source of truth | Status |
 |---|---|---|
 | What did the first export contain? | [Player Search audit](validation/first-export.md) | Verified for 26 rows |

@@ -152,3 +152,7 @@ The manager requested paired import and integrity checks using the toolkit repla
 ## 2027-01-01 | Structural checkpoint
 
 The manager requested a review of both projects before M21. Keep shared input checks and controls in one place, organize browser tests by workflow and keep the [roadmap](delivery/roadmap.md) separate from this chronological log. Record evidence against the tested revision. M21–M27 are proposals. Existing scoring and release gates remain in force.
+
+## 2027-01-01 | M21 analytical methodology research
+
+The manager authorized research, five independent reviews and analysis of the original 125-player LaLiga export. [M21](analysis/m21-method.md) recommends keeping the ST01 v0.2 scoring screen provisional and explaining threshold sensitivity, chance profiles and unresolved costs. The [experiments](validation/m21-laliga.md) distinguish reported evidence from scenarios. No ranking, UX, schema or implementation change was authorized. M22 remains proposed. Validate any predictive change on later non-overlapping observations.

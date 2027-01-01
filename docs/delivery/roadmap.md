@@ -21,14 +21,14 @@ Use the [decision history](../decisions.md) for rationale and the [code map](../
 | M19a | Toolkit synthetic capture and receipt checks passed, replay refactored in c11103b | M19b conditional on observed F8 limitations |
 | M20a | [Synthetic paired preview](m20a.md) implemented and tested | M20b needs qualified live producer, scope review and explicit publication |
 | Structural checkpoint | [Code map and regression evidence](../architecture/code-map.md) completed | Keep this register and the corresponding Toolkit status aligned |
+| M21 | [Five-specialist research](../analysis/m21-method.md) and [LaLiga experiments](../validation/m21-laliga.md) completed | Keep ST01 provisional. Manager comprehension, future performance and negotiation evidence pending |
 
-## Proposed work after the checkpoint
+## Proposed work after M21
 
-These are planning options. Milestone numbers do not authorize implementation. M21 can start as research without live play. The live qualification track remains open independently.
+These are planning options. Milestone numbers do not authorize implementation. Use M21 as the research baseline for M22. The live qualification track remains open independently.
 
 | Step | Intended outcome | Entry evidence or decision |
 |---|---|---|
-| M21 | Review reliability, sample size, finishing and price uncertainty | Begin with M11 and the 125-player reference. Specify validation limits before changing ST01 |
 | M22 | Explainable recruitment opportunities | Accept only categories supported by M21. Show evidence and uncertainty |
 | M23 | Interactive market charts | Validate axes, units, cohort and links back to Explorer |
 | M24 | Squad depth and replacement planning | Define multi-player ownership and migration with synthetic squads. Keep market-only use |
