@@ -89,3 +89,9 @@ Unzip the synthetic examples. Choose **Import a capture pair** on the start scre
 3. Use **Explore by division** to find a division or club location. Search narrows the directory. Select a group for charts and budgets, then **All divisions** to return. Open the combined leads to search players, clubs, divisions or countries in Explorer.
 4. A dash in Leads means no benchmark or pending club confirmation. Use Filters to set a fixed rate for smaller groups. **All imported** includes records missing a division or club. Review possible duplicates only when both name and known club repeat.
 5. If an older project reports separated rows, check the results and save your changes. Keep a backup before replacing the previous project.
+
+## Save a large market
+
+Open your existing project or import the CSV normally. From 1,000 market rows including history, Moneyball compresses the project automatically. Use **Save** and choose a new file if prompted. Keep the original for older builds. The new file still ends in .moneyball.json. Open it directly in this version of Moneyball. If downloading, use **Project files → Verify copy** before closing.
+
+**History → Add snapshot** shows current usage. Allow up to 40,000 rows across all market files, including unlinked records. Each CSV is still limited to 10,000 rows. The file and compact data must each fit 64 MiB. If a snapshot will not fit, save and verify a separate copy before removing older windows from that copy. Removing a window also removes its links. Compression does not protect private information. Keep projects in a private folder.

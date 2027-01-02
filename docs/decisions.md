@@ -182,3 +182,7 @@ The manager authorized historical snapshots and development tracking with reliab
 ## 2027-01-01 | Wide market imports
 
 The manager requested single-file multi-division scouting and independent identities for namesakes at different clubs. Adopt [wide market discovery](delivery/wide-markets.md). Scope automatic thresholds to division groups, use club location to split repeated labels where possible and offer combined results. Preserve explicit identity decisions on reopen. No changes to history linking, the 20-peer floor or the project envelope.
+
+## 2027-01-01 | Large markets and local history
+
+The manager requested compression, historical snapshots, older project compatibility and review. Keep the single .moneyball.json workflow and domain formats 1–3. Use a separate [compressed container](architecture/project-format.md#compressed-container) for large investigations. Preserve raw mapped evidence and reconstruct derived cells using mapping version 1. Protect the prior file when changing representation. The initial [tested capacity](delivery/compressed-projects.md) covers four full-width markets. Future increases require memory and round-trip measurements.

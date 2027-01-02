@@ -46,7 +46,7 @@ The browser setup may need system package privileges. Open http://127.0.0.1:4173
 
 ## Tested limits
 
-CSV preview accepts up to 10,000 rows, 256 columns and 16 MiB. Saved projects have a separate 64 MiB limit. Save and verify an early copy for large markets. See [measured workloads and pending checks](docs/delivery/m8-evidence.md). The [M12 capacity study](docs/delivery/m12-performance.md) compares the production paths and explains the 25,000-row stress test. In **Source records**, use **Source page** for groups of 100. The record selector follows the current page and preserves the original row numbers.
+CSV preview accepts up to 10,000 rows, 256 columns and 16 MiB. [Large projects](docs/product/windows-quick-start.md#save-a-large-market) compress automatically starting at 1,000 total market rows. Keep up to 40,000 across the active market and snapshots, subject to the 64 MiB limits on the file and compact payload. Save and verify an early copy for large markets. See [measured workloads and pending checks](docs/delivery/m8-evidence.md). The [M12 capacity study](docs/delivery/m12-performance.md) compares the production paths and explains the 25,000-row stress test. In **Source records**, use **Source page** for groups of 100. The record selector follows the current page and preserves the original row numbers.
 
 ## Keep an investigation
 

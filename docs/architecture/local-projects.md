@@ -60,3 +60,7 @@ See the [device pipeline](data-pipeline.md) for revision-aware saves and the [ac
 ## History upgrades
 
 [Format 3](project-format.md#market-history) uses the same fresh-file and reopen checks when upgrading either older version. Snapshot and link additions pass through project serialization in a worker before publication. Every saved archive contains full mapped evidence, including unlinked rows. The 64 MiB ceiling applies to the entire document. Keep separate copies for older readers and before removing history. A checksum detects changes but cannot verify a manager's identity decision.
+
+## Automatic compression
+
+The [compressed container](project-format.md#compressed-container) travels through the same picker, offline worker, download and recovery paths. Direct editing records the actual storage type and logical version. Changing either requires an empty, separate destination. Verify a fresh compressed write by decoding it and comparing its on-disk fingerprint before adopting the handle. Existing direct destinations retain the exact-byte conflict check. Download verification compares the requested checksum with a fully validated file. Verification returns just the fingerprint and checksum from the worker. Opening returns the complete reconstructed investigation. Compressed files require a reader supporting this container.
