@@ -1,15 +1,18 @@
+import { compressed } from '../project/storage'
 import { projectBytes } from './limits'
 import type { encode, decode } from '../project/codec'
 import type { Project } from '../project/schema'
 import { digest } from './digest'
 
 export type Opened = Awaited<ReturnType<typeof decode>>
+type Verification=Pick<Opened,'fingerprint'|'checksum'>
 type Output = Awaited<ReturnType<typeof encode>>
-type Destination = { handle:FileSystemFileHandle; fingerprint:string; version:Project['formatVersion'] }
+type Destination = { handle:FileSystemFileHandle; fingerprint:string; version:Project['formatVersion'];compressed:boolean }
 export function job(data:{project:Project}):Promise<Output>
+export function job(data:{file:Blob;verify:true}):Promise<Verification>
 export function job(data:{file:Blob}):Promise<Opened>
-export function job(data:{project:Project}|{file:Blob}) {
-  return new Promise<Output|Opened>((resolve,reject)=>{
+export function job(data:{project:Project}|{file:Blob;verify?:true}) {
+  return new Promise<Output|Opened|Verification>((resolve,reject)=>{
     const worker=new Worker(new URL('../project/project.worker.ts',import.meta.url),{type:'module'})
     worker.onmessage=({data})=>{
       worker.terminate()
@@ -59,7 +62,7 @@ export class Files {
   busy=false
 
   needsCopy(project:Project) {
-    return !!this.destination && this.destination.version!==project.formatVersion
+    return !!this.destination && (this.destination.version!==project.formatVersion || this.destination.compressed!==compressed(project))
   }
 
   async save(project:Project,revision:number,action:Action) {
@@ -74,14 +77,15 @@ export class Files {
       if(handle && !known && this.destination && await handle.isSameEntry(this.destination.handle))
         throw Error('Choose a separate new file for Save as.')
       const output=await job({project})
+      if(known && known.compressed!==output.compressed)throw Error('Storage changed. Save as a new file.')
       if(handle) {
         try {
           const written=await write(handle,output.bytes,known?.fingerprint)
-          if(project.formatVersion>=2 && !known) {
-            const reopened=await job({file:await handle.getFile()})
+          if((project.formatVersion>=2 || output.compressed) && !known) {
+            const reopened=await job({file:await handle.getFile(),verify:true})
             if(reopened.fingerprint!==written.fingerprint) throw Error('Could not verify the new copy. Save again to a new file.')
           }
-          this.destination={...written,version:project.formatVersion}
+          this.destination={...written,version:project.formatVersion,compressed:output.compressed}
         } catch(error) {
           if (known && error instanceof Conflict) { this.confirmed=undefined; this.conflict=true }
           throw error
@@ -96,7 +100,7 @@ export class Files {
     } finally { this.busy=false }
   }
 
-  verify(copy:Opened) {
+  verify(copy:Verification) {
     if (!this.requested) return 'Valid project file. No pending download to match.'
     if (copy.checksum!==this.requested.checksum) throw Error('Valid file, but it does not match the requested download.')
     this.confirmed=Math.max(this.confirmed ?? -1,this.requested.revision)

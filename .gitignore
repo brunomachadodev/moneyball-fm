@@ -37,3 +37,4 @@ traces/
 !/tests/fixtures/duplicate-heading.csv
 !/tests/fixtures/corrupt.moneyball.json
 /src/project/validate.js
+/src/project/validatePacked.js

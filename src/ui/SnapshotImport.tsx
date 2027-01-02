@@ -1,3 +1,4 @@
+import { marketRows, maxMarketRows } from '../project/storage'
 import { useState } from 'react'
 import { useMarket } from './useMarket'
 import { job } from '../device/files'
@@ -45,11 +46,14 @@ export function SnapshotImport({c,close}:{c:Controller;close:()=>void}){
   const meta=stage && typeof stage==='object' && 'rowCount' in stage?stage:null
   const {count,badCount,mismatch}=checkCount(expected,meta?.rowCount??0)
   const duplicate=meta && [p.market,p.squad,...(p.history?.snapshots.map(v=>v.source)??[])].some(s=>s?.sourceDigest===meta.sourceDigest)
-  const ready=meta && !duplicate && !badCount && (!mismatch||partial) && confirmed && same &&
+  const used=marketRows(p)
+  const full=meta && used+meta.rowCount>maxMarketRows
+  const ready=meta && !full && !duplicate && !badCount && (!mismatch||partial) && confirmed && same &&
     validDates(base) && validDates(dates) && competitions.split(',').some(v=>v.trim()) && (!meta.rateOnly||units)
   return <dialog ref={ref} className={s.drawer} aria-labelledby="snapshot-title" onCancel={e=>{e.stopPropagation();close()}}>
     <div className={s.line}><h2 id="snapshot-title">Add market snapshot</h2><button onClick={close}>Cancel</button></div>
     <p>Choose a standalone F8 Player Search export from this save. The active market and rankings stay unchanged.</p>
+    <p>{used.toLocaleString('en-US')} of 40,000 market rows in use across this project. Large projects compress automatically.</p>
     <fieldset className={h.form} disabled={saving||stage==='applying'}>
       <label>Snapshot CSV<input type="file" accept=".csv" onChange={e=>{
         if(!e.target.files?.length)return
@@ -59,7 +63,8 @@ export function SnapshotImport({c,close}:{c:Controller;close:()=>void}){
       {typeof stage==='string' || saving ? <p role="status">Checking snapshot…</p>:null}
       {stage && typeof stage==='object' && 'error' in stage && <p role="alert">{stage.error}</p>}
       {duplicate && <p role="alert">This export is already in the project.</p>}
-      {meta && !duplicate && <>
+      {full && <p role="alert">This snapshot would exceed 40,000 market rows. Save a separate copy before removing history.</p>}
+      {meta && !duplicate && !full && <>
         <ScoringChecks checks={meta.checks} rows={meta.rowCount} verified={units}/>
         <label>Expected snapshot rows (optional)<input value={expected} onChange={e=>{setExpected(e.target.value);acknowledge(false)}}/></label>
         <CountCheck expected={expected} actual={meta.rowCount}/>

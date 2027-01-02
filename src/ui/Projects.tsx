@@ -1,3 +1,4 @@
+import { compressed } from '../project/storage'
 import { Shortlist, TermsEditor } from './Recruitment'
 import { outstanding } from '../project/recruitment'
 import { useModal, rate, minutes, rowSuffixes } from './Evidence'
@@ -42,6 +43,7 @@ export function ProjectTools({c,open,csv,pair}:{c:Controller;pair:()=>void;open:
     <div id="project-tools" className={s.files} popover="auto" ref={panel}>
       <h2>Project files</h2>
       <p>Save before closing. Use a private folder because project files include your notes.</p>
+      {c.p && compressed(c.p) && <p>Automatic compression · Open this JSON with this release or newer. Keep a copy for older releases.</p>}
       {c.preview && <p>Apply or cancel the preview to save or switch files.</p>}
       {typeof window.showSaveFilePicker==='function' && <button aria-description="Write to a new file" disabled={c.busy||c.preview} onClick={()=>run(()=>c.save('Save as'))}>Save as <small aria-hidden="true">New file · Ctrl+Shift+S</small></button>}
       <button aria-description="Get a separate copy" disabled={c.busy||c.preview} onClick={()=>run(()=>c.save('Download'))}>Download <small aria-hidden="true">Get a separate copy</small></button>

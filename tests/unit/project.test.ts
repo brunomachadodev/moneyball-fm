@@ -221,3 +221,16 @@ test('squad format boundaries, ownership and identity references are validated o
   legacy.squadPlayerId=null
   await expect(encode(legacy)).rejects.toThrow(/format 1/)
 })
+
+test('compressed format 2 retains the squad selection, corrections, reviews and comparison',async()=>{
+  const p=await teamProject()
+  const template=p.market.rows[0]!
+  while(p.market.rows.length<1000){
+    const playerId=crypto.randomUUID()
+    p.market.rows.push({...template,id:crypto.randomUUID(),recordNumber:p.market.rows.length+1,playerId})
+    p.players.push({id:playerId,externalNamespace:null,externalId:null})
+  }
+  p.market.rowCount=p.market.rows.length
+  expect((await encode(p)).compressed).toBe(true)
+  expect(await round(p)).toEqual(p)
+})

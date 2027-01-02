@@ -79,6 +79,8 @@ export function History({c,close}:Props){
   const players=useMemo(()=>market.rows.filter(r=>r.resolution==='representative' &&
     identity(r).toLowerCase().includes(query.trim().toLowerCase())),[market,query])
   const anchor=players.find(r=>r.playerId===player)??players[0]
+  const options=players.slice(0,100)
+  if(anchor && !options.includes(anchor))options.unshift(anchor)
   const observations=useMemo(()=>timeline(p,anchor?.playerId??''),[p,anchor])
   const snapshots=p.history?.snapshots??[]
   function discard(id:string){
@@ -112,9 +114,10 @@ export function History({c,close}:Props){
         if(!anchor || !matches(anchor))select(market.rows.find(matches)?.playerId??null)
         ask(undefined)}}/></label>
       <label>Track player<select value={anchor?.playerId??''} onChange={e=>{select(e.target.value);ask(undefined)}}>
-        {players.map(row=><option key={row.id} value={row.playerId!}>{identity(row)}</option>)}
+        {options.map(row=><option key={row.id} value={row.playerId!}>{identity(row)}</option>)}
       </select></label>
     </div>
+    {players.length>100 && <p>Showing the first 100 of {players.length} matches and the selected player. Search by name, club or row number to narrow the list.</p>}
     {!anchor && <p>No resolved players match. Clear the search or resolve duplicate rows in the active market.</p>}
     {anchor && snapshots.length>0 && <>
       <h3>{playerName(anchor)} · {observations.filter(v=>v.row).length} linked observations</h3>

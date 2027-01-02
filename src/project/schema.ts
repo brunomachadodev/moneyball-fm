@@ -62,3 +62,12 @@ export const schema = obj({
 export type Document = Static<typeof schema>
 export type Project = Omit<Document,'integrity'|'savedAt'>
 export type Source = Document['market']
+
+// Only market CSV rows are packed. Squad records can be manual or sparse.
+const packedRow=obj({...T.Omit(row,['context','performance','financials']).properties,
+  raw:T.Array(text,{maxItems:256})})
+const packedSource=obj({...source.properties,rows:T.Array(packedRow,{minItems:1,maxItems:25000})})
+const packedArchive=obj({...archive.properties,snapshots:T.Array(obj({dates:windowDates,source:packedSource,sameSave:T.Literal(true)}))})
+export const packedSchema=obj({...T.Omit(schema,['integrity']).properties,
+  market:packedSource,history:T.Optional(packedArchive)})
+export type Packed=Static<typeof packedSchema>

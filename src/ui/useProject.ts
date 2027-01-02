@@ -72,10 +72,14 @@ export function useProject() {
     }
     setReading(true);report('')
     try {
+      if(verify){
+        const copy=await job({file,verify:true})
+        if(token===sequence.current)report(session?.files.verify(copy)??'Valid project file.')
+        return
+      }
       const result=await job({file})
       if(token!==sequence.current) return
-      if(verify) report(session?.files.verify(result) ?? 'Valid project file.')
-      else offer({project:result.project,opened:file.name,saved:true,destination:handle?{handle,fingerprint:result.fingerprint,version:result.project.formatVersion}:undefined})
+      offer({project:result.project,opened:file.name,saved:true,destination:handle?{handle,fingerprint:result.fingerprint,compressed:result.compressed,version:result.project.formatVersion}:undefined})
     } catch(error) { if(token===sequence.current) report(problem(error)) }
     finally { if(token===sequence.current) setReading(false) }
   }
