@@ -1,3 +1,4 @@
+import { needsFullCheck } from '../project/historyCapacity'
 import { marketRows, maxMarketRows } from '../project/storage'
 import { useState } from 'react'
 import { useMarket } from './useMarket'
@@ -35,7 +36,7 @@ export function SnapshotImport({c,close}:{c:Controller;close:()=>void}){
     wait(true)
     try{
       const next=addSnapshot(p,market,base,dates)
-      await job({project:next})
+      if(needsFullCheck(next))await job({project:next})
       if(!ref.current?.open)return
       c.edit(next)
       c.report(p.formatVersion===3?'Snapshot added. Save to keep it.':'History added. Save a new format 3 copy and keep your original for older versions.')

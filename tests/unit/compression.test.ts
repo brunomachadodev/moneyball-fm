@@ -3,7 +3,9 @@ import { createHash } from 'node:crypto'
 import { gzipSync, gunzipSync } from 'node:zlib'
 import { readMarket } from '../../src/import/reader'
 import { publish } from '../../src/import/market'
-import { fromMarket, applyNote } from '../../src/project/model'
+import { compactSize, needsFullCheck } from '../../src/project/historyCapacity'
+import { shareEvidence } from '../../src/project/sharedCells'
+import { fromMarket, applyNote, corrected } from '../../src/project/model'
 import { addSnapshot, setLink } from '../../src/project/history'
 import { encode, decode } from '../../src/project/codec'
 import { inflate, container } from '../../src/project/compression'
@@ -61,4 +63,62 @@ test('bound decompression by emitted bytes even when the input is tiny',async()=
   expect(zipped.length).toBeLessThan(1000)
   await expect(inflate(zipped,149999)).rejects.toThrow(/safe size/)
   expect((await inflate(zipped,150000)).length).toBe(50000)
+})
+
+test('shared evidence stays local to each field and corrections never leak across rows',async()=>{
+  const p=fromMarket(await sample(1000))
+  const rows=p.market.rows
+  shareEvidence(rows)
+  const first=rows[0]!,second=rows[1]!
+  expect(first.performance.minutes).toBe(second.performance.minutes)
+  expect(first.context.displayName).not.toBe(second.context.displayName)
+  p.corrections.push({id:'x',rowId:first.id,sourceId:p.market.id,field:'minutes',replacement:950,
+    reason:'Checked',source:'FM',recordedAt:'2027-01-01T00:00:00Z'})
+  const result=corrected(p,p.market)
+  expect(result.rows[0]!.performance.minutes!.value).toBe(950)
+  expect(result.rows[1]).toBe(second)
+  expect(second.performance.minutes!.value).toBe(900)
+  expect(first.performance.minutes!.value).toBe(900)
+  expect(result.rows[0]!.context).toBe(first.context)
+  const restored=(await decode(new Blob([(await encode(p)).bytes]))).project
+  expect(corrected(restored,restored.market).rows[1]!.performance.minutes!.value).toBe(900)
+  second.performance.minutes={...second.performance.minutes!,value:999}
+  await expect(encode(p)).rejects.toThrow(/evidence/)
+  second.performance.minutes=first.performance.minutes!
+  second.context.club=first.performance.minutes!
+  await expect(encode(p)).rejects.toThrow(/evidence/)
+})
+
+test('cached capacity matches actual compact bytes after link, note and unlink',async()=>{
+  const p=fromMarket(await sample(999))
+  expect(needsFullCheck(p)).toBe(true)
+  const next=await sample(2,'Town')
+  const dates={start:'2027-01-01',end:'2027-01-31'}
+  const a=addSnapshot(p,next,dates,dates)
+  const id=a.players[0]!.id
+  const b=setLink(a,next.id,id,next.rows[0]!.id)
+  const c=applyNote(b,id,'⚽\nQuoted "text"')
+  const d=setLink(c,next.id,id,null)
+  for(const state of [a,b,c,d,a]){
+    expect(needsFullCheck(state)).toBe(false)
+    const estimate=compactSize(state)
+    const outer=JSON.parse(new TextDecoder().decode((await encode(state)).bytes))
+    expect(estimate).toBe(gunzipSync(Buffer.from(outer.data,'base64')).length)
+  }
+  expect(compactSize(a)).toBeLessThan(compactSize(b))
+  expect(compactSize(d)).toBeLessThan(compactSize(c))
+  expect(needsFullCheck(applyNote(a,id,'a'.repeat(32*1024*1024)))).toBe(true)
+})
+
+test('legacy same-file squad cannot silently upgrade into unsavable history',async()=>{
+  const p=fromMarket(await sample(1000))
+  const playerId='own'
+  p.players.push({id:playerId,externalNamespace:null,externalId:null})
+  p.squad={...p.market,id:'squad',kind:'squadCsv',scope:{...p.market.scope,ownClubCheck:null,sameSaveConfirmed:true},
+    rows:[{...p.market.rows[0]!,id:'squad-row',playerId}]}
+  const legacy=(await decode(new Blob([(await encode(p)).bytes]))).project
+  const dates={start:'2027-01-01',end:'2027-01-31'}
+  const m=await sample(1,'Town')
+  expect(()=>addSnapshot(legacy,m,dates,dates)).toThrow(/replace the squad/)
+  expect(legacy.formatVersion).toBe(1)
 })

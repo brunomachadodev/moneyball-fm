@@ -50,15 +50,17 @@ export function fromMarket(m:Market): Project {
 export function corrected(p:Project, source:Source) {
   const overrides = p.corrections.filter(c=>c.sourceId===source.id)
   if (!overrides.length) return source
-  const result = structuredClone(source)
-  const rows = new Map(result.rows.map(r=>[r.id,r]))
-  for (const c of overrides) {
-    if (!c.rowId) Object.assign(result.scope,{[c.field]:c.replacement})
-    else {
-      const row = rows.get(c.rowId)!
-      const target = row.context[c.field] ?? row.performance[c.field] ?? row.financials[c.field]
-      Object.assign(target!,{value:c.replacement,state:'known',reason:null})
-    }
+  // Evidence cells may be shared between rows. Copy only the path edited.
+  const result={...source,scope:{...source.scope},rows:source.rows.slice()}
+  const indices=new Map(source.rows.map((r,i)=>[r.id,i]))
+  for(const c of overrides){
+    if(!c.rowId){Object.assign(result.scope,{[c.field]:c.replacement});continue}
+    const index=indices.get(c.rowId)!
+    const row=result.rows[index]!
+    const key=row.context[c.field]?'context':row.performance[c.field]?'performance':'financials'
+    const group=row[key]
+    const target=group[c.field]!
+    result.rows[index]={...row,[key]:{...group,[c.field]:{...target,value:c.replacement,state:'known',reason:null}}}
   }
   return result
 }

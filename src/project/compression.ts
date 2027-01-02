@@ -1,3 +1,5 @@
+import { shareEvidence } from './sharedCells'
+import { compactRow } from './packedRow'
 import canonicalize from 'canonicalize'
 import { digest } from '../device/digest'
 import { projectBytes } from '../device/limits'
@@ -11,11 +13,8 @@ const encoder=new TextEncoder()
 export const container='moneyball-fm-compressed'
 
 function pack(source:Source):Packed['market']{
-  const mapped=source.columns.filter(c=>c.field)
-  const rows=source.rows.map(({context,performance,financials,...row})=>{
-    const cells={...context,...performance,...financials}
-    return {...row,raw:mapped.map(c=>cells[c.field!]!.raw)}
-  })
+  const fields=source.columns.flatMap(c=>c.field?[c.field]:[])
+  const rows=source.rows.map(row=>compactRow(row,fields))
   return {...source,rows}
 }
 
@@ -28,6 +27,7 @@ function restore(source:Packed['market']):Source{
     let i=0
     return {...row,...evidence(columns,columns.map(c=>c.field?raw[i++]!:''))}
   })
+  shareEvidence(rows)
   return {...source,rows}
 }
 

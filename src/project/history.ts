@@ -1,3 +1,4 @@
+import { marketRows, maxMarketRows } from './storage'
 import type { Market } from '../import/market'
 import type { Row } from '../import/reader'
 import { measures } from '../analysis/rates'
@@ -28,6 +29,10 @@ export function scopeChanged(p:Project){
 
 export function addSnapshot(p:Project,market:Market,base:WindowDates,dates:WindowDates):Project {
   if(!validDates(base)||!validDates(dates))throw Error('Check both match windows.')
+  if(p.squad?.sourceDigest && p.squad.sourceDigest===p.market.sourceDigest)
+    throw Error('The squad and market use the same export. Remove or replace the squad before adding history.')
+  if(marketRows(p)+market.rows.length>maxMarketRows)throw Error('This snapshot would exceed 40,000 market rows.')
+  if(!market.scope.competitions.length||market.scope.competitions.some(v=>!v.trim()))throw Error('Check the snapshot competitions.')
   const prior=p.history?.snapshots??[]
   if([p.market,p.squad,...prior.map(s=>s.source)].some(s=>s?.sourceDigest===market.sourceDigest))
     throw Error('This export is already in the project. Choose a different CSV.')

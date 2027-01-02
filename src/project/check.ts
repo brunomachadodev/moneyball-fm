@@ -1,4 +1,4 @@
-import { mapColumns, evidence, fields, type Column, type Field } from '../import/evidence'
+import { cell, mapColumns, evidence, fields, type Column, type Field } from '../import/evidence'
 import { corrected } from './model'
 import type { Document, Source } from './schema'
 
@@ -41,6 +41,31 @@ function manualColumns(row:RecordRow):Column[] {
   })
 }
 
+// Validate each distinct cell object once per source and field. The complete
+// row shape still has to match, including fields with unknown values.
+function marketEvidence(columns:Column[]){
+  const template=evidence(columns,columns.map(()=>''))
+  const groups=(['context','performance','financials'] as const).map(key=>{
+    const entries=Object.entries(template[key]).map(([field,expected])=>({
+      field,column:columns[expected.columnPosition-1]!,unit:expected.unit,seen:new WeakSet<object>()
+    }))
+    return {key,entries}
+  })
+  return (row:RecordRow)=>{
+    for(const {key,entries} of groups){
+      const group=row[key]
+      check(Object.keys(group).length===entries.length,'evidence or units')
+      for(const {field,column,unit,seen} of entries){
+        const actual=group[field]
+        check(actual,'evidence or units')
+        if(seen.has(actual))continue
+        check(same(actual,cell(column,actual.raw,unit)),'evidence or units')
+        seen.add(actual)
+      }
+    }
+  }
+}
+
 function validateSource(source:Source, market:boolean) {
   const {scope,columns,rows,rowCount,expectedCount,partialAccepted}=source
   const manual = source.kind==='manualSquad'
@@ -61,14 +86,18 @@ function validateSource(source:Source, market:boolean) {
   const labels = columns.map(c=>c.label)
   const mapped = manual ? manualColumns(rows[0]!) : mapColumns(labels,rowCount,!market)
   if (!manual) check(same(columns,mapped),'column map')
+  const validateMarket=market && rows.length>=500?marketEvidence(mapped):null
   const ids = new Set<string>()
   for (const [i,r] of rows.entries()) {
     check(r.recordNumber>=1 && r.recordNumber<=rowCount && (!market || r.recordNumber===i+1),'record order')
     check((r.playerId===null)===(r.resolution==='unresolved'),'resolution')
-    const cells = allCells(r)
-    const groups = evidence(mapped,mapped.map(c=>c.field ? cells[c.field]?.raw ?? '' : ''))
-    if (manual) for (const group of Object.values(groups)) for (const cell of Object.values(group)) Object.assign(cell!,{columnPosition:null})
-    for (const key of ['context','performance','financials'] as const) check(same(groups[key],r[key]),'evidence or units')
+    if(validateMarket)validateMarket(r)
+    else {
+      const cells = allCells(r)
+      const groups = evidence(mapped,mapped.map(c=>c.field ? cells[c.field]?.raw ?? '' : ''))
+      if (manual) for (const group of Object.values(groups)) for (const cell of Object.values(group)) Object.assign(cell!,{columnPosition:null})
+      for (const key of ['context','performance','financials'] as const) check(same(groups[key],r[key]),'evidence or units')
+    }
     if (r.resolution==='representative') {
       check(r.context.displayName?.value && !ids.has(r.playerId!),'representative')
       ids.add(r.playerId!)

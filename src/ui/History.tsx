@@ -1,3 +1,4 @@
+import { needsFullCheck } from '../project/historyCapacity'
 import { useMemo, useState } from 'react'
 import type { Controller } from './useProject'
 import { baseline, scopeChanged, validDates, candidates, identity, playerName, setLink, timeline, type RecordRow } from '../project/history'
@@ -27,7 +28,7 @@ function Match({c,close,anchor,sourceId}:Props & {anchor:RecordRow;sourceId:stri
     wait(true)
     try{
       const next=setLink(p,source.id,anchor.playerId!,chosen.id)
-      await job({project:next})
+      if(needsFullCheck(next))await job({project:next})
       if(!ref.current?.open)return
       c.edit(next)
       close()
