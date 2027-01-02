@@ -2,6 +2,12 @@
 
 **Implemented file contract.** A single UTF-8 .moneyball.json document carries the applied investigation. [Local projects](local-projects.md) owns file actions, privacy, digest calculation and recovery policy. [Domain model](../data/domain-model.md) owns relationships. [Input contract](../data/market-contract.md) owns field meanings. See the [schema](../../src/project/schema.ts) and [semantic checks](../../src/project/check.ts).
 
+## Personal preview policy
+
+Only the current build must save, verify and reopen its own projects. Earlier personal builds have no compatibility guarantee. When the schema changes, update the writer, reader, tests and practice examples together. A migration path is optional. Reject unsupported input clearly and leave the open investigation and original file intact.
+
+The current writer still produces formats 1, 2 and 3 depending on the workflow. The sections below describe that implementation. A future simplification can use one schema for zero, one or many squad players and zero or more dated snapshots. Compression is independent of those choices. F8 imports, Toolkit capture contracts and integrity checks have separate requirements.
+
 ## Squad versions
 
 The [M24 implementation](../delivery/m24.md) uses one structural schema and version-specific semantic checks before accepting a document. A format 1 file never carries squadPlayerId. Its only retained squad row supplies the implicit opponent. Loading it does not upgrade the file. A new project also starts at 1.

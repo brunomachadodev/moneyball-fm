@@ -37,6 +37,7 @@ These are planning options. Milestone numbers do not authorize implementation. U
 
 | Step | Intended outcome | Entry evidence or decision |
 |---|---|---|
+| Proposed cleanup | Use one current project schema across discovery, squad and history | [Personal preview policy](../architecture/project-format.md#personal-preview-policy) · update readers, writers, practice files and round-trip tests together |
 | M26 | Research other positions | Establish role-specific evidence and exclusions before ranking |
 | M27 | Full UX review | Revisit actual workflows, keyboard access and visual consistency across new work |
 

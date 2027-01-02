@@ -190,3 +190,7 @@ The manager requested compression, historical snapshots, older project compatibi
 ## 2027-01-01 | Retained memory and snapshot operations
 
 The manager requested before-and-after evidence using the 10,000-row market. [History performance](delivery/history-performance.md) keeps the existing storage contract and capacity. Share identical evidence within a field and source, isolate corrections by copying only changed paths and use incremental capacity checks for ordinary history edits. The 32 MiB threshold selects the checking strategy only. Full save and restore validation remains mandatory. Keep multi-player matching explicit.
+
+## 2027-01-01 | Personal preview compatibility
+
+The manager confirmed that there are no earlier project files requiring support. This supersedes the backward compatibility requirement in the M24, M25 and compression decisions for future development. The [personal preview policy](architecture/project-format.md#personal-preview-policy) applies to Moneyball project files. Current workflows still require reliable offline save and restore. Revisit compatibility guarantees before distributing the application to other managers.

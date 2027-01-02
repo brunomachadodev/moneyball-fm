@@ -2,6 +2,8 @@
 
 A personal recruitment companion for Football Manager 27. Discover players whose performances merit a closer look at their price. Optionally compare them with someone already in your squad.
 
+This personal preview supports projects saved by the current build. Future builds may change the [project format](docs/architecture/project-format.md#personal-preview-policy) without migrating earlier files.
+
 ## Windows desktop preview
 
 Open **Moneyball-Setup.exe** to install for your Windows account, or extract **Moneyball-portable.zip** and launch **Moneyball.exe**. The unsigned x64 preview uses the installed WebView2 Runtime. Start with **Try a practice market**. No browser tab, local server or WSL is needed to use the package.
