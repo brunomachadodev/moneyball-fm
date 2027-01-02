@@ -59,7 +59,7 @@ See the [device pipeline](data-pipeline.md) for revision-aware saves and the [ac
 
 ## History upgrades
 
-[Format 3](project-format.md#market-history) uses the same fresh-file and reopen checks when upgrading either older version. Snapshot and link additions pass through project serialization in a worker before publication. Every saved archive contains full mapped evidence, including unlinked rows. The 64 MiB ceiling applies to the entire document. Keep separate copies for older readers and before removing history. A checksum detects changes but cannot verify a manager's identity decision.
+[Format 3](project-format.md#market-history) uses the same fresh-file and reopen checks when upgrading either older version. Snapshot imports and link changes check domain constraints and capacity before publication. The [incremental check](../delivery/history-performance.md) avoids a full save for ordinary compressed projects. Plain files and compact payloads above 32 MiB still use the worker for an exact preflight. Every actual save and reopen runs complete validation. Every saved archive contains full mapped evidence, including unlinked rows. The 64 MiB ceiling applies to the entire document. Keep separate copies for older readers and before removing history. A checksum detects changes but cannot verify a manager's identity decision.
 
 ## Automatic compression
 

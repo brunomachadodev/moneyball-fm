@@ -186,3 +186,7 @@ The manager requested single-file multi-division scouting and independent identi
 ## 2027-01-01 | Large markets and local history
 
 The manager requested compression, historical snapshots, older project compatibility and review. Keep the single .moneyball.json workflow and domain formats 1–3. Use a separate [compressed container](architecture/project-format.md#compressed-container) for large investigations. Preserve raw mapped evidence and reconstruct derived cells using mapping version 1. Protect the prior file when changing representation. The initial [tested capacity](delivery/compressed-projects.md) covers four full-width markets. Future increases require memory and round-trip measurements.
+
+## 2027-01-01 | Retained memory and snapshot operations
+
+The manager requested before-and-after evidence using the 10,000-row market. [History performance](delivery/history-performance.md) keeps the existing storage contract and capacity. Share identical evidence within a field and source, isolate corrections by copying only changed paths and use incremental capacity checks for ordinary history edits. The 32 MiB threshold selects the checking strategy only. Full save and restore validation remains mandatory. Keep multi-player matching explicit.

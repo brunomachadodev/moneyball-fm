@@ -29,6 +29,7 @@ Use the [decision history](../decisions.md) for rationale and the [code map](../
 | M25 | [Historical snapshots and player development](m25.md) implemented with verified manual links and format 3 | Second comparable same-save export and manager verification pending |
 | M25 follow-up | [Wide markets](wide-markets.md) · 10,000-row discovery, club-aware identity, separate division benchmarks and combined Explorer | Capture completeness and club location checks remain manual |
 | M25 persistence | [Automatic compression](compressed-projects.md) · 10,000 active plus three simulated 10,000-row windows restored offline | Real longitudinal exports and Windows large-file trial pending |
+| M25 performance | [Retained memory and history operations](history-performance.md) · cell sharing and incremental capacity checks | Measure peak process memory and full-size Windows use on target devices |
 
 ## Proposed work after M25
 
